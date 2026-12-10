@@ -792,7 +792,7 @@
         Enter your <strong>private feedback repo</strong> (format: <code>owner/repo</code>) and Fine-grained GitHub PAT. Stored only in this browser.
       </p>
       <label for="ghRepo">1. Private Feedback Repo (owner/repo)</label>
-      <input id="ghRepo" placeholder="e.g. yourname/fb-7f3a" autocomplete="off" spellcheck="false" />
+      <input id="ghRepo" placeholder="e.g. yourname/feedback-repo" autocomplete="off" spellcheck="false" />
       <label for="ghToken">2. Fine-grained GitHub PAT (Contents: Read &amp; Write)</label>
       <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
       <details>
@@ -1658,7 +1658,7 @@
       ghTokenInput.classList.toggle("input-missing", !token);
 
       if (rawRepo && !normRepo) {
-        settingsStatus.textContent = "❌ Repo must be owner/repo (e.g. yourname/fb-7f3a)";
+        settingsStatus.textContent = "❌ Repo must be owner/repo (e.g. yourname/feedback-repo)";
         return;
       }
       if (!normBranch || !normPath) {
@@ -1677,7 +1677,7 @@
         return;
       }
       if (!normRepo) {
-        settingsStatus.textContent = "⚠️ Please fill box 1: Private Feedback Repo (e.g. yourname/fb-7f3a).";
+        settingsStatus.textContent = "⚠️ Please fill box 1: Private Feedback Repo (e.g. yourname/feedback-repo).";
         return;
       }
       if (!token) {
