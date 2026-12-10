@@ -501,7 +501,7 @@
         <button class="icon-btn" id="fontDownBtn" title="Decrease font">A-</button>
         <button class="icon-btn" id="fontUpBtn" title="Increase font">A+</button>
         <button class="icon-btn" id="themeBtn" title="Switch theme">Theme</button>
-        <button class="icon-btn" id="settingsBtn" title="Feedback sync settings">⚙️</button>
+        <button class="icon-btn" id="settingsBtn" title="Feedback sync settings">⚙️ Sync</button>
       </div>
     </div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -509,11 +509,11 @@
 
   <main class="container">
     <section class="radar-card" id="radarSection">
-      <div class="section-kicker">Layer 1 · 5-Minute Executive Radar</div>
-      <h1>Today's Deep Reading & Music Consensus</h1>
-      <div class="tuning-box"><strong>Today's Taste Tuning:</strong> Issue #1 curated across global journalism, tech/finance, long-form video, and music criticism — targeting ~90 min reading with ~30% Outside Your Bubble depth picks.</div>
+      <div class="section-kicker">Executive Radar · 2026-12-10</div>
+      <h1>Key Signals &amp; High-Scoring Music</h1>
+      
       <ul class="radar-bullets"><li>Geopolitics &amp; Markets: Israel&#x27;s Knesset prepares to swear in a razor-thin Gadi Eisenkot coalition ousting Benjamin Netanyahu (NPR/BBC), while AI CapEx anxiety rattles Wall Street as Nscale halts a $45B Anthropic data center and Nvidia faces a Megaspeed subpoena plus Congressional scrutiny (FT/Bloomberg).</li><li>AI &amp; Tech Reality Checks (Zhihu · 赵泠): Deep technical breakdowns of why 20% text edits halve OpenAI&#x27;s entropy-budgeted textGrain watermark detection, why Anthropic now leads enterprise token spend (~60%+) over OpenAI, and why &#x27;Honghuang 70&#x27; commercial fusion hype confuses an engineering heat test with fusion physics.</li><li>Game Design, Strategy &amp; Finance: A sharp veteran critique of Heroes of Might &amp; Magic: Olden Era shows how PvP balancing and compressed attack/defense formulas broke PvE enjoyment; KPMG&#x27;s &#x27;10 trillion RMB&#x27; China NPL estimate gets audited against Big Four AMC balance sheets and surging retail loan packages.</li><li>Comedy, History &amp; Bilibili Radar: Archival Hu Shih recordings anchor Chai Jing&#x27;s latest historical deep dive; David Letterman takes over Jimmy Kimmel&#x27;s desk while Anthony Fantano pushes back on &#x27;rap is dying&#x27; narratives; Bilibili&#x27;s home feed surfaces Larian&#x27;s new Divinity teaser, Audi&#x27;s subscription ambient lighting, and Hegang&#x27;s youth exodus.</li><li>Outside Your Bubble &amp; New Music: Quanta reports AI helping construct Yang-Mills quantum fields and unpacks Boltzmann Brains; The Guardian dissects OnlyFans&#x27; intimacy economy; Pitchfork leads with 8.3 BNM Philly rap (HappyDranker) and 7.6 punk-shoegaze drill (Polo Perks), both direct hits for your 392-track Spotify profile.</li></ul>
-      <div class="section-kicker" style="margin-top:12px;">Quick Jump Highlights</div>
+      <div class="section-kicker" style="margin-top:12px;">Quick Jump</div>
       <div class="jump-list"><div class="jump-item" data-target="news_751f442d7835"><div><strong>Israel&#x27;s Historic Government Shift: Eisenkot Replaces Netanyahu</strong><span>NEWS · Six-party coalition holding 54 seats ends Netanyahu&#x27;s 19-year tenure across three decades.</span></div><span>7m →</span></div><div class="jump-item" data-target="zhihu_729b48afd947"><div><strong>OpenAI textGrain Watermark Limits &amp; Entropy Budgeting (赵泠)</strong><span>ZHIHU · Why 20% text edits collapse watermark detection and why EU AI Act compliance creates an arms race.</span></div><span>7m →</span></div><div class="jump-item" data-target="zhihu_1900bddb3a5e"><div><strong>How PvP Balance Broke PvE in Heroes of Might &amp; Magic: Olden Era</strong><span>ZHIHU · Formula compression, gutted necromancy/Armageddon builds, and brutal Week-2 AI rushes.</span></div><span>6m →</span></div><div class="jump-item" data-target="news_9e3e05c57ffe"><div><strong>🔭 AI Helps Construct Yang-Mills Quantum Fields (Quanta)</strong><span>NEWS · OpenAI and Anthropic internal models assist mathematicians in rigorous partial Millennium Problem progress.</span></div><span>7m →</span></div><div class="jump-item" data-target="music_da9a46e0e05f"><div><strong>🏅 BNM 8.3: HappyDranker — The Clean Up Crew - Volume 1</strong><span>MUSIC · Vaporwave-laced Philly street rap plus Polo Perks&#x27; punk-shoegaze rap LP (7.6) — tailored to your Spotify DNA.</span></div><span>3m →</span></div></div>
     </section>
 
@@ -555,23 +555,23 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3>Feedback Sync Settings</h3>
+      <h3>Feedback Sync Settings <span style="font-size:12px;font-weight:500;color:var(--text-muted);">v2.2</span></h3>
       <p style="font-size:13px;color:var(--text-muted);margin:0 0 8px 0;">
-        On localhost, 👍/👎 writes straight to <code>data/feedback.jsonl</code>.
-        On mobile GitHub Pages, enter your private feedback repo (e.g. <code>owner/repo</code>) and Fine-grained GitHub PAT (stored only in this browser).
+        Fill <strong>both</strong> your private feedback repo (e.g. <code>username/fb-repo</code>, NOT the Pages repo) and Fine-grained PAT (stored only in this browser).
       </p>
-      <label>GitHub Feedback Repo (owner/repo)</label>
-      <input id="ghRepo" placeholder="username/feedback-repo" autocomplete="off" />
+      <label>GitHub Feedback Repo (owner/repo) — Required</label>
+      <input id="ghRepo" placeholder="username/fb-repo" autocomplete="off" />
       <label>Branch</label>
       <input id="ghBranch" placeholder="main" value="main" autocomplete="off" />
       <label>File Path</label>
       <input id="ghPath" placeholder="data/feedback.jsonl" value="data/feedback.jsonl" autocomplete="off" />
-      <label>Fine-grained PAT (Contents: Read & Write)</label>
+      <label>Fine-grained PAT (Contents: Read &amp; Write) — Required</label>
       <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" />
-      <div id="settingsStatus" style="font-size:12.5px;margin-top:10px;color:var(--text-muted);min-height:18px;"></div>
+      <div id="settingsStatus" style="font-size:12.5px;margin-top:10px;color:var(--text-muted);min-height:18px;word-break:break-word;"></div>
       <div class="modal-actions">
         <button class="btn btn-primary" id="saveSettingsBtn">Save &amp; Sync Pending</button>
-        <button class="btn" id="exportFbBtn">Export feedback.jsonl</button>
+        <button class="btn" id="copyFbBtn">Copy JSONL</button>
+        <button class="btn" id="exportFbBtn">Export</button>
         <button class="btn" id="closeSettingsBtn">Close</button>
       </div>
     </div>
@@ -672,15 +672,57 @@
       });
     }
 
+    function safeStorageGet(k, fallback) {
+      try {
+        const v = localStorage.getItem(k);
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(k, v) {
+      try {
+        localStorage.setItem(k, v);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? fallback : parsed;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function fetchWithTimeout(url, options, timeoutMs) {
+      const ms = timeoutMs || 15000;
+      if (typeof AbortController === "undefined") {
+        return fetch(url, options);
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     const readKey = "db_read_" + briefData.date;
     const voteKey = "db_votes_" + briefData.date;
     const logKey = "db_feedback_log";
     const syncedKey = "db_synced_events";
-    const readSet = new Set(JSON.parse(localStorage.getItem(readKey) || "[]"));
-    const voteMap = JSON.parse(localStorage.getItem(voteKey) || "{}");
-    const syncedSet = new Set(JSON.parse(localStorage.getItem(syncedKey) || "[]"));
+    const readSet = new Set(safeJsonParse(safeStorageGet(readKey, "[]"), []));
+    const voteMap = safeJsonParse(safeStorageGet(voteKey, "{}"), {});
+    const syncedSet = new Set(safeJsonParse(safeStorageGet(syncedKey, "[]"), []));
     let activeFilter = "all";
     let ghQueue = Promise.resolve();
+    let lastSyncError = "";
 
     function eventKey(ev) {
       return [ev.timestamp || "", ev.item_id || "", ev.vote || "", (ev.note || "").slice(0, 40)].join("|");
@@ -688,15 +730,43 @@
 
     function saveSyncedSet() {
       const arr = Array.from(syncedSet);
-      localStorage.setItem(syncedKey, JSON.stringify(arr.slice(-1000)));
+      safeStorageSet(syncedKey, JSON.stringify(arr.slice(-1000)));
+    }
+
+    function getPendingEvents() {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      return logs.filter(ev => !syncedSet.has(eventKey(ev)));
+    }
+
+    function updateSyncBadge() {
+      const btn = document.getElementById("settingsBtn");
+      if (!btn) return;
+      const host = window.location.hostname;
+      if (host === "127.0.0.1" || host === "localhost") {
+        btn.textContent = "⚙️ Local";
+        return;
+      }
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents().length;
+      if (!ghRepo || !ghToken) {
+        btn.textContent = pending ? ("⚙️ Setup (" + pending + ")") : "⚙️ Setup";
+      } else if (lastSyncError) {
+        btn.textContent = "⚙️ Sync ⚠️";
+      } else if (pending > 0) {
+        btn.textContent = "⚙️ Pending (" + pending + ")";
+      } else {
+        btn.textContent = "⚙️ Sync ✓";
+      }
     }
 
     function setCardStatus(id, statusEl, text) {
       if (statusEl) statusEl.textContent = text;
       if (voteMap[id]) {
         voteMap[id].status = text;
-        localStorage.setItem(voteKey, JSON.stringify(voteMap));
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
       }
+      updateSyncBadge();
     }
 
     function applyFilter(filter) {
@@ -744,6 +814,7 @@
     }
 
     function applySavedVotes() {
+      const pendingIds = new Set(getPendingEvents().map(ev => ev.item_id));
       Object.keys(voteMap).forEach(id => {
         const card = findCardById(id);
         if (!card) return;
@@ -753,18 +824,32 @@
         if (likeBtn) likeBtn.classList.toggle("active-like", v === "like");
         if (disBtn) disBtn.classList.toggle("active-dislike", v === "dislike");
         const st = card.querySelector(".fb-status");
-        if (st && voteMap[id].status) st.textContent = voteMap[id].status;
+        let savedStatus = voteMap[id].status || "";
+        // Never leave stale in-flight text after reload
+        if (savedStatus === "Saving..." || savedStatus === "Syncing to GitHub...") {
+          savedStatus = pendingIds.has(id) ? "⏳ Pending sync (tap ⚙️)" : "✓ Synced to GitHub";
+          voteMap[id].status = savedStatus;
+          safeStorageSet(voteKey, JSON.stringify(voteMap));
+        }
+        if (st && savedStatus) st.textContent = savedStatus;
       });
     }
 
     async function pushEventsToGitHub(eventsToPush) {
-      const ghRepo = normalizeRepo(localStorage.getItem("db_gh_repo") || "");
-      const ghToken = (localStorage.getItem("db_gh_token") || "").trim();
-      const ghBranch = normalizeBranch(localStorage.getItem("db_gh_branch") || "main");
-      const ghPath = normalizePath(localStorage.getItem("db_gh_path") || "data/feedback.jsonl");
+      const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+      const ghRepo = normalizeRepo(rawRepo);
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const ghBranch = normalizeBranch(safeStorageGet("db_gh_branch", "main"));
+      const ghPath = normalizePath(safeStorageGet("db_gh_path", "data/feedback.jsonl"));
 
-      if (!ghToken || !ghRepo) {
-        return { ok: false, reason: !ghRepo && (localStorage.getItem("db_gh_repo") || "").trim() ? "Invalid repo format (use owner/repo)" : "Not configured (tap ⚙️)" };
+      if (!ghRepo && !ghToken) {
+        return { ok: false, reason: "Missing Repo and PAT (tap ⚙️)" };
+      }
+      if (!ghRepo) {
+        return { ok: false, reason: rawRepo ? "Invalid repo format (use owner/repo)" : "Missing Feedback Repo in ⚙️" };
+      }
+      if (!ghToken) {
+        return { ok: false, reason: "Missing PAT in ⚙️" };
       }
       if (!ghBranch || !ghPath) {
         return { ok: false, reason: "Invalid branch or file path in ⚙️" };
@@ -778,7 +863,8 @@
 
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
-          const getResp = await fetch(apiUrl + "?ref=" + encodeURIComponent(ghBranch), { headers: headers });
+          const bust = "&_t=" + Date.now() + "_" + attempt;
+          const getResp = await fetchWithTimeout(apiUrl + "?ref=" + encodeURIComponent(ghBranch) + bust, { headers: headers }, 15000);
           let existing = "";
           let sha = undefined;
           if (getResp.status === 200) {
@@ -794,10 +880,12 @@
               const errBody = await getResp.json();
               detail = errBody && errBody.message ? ": " + errBody.message : "";
             } catch (e) {}
-            return { ok: false, reason: "HTTP " + getResp.status + detail };
+            lastSyncError = "HTTP " + getResp.status + detail;
+            return { ok: false, reason: lastSyncError };
           }
 
           if (!eventsToPush.length) {
+            lastSyncError = "";
             return { ok: true, synced: 0, repo: ghRepo };
           }
 
@@ -823,6 +911,7 @@
           if (!freshLines.length) {
             eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
             saveSyncedSet();
+            lastSyncError = "";
             return { ok: true, synced: 0, repo: ghRepo };
           }
 
@@ -836,14 +925,15 @@
           const putBody = { message: msg, content: b64, branch: ghBranch };
           if (sha) putBody.sha = sha;
 
-          const putResp = await fetch(apiUrl, {
+          const putResp = await fetchWithTimeout(apiUrl, {
             method: "PUT",
             headers: Object.assign({}, headers, { "Content-Type": "application/json" }),
             body: JSON.stringify(putBody)
-          });
+          }, 15000);
           if (putResp.ok) {
             eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
             saveSyncedSet();
+            lastSyncError = "";
             return { ok: true, synced: freshLines.length, repo: ghRepo };
           }
           if (putResp.status === 409 && attempt < 2) {
@@ -854,12 +944,18 @@
             const errBody = await putResp.json();
             putDetail = errBody && errBody.message ? ": " + errBody.message : "";
           } catch (e) {}
-          return { ok: false, reason: "PUT HTTP " + putResp.status + putDetail };
+          lastSyncError = "PUT HTTP " + putResp.status + putDetail;
+          return { ok: false, reason: lastSyncError };
         } catch (err) {
-          return { ok: false, reason: "Network error (" + (err && err.message ? err.message : "offline") + ")" };
+          const isTimeout = err && err.name === "AbortError";
+          lastSyncError = isTimeout
+            ? "Timeout (15s) reaching api.github.com — check network/VPN"
+            : ("Network error (" + (err && err.message ? err.message : "offline") + ")");
+          return { ok: false, reason: lastSyncError };
         }
       }
-      return { ok: false, reason: "Conflict retry limit exceeded (HTTP 409)" };
+      lastSyncError = "Conflict retry limit exceeded (HTTP 409)";
+      return { ok: false, reason: lastSyncError };
     }
 
     function enqueueGitHubPush(eventsToPush) {
@@ -869,40 +965,53 @@
     }
 
     async function persistFeedback(eventObj, statusEl) {
-      const logs = JSON.parse(localStorage.getItem(logKey) || "[]");
-      logs.push(eventObj);
-      localStorage.setItem(logKey, JSON.stringify(logs));
+      try {
+        const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+        logs.push(eventObj);
+        safeStorageSet(logKey, JSON.stringify(logs));
 
-      const host = window.location.hostname;
-      if (host === "127.0.0.1" || host === "localhost") {
-        try {
-          const resp = await fetch("/api/feedback", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(eventObj)
-          });
-          if (resp.ok) {
-            syncedSet.add(eventKey(eventObj));
-            saveSyncedSet();
-            setCardStatus(eventObj.item_id, statusEl, "Saved locally");
-            return;
-          }
-        } catch (err) {}
-      }
-
-      const ghRepo = normalizeRepo(localStorage.getItem("db_gh_repo") || "");
-      const ghToken = (localStorage.getItem("db_gh_token") || "").trim();
-      if (ghRepo && ghToken) {
-        setCardStatus(eventObj.item_id, statusEl, "Syncing to GitHub...");
-        const res = await enqueueGitHubPush([eventObj]);
-        if (res.ok) {
-          setCardStatus(eventObj.item_id, statusEl, "✓ Synced to GitHub");
-        } else {
-          setCardStatus(eventObj.item_id, statusEl, "Sync failed: " + res.reason);
+        const host = window.location.hostname;
+        if (host === "127.0.0.1" || host === "localhost") {
+          try {
+            const resp = await fetchWithTimeout("/api/feedback", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(eventObj)
+            }, 8000);
+            if (resp.ok) {
+              syncedSet.add(eventKey(eventObj));
+              saveSyncedSet();
+              setCardStatus(eventObj.item_id, statusEl, "✓ Saved locally");
+              return;
+            }
+          } catch (err) {}
         }
-        return;
+
+        const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+        const ghRepo = normalizeRepo(rawRepo);
+        const ghToken = safeStorageGet("db_gh_token", "").trim();
+        if (ghRepo && ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "Syncing to GitHub...");
+          const res = await enqueueGitHubPush([eventObj]);
+          if (res.ok) {
+            setCardStatus(eventObj.item_id, statusEl, "✓ Synced to GitHub");
+          } else {
+            setCardStatus(eventObj.item_id, statusEl, "❌ " + res.reason);
+          }
+          return;
+        }
+        if (ghToken && !ghRepo) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing Feedback Repo in ⚙️");
+          return;
+        }
+        if (ghRepo && !ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing PAT in ⚙️");
+          return;
+        }
+        setCardStatus(eventObj.item_id, statusEl, "Saved on device (tap ⚙️ to sync)");
+      } catch (err) {
+        setCardStatus(eventObj.item_id, statusEl, "❌ " + (err && err.message ? err.message : "Unexpected error"));
       }
-      setCardStatus(eventObj.item_id, statusEl, "Saved on device (configure ⚙️)");
     }
 
     document.getElementById("feedContainer").addEventListener("click", (e) => {
@@ -956,7 +1065,8 @@
         };
         const st = card.querySelector(".fb-status");
         voteMap[id] = { vote: vote, status: "Saving..." };
-        localStorage.setItem(voteKey, JSON.stringify(voteMap));
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        if (st) st.textContent = "Saving...";
         persistFeedback(ev, st);
         return;
       }
@@ -989,7 +1099,8 @@
         };
         const st = card.querySelector(".fb-status");
         voteMap[id] = { vote: vote, status: "Saving..." };
-        localStorage.setItem(voteKey, JSON.stringify(voteMap));
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        if (st) st.textContent = "Saving...";
         persistFeedback(ev, st);
         drawer.classList.remove("open");
       }
@@ -1020,24 +1131,20 @@
     const modal = document.getElementById("settingsModal");
     const settingsStatus = document.getElementById("settingsStatus");
 
-    function getPendingEvents() {
-      const logs = JSON.parse(localStorage.getItem(logKey) || "[]");
-      return logs.filter(ev => !syncedSet.has(eventKey(ev)));
-    }
-
     document.getElementById("settingsBtn").addEventListener("click", () => {
-      document.getElementById("ghRepo").value = localStorage.getItem("db_gh_repo") || "";
-      document.getElementById("ghBranch").value = localStorage.getItem("db_gh_branch") || "main";
-      document.getElementById("ghPath").value = localStorage.getItem("db_gh_path") || "data/feedback.jsonl";
-      document.getElementById("ghToken").value = localStorage.getItem("db_gh_token") || "";
+      document.getElementById("ghRepo").value = safeStorageGet("db_gh_repo", "");
+      document.getElementById("ghBranch").value = safeStorageGet("db_gh_branch", "main");
+      document.getElementById("ghPath").value = safeStorageGet("db_gh_path", "data/feedback.jsonl");
+      document.getElementById("ghToken").value = safeStorageGet("db_gh_token", "");
       const pending = getPendingEvents().length;
       settingsStatus.textContent = pending
         ? (pending + " local vote(s) waiting to sync. Tap Save & Sync Pending.")
-        : "No pending local votes.";
+        : (lastSyncError ? ("Last error: " + lastSyncError) : "No pending local votes.");
       modal.classList.add("open");
     });
     document.getElementById("closeSettingsBtn").addEventListener("click", () => modal.classList.remove("open"));
     document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const saveBtn = document.getElementById("saveSettingsBtn");
       const rawRepo = document.getElementById("ghRepo").value.trim();
       const normRepo = normalizeRepo(rawRepo);
       const normBranch = normalizeBranch(document.getElementById("ghBranch").value);
@@ -1045,7 +1152,7 @@
       const token = document.getElementById("ghToken").value.trim();
 
       if (rawRepo && !normRepo) {
-        settingsStatus.textContent = "❌ Repo must be owner/repo (e.g. username/feedback-repo)";
+        settingsStatus.textContent = "❌ Repo must be owner/repo (e.g. username/fb-repo)";
         return;
       }
       if (!normBranch || !normPath) {
@@ -1053,33 +1160,54 @@
         return;
       }
       document.getElementById("ghRepo").value = normRepo;
-      localStorage.setItem("db_gh_repo", normRepo);
-      localStorage.setItem("db_gh_branch", normBranch);
-      localStorage.setItem("db_gh_path", normPath);
-      localStorage.setItem("db_gh_token", token);
+      safeStorageSet("db_gh_repo", normRepo);
+      safeStorageSet("db_gh_branch", normBranch);
+      safeStorageSet("db_gh_path", normPath);
+      safeStorageSet("db_gh_token", token);
+      updateSyncBadge();
 
       if (!normRepo || !token) {
-        settingsStatus.textContent = "Settings saved (GitHub sync disabled until both Repo and PAT are filled).";
+        settingsStatus.textContent = "⚠️ Both Feedback Repo and PAT are required for GitHub sync.";
         return;
       }
 
-      const pending = getPendingEvents();
-      settingsStatus.textContent = "Testing connection & syncing " + pending.length + " pending vote(s)...";
-      const res = await enqueueGitHubPush(pending);
-      if (res.ok) {
-        if (pending.length) {
-          pending.forEach(ev => {
-            const card = findCardById(ev.item_id);
-            setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
-          });
+      saveBtn.disabled = true;
+      try {
+        const pending = getPendingEvents();
+        settingsStatus.textContent = "Testing connection & syncing " + pending.length + " pending vote(s)...";
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          if (pending.length) {
+            pending.forEach(ev => {
+              const card = findCardById(ev.item_id);
+              setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+            });
+          }
+          settingsStatus.textContent = "✅ Connected to " + res.repo + (res.synced ? (" · Synced " + res.synced + " vote(s)!") : " · Ready (0 pending).");
+        } else {
+          settingsStatus.textContent = "❌ " + res.reason;
         }
-        settingsStatus.textContent = "✅ Connected to " + res.repo + (res.synced ? (" · Synced " + res.synced + " vote(s)!") : " · Ready (0 pending).");
-      } else {
-        settingsStatus.textContent = "❌ " + res.reason;
+      } finally {
+        saveBtn.disabled = false;
+        updateSyncBadge();
+      }
+    });
+    document.getElementById("copyFbBtn").addEventListener("click", async () => {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
+      if (!text) {
+        settingsStatus.textContent = "No feedback votes recorded on this device yet.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        settingsStatus.textContent = "✅ Copied " + logs.length + " vote(s) to clipboard!";
+      } catch (e) {
+        settingsStatus.textContent = "Clipboard blocked — use Export instead.";
       }
     });
     document.getElementById("exportFbBtn").addEventListener("click", () => {
-      const logs = JSON.parse(localStorage.getItem(logKey) || "[]");
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
       const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
       const blob = new Blob([text], { type: "application/x-ndjson" });
       const url = URL.createObjectURL(blob);
@@ -1092,6 +1220,25 @@
 
     applySavedVotes();
     updateProgress();
+    updateSyncBadge();
+
+    // Auto-flush pending votes on page load if GitHub credentials are already configured
+    (async function autoFlushPending() {
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents();
+      if (ghRepo && ghToken && pending.length > 0) {
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          pending.forEach(ev => {
+            const card = findCardById(ev.item_id);
+            setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+          });
+        } else {
+          updateSyncBadge();
+        }
+      }
+    })();
   })();
   </script>
 </body>
