@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https:; connect-src 'self' https://api.github.com; script-src 'unsafe-inline'; font-src 'self' data:;" />
+  <title>Daily Brief · 2026-12-12</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.9);
+      --surface-2: #f0ede6;
+      --text: #1c1b18;
+      --text-muted: #5e5b52;
+      --border: #e4dfd5;
+      --accent: #1d4ed8;
+      --accent-btn: #1d4ed8;
+      --on-accent: #ffffff;
+      --accent-soft: #e8efff;
+      --serendipity: #7c3aed;
+      --serendipity-soft: #f3ecff;
+      --spotify: #1DB954;
+      --like: #15803d;
+      --like-soft: #dcfce7;
+      --dislike: #b91c1c;
+      --dislike-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --serif: Georgia, "Charter", "Noto Serif", "Noto Serif SC", "Songti SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      --body-size: 17px;
+      --topbar-h: 72px;
+    }
+    html[data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6ea;
+      --surface-glass: rgba(251, 246, 234, 0.92);
+      --surface-2: #ebe0c8;
+      --text: #2b2318;
+      --text-muted: #6b5b47;
+      --border: #dfd1b4;
+      --accent: #8b4513;
+      --accent-btn: #8b4513;
+      --on-accent: #ffffff;
+      --accent-soft: #efe2cc;
+      --serendipity: #6d28d9;
+      --serendipity-soft: #efe5f6;
+      --like: #166534;
+      --like-soft: #e4eed9;
+      --dislike: #991b1b;
+      --dislike-soft: #f6e1dc;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0d10;
+      --surface: #14171c;
+      --surface-glass: rgba(20, 23, 28, 0.9);
+      --surface-2: #1c2028;
+      --text: #e7e9ee;
+      --text-muted: #98a0ae;
+      --border: #272c36;
+      --accent: #60a5fa;
+      --accent-btn: #2563eb;
+      --on-accent: #ffffff;
+      --accent-soft: #172554;
+      --serendipity: #c084fc;
+      --serendipity-soft: #2e1065;
+      --like: #4ade80;
+      --like-soft: #052e16;
+      --dislike: #f87171;
+      --dislike-soft: #450a0a;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--surface-2);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .icon-btn, select.archive-select {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn.sync-warn {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .icon-btn.sync-ok {
+      border-color: var(--like);
+      background: var(--like-soft);
+      color: var(--like);
+    }
+    .icon-btn:hover, select.archive-select:hover, .btn:hover, .pill:hover, .fb-btn:hover {
+      filter: brightness(0.97);
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left));
+    }
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .radar-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .radar-card h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .radar-toggle {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .radar-body.collapsed { display: none; }
+    .tuning-box {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin: 10px 0 12px 0;
+    }
+    .radar-bullets {
+      margin: 10px 0 14px 0;
+      padding-left: 18px;
+      font-size: calc(var(--body-size) - 1.5px);
+    }
+    .radar-bullets li { margin-bottom: 8px; }
+    .jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .jump-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .jump-item strong { display: block; font-size: 14px; line-height: 1.3; }
+    .jump-item span { font-size: 12.5px; color: var(--text-muted); }
+    .jump-time {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--accent) !important;
+    }
+    .toolbar-sticky-wrap {
+      margin-bottom: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .search-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .filter-wrap {
+      position: relative;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 20px 8px 0;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: calc(var(--topbar-h) + 12px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card.is-read {
+      border-left: 4px solid var(--like);
+    }
+    .card.is-read .card-title,
+    .card.is-read .teaser {
+      opacity: 0.72;
+    }
+    .card.just-jumped {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .badge-platform { color: #fff; }
+    html[data-theme="dark"] .badge-platform-news {
+      background: #334155 !important;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .badge-serendipity {
+      background: var(--serendipity-soft);
+      color: var(--serendipity);
+    }
+    .badge-bnm {
+      background: #dc2626;
+      color: #fff;
+    }
+    .badge-demo {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .card-title {
+      margin: 0 0 4px 0;
+      font-size: 19px;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+    .orig-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .byline {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .teaser {
+      margin: 0 0 12px 0;
+      padding-left: 18px;
+      font-size: calc(var(--body-size) - 1.5px);
+    }
+    .teaser li { margin-bottom: 5px; }
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent-btn);
+      color: var(--on-accent);
+      border-color: var(--accent-btn);
+    }
+    .btn-spotify {
+      background: var(--spotify);
+      color: #052e16;
+      border-color: var(--spotify);
+      font-weight: 800;
+    }
+    .deep-dive {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--serif);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      max-width: 65ch;
+    }
+    .deep-dive.open { display: block; }
+    .deep-dive h4 {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 16px 0 6px 0;
+    }
+    .deep-dive h4:first-child { margin-top: 0; }
+    .deep-dive p { margin: 0 0 10px 0; }
+    .deep-dive ul { margin: 0 0 10px 0; padding-left: 20px; }
+    .deep-dive li { margin-bottom: 7px; }
+    .deep-dive-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--sans);
+    }
+    .feedback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .fb-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fb-btn.active-like {
+      background: var(--like-soft);
+      color: var(--like);
+      border-color: var(--like);
+    }
+    .fb-btn.active-dislike {
+      background: var(--dislike-soft);
+      color: var(--dislike);
+      border-color: var(--dislike);
+    }
+    .fb-btn.active-read {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .fb-drawer {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .fb-drawer.open { display: block; }
+    .fb-drawer-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.hidden { display: none; }
+    .chip.selected {
+      background: var(--accent-btn);
+      color: var(--on-accent);
+      border-color: var(--accent-btn);
+    }
+    .fb-note-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fb-note-row input {
+      flex: 1 1 180px;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .fb-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+    .music-header {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .album-cover {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .album-placeholder {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1db95433, #1d4ed833);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 4px 0;
+    }
+    .score-pill {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .score-pill.high-score {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .music-subline {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 28px 18px;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+    .empty-state.open { display: block; }
+    .empty-state p { margin: 0 0 12px 0; font-size: 14.5px; }
+    .back-to-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 40;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-to-top.visible { display: inline-flex; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .modal h3 { margin: 0 0 8px 0; }
+    .modal label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 4px 0; }
+    .modal input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .modal input.input-missing {
+      border-color: var(--dislike);
+      box-shadow: 0 0 0 2px var(--dislike-soft);
+    }
+    .modal details {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .modal details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) {
+      .topbar-inner { padding-top: 6px; padding-bottom: 6px; gap: 6px; }
+      .icon-btn, select.archive-select { min-height: 36px; padding: 0 8px; font-size: 12.5px; }
+      .radar-card { padding: 14px; }
+      .card { padding: 14px; }
+      .card-title { font-size: 17.5px; }
+      .album-cover, .album-placeholder { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Daily Brief · 2026-12-12</span>
+        <span class="progress-text" id="progressText">0 / 0 read</span>
+      </div>
+      <div class="controls">
+        <select class="archive-select" id="archiveSelect" aria-label="Select issue date"><option value="../index.html">Latest</option><option value="2026-12-12.html" selected>2026-12-12</option></select>
+        <button type="button" class="icon-btn" id="fontDownBtn" aria-label="Decrease font size" title="Decrease font">A-</button>
+        <button type="button" class="icon-btn" id="fontUpBtn" aria-label="Increase font size" title="Increase font">A+</button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch reading theme" title="Switch theme">☀️ Light</button>
+        <button type="button" class="icon-btn" id="settingsBtn" aria-label="Feedback sync settings" title="Feedback sync settings">⚙️ Sync</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="radar-card" id="radarSection">
+      <div class="radar-header">
+        <div>
+          <div class="section-kicker">Executive Radar · 2026-12-12</div>
+          <h1>Key Signals &amp; High-Scoring Music</h1>
+        </div>
+        <button type="button" class="radar-toggle" id="radarToggleBtn" aria-expanded="true" aria-controls="radarBody">Hide</button>
+      </div>
+      <div class="radar-body" id="radarBody">
+        <div class="tuning-box"><strong>Today's Taste Tuning:</strong> Processed 6 feedback votes (4 👍, 2 👎). Exploration ratio now 30%.</div>
+        <ul class="radar-bullets"><li><strong>AI &amp; Frontier Math:</strong> Anthropic and OpenAI quietly posted AI-generated disproofs of the 4D smooth Poincaré conjecture and invariant subspace problem, alongside 4.5M lines of Lean code resolving algebraic singularities.</li><li><strong>Semiconductors &amp; Markets:</strong> Anthropic replaces CoreWeave in the Nasdaq 100 reconstitution, while analysts scrutinize unverified yield-failure claims around OpenAI&#x27;s custom Jalapeño chip.</li><li><strong>Geopolitics &amp; Macro:</strong> Kyiv&#x27;s deadliest car bombing in years and bus strikes in Zaporizhzhia killed 29 even as Trump, Putin, and Zelensky floated holiday ceasefires; meanwhile, US FX and bond interventions lost momentum.</li><li><strong>Finance &amp; Cyber Risk:</strong> A 9-day tech outage at Principal Financial locked 11.3M participants out of $625B in 401(k) assets, spotlighting regulatory staffing gaps amid AI-driven cyber threats.</li><li><strong>Sports &amp; Society:</strong> Boston suffocated San Antonio&#x27;s rim attack to win the NBA Cup 94–84 behind Paul George&#x27;s clutch shooting, while deep-dive Chinese essays examine 1968 student radicals turned capitalists and youth dopamine addiction.</li></ul>
+        <div class="section-kicker" style="margin-top:12px;">Quick Jump</div>
+        <div class="jump-list"><button type="button" class="jump-item" data-target="news_6372549b903f"><div><strong>AI Disproves 4D Smooth Poincaré &amp; Solves Invariant Subspace</strong><span>NEWS · AI models have begun quietly settling century-old open conjectures in topology and functional analysis faster than traditional peer review can track.</span></div><span class="jump-time">7m →</span></button><button type="button" class="jump-item" data-target="zhihu_30d51b0c4a2e"><div><strong>Auditing OpenAI&#x27;s &#x27;Jalapeño&#x27; Chip Yield Crisis &amp; Key Departures</strong><span>ZHIHU · Despite architect Mark Gottscho&#x27;s exit to Discovery Loop, technical scrutiny shows &#x27;severe yield failure&#x27; claims conflate FMAX with performance-per-watt and ignore binning.</span></div><span class="jump-time">6m →</span></button><button type="button" class="jump-item" data-target="news_bdee5ac86707"><div><strong>9-Day Principal Outage Locks 11.3M Americans Out of $625B in 401(k)s</strong><span>NEWS · A prolonged security lockdown leaves retirement savers unable to verify or withdraw funds while exposing how non-leak outages bypass consumer disclosure rules.</span></div><span class="jump-time">6m →</span></button><button type="button" class="jump-item" data-target="zhihu_b20a5ff128f2"><div><strong>Celtics 94–84 Spurs: How Boston Took Away Wembanyama&#x27;s Rim</strong><span>ZHIHU · Boston slowed the pace, surrendered early threes, and used dual big-wing creation from Tatum and George to hand Wembanyama his first zero-block game of the season.</span></div><span class="jump-time">6m →</span></button><button type="button" class="jump-item" data-target="zhihu_35d82c717ec7"><div><strong>From Zenkyoto Barricades to Sukiya: The Turn of Japan&#x27;s 1968 Radicals</strong><span>ZHIHU · The trajectory of late Sukiya founder Kentaro Ogawa illustrates how Tokyo University&#x27;s militant New Left pivoted from anti-capitalist revolt into Japan&#x27;s corporate elite.</span></div><span class="jump-time">7m →</span></button></div>
+      </div>
+    </section>
+
+    <div class="toolbar-sticky-wrap">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search titles, authors, topics, or deep dives..." aria-label="Search brief cards" />
+      </div>
+      <div class="filter-wrap">
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter items">
+          <button type="button" class="pill active" data-filter="all" data-base-label="All" aria-pressed="true">All</button>
+          <button type="button" class="pill" data-filter="must" data-base-label="🔥 Must-Read" aria-pressed="false">🔥 Must-Read</button>
+          <button type="button" class="pill" data-filter="serendipity" data-base-label="🔭 Outside Bubble" aria-pressed="false">🔭 Outside Bubble</button>
+          <button type="button" class="pill" data-filter="zhihu" data-base-label="知乎" aria-pressed="false">知乎</button>
+          <button type="button" class="pill" data-filter="news" data-base-label="🌍 News" aria-pressed="false">🌍 News</button>
+          <button type="button" class="pill" data-filter="youtube" data-base-label="YouTube" aria-pressed="false">YouTube</button>
+          <button type="button" class="pill" data-filter="wechat" data-base-label="公众号" aria-pressed="false">公众号</button>
+          <button type="button" class="pill" data-filter="music" data-base-label="🎵 Music" aria-pressed="false">🎵 Music</button>
+          <button type="button" class="pill" data-filter="reddit" data-base-label="Reddit" aria-pressed="false">Reddit</button>
+          <button type="button" class="pill" data-filter="bilibili" data-base-label="B站" aria-pressed="false">B站</button>
+          <button type="button" class="pill" data-filter="unread" data-base-label="Unread" aria-pressed="false">Unread</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState" role="status" aria-live="polite">
+      <p id="emptyStateMsg">No items match this filter.</p>
+      <button type="button" class="btn btn-primary" id="resetFilterBtn">Show All Items</button>
+    </div>
+
+    <section id="feedContainer"><article class="card" data-id="news_6372549b903f" data-platform="news" data-serendipity="true" data-must="true" data-score="0.96" data-mins="7"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 96%</span><span class="badge">7 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Frontier Science &amp; Math</span><span class="badge">AI &amp; Machine Learning</span></div><h2 class="card-title">The AI Avalanche Continues to Sweep Over Math</h2><div class="byline">Quanta Magazine · 2026-12-11</div><ul class="teaser"><li>Anthropic and OpenAI quietly updated repositories in early December with proofs settling the invariant subspace problem and disproving the 4D smooth Poincaré conjecture.</li><li>An anonymous submission delivered 4.5 million lines of Lean code resolving singularities in algebraic geometry, while Anthropic&#x27;s Levent Alpöge claimed an AI-assisted proof of the abc conjecture.</li><li>Fields medalist Terence Tao notes Anthropic&#x27;s infinite-dimensional counterexample is surprisingly elementary—built through relentless construction rather than heavy machinery.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_6372549b903f" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_6372549b903f"><h4>Core Thesis</h4><p>Frontier AI models have crossed a threshold where major mathematical breakthroughs no longer arrive as isolated PR events, but as a continuous, unceremonious stream of repository updates and formal Lean proofs that reshape the research landscape faster than human verification can absorb.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Functional analysis via brute-force persistence: While finite-dimensional matrices always preserve at least one invariant subspace (the mechanism underpinning Google&#x27;s original PageRank), Anthropic constructed an infinite-dimensional space and operator with no non-trivial invariant subspace.</li><li>Topology&#x27;s stubborn fourth dimension falls: Although topological 4D Poincaré was proven by Michael Freedman in 1981 and 3D by Perelman in 2003, OpenAI constructed a 4D structure topologically equivalent to a 4-sphere that cannot be smoothly mapped onto it, disproving the 4D smooth Poincaré conjecture.</li><li>Verification bottleneck shifts to formalization: With an anonymous sender submitting 4.5 million lines of Lean proof code for resolution of singularities and Levent Alpöge announcing Claude-assisted number theory proofs (including the abc conjecture) ahead of full write-ups, mathematical trust is shifting toward machine-checkable Lean code and researcher track records.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Timeline of early December 2026 drops: Dec 2 (Anthropic invariant subspace counterexample), Dec 4 (OpenAI 4D smooth Poincaré disproof), Dec 6 (4.5M lines of Lean sent to Princeton mathematicians), Dec 7 (Alpöge announces abc conjecture proof following his November Riemann hypothesis proof).</li><li>Terence Tao on Anthropic&#x27;s invariant subspace proof: &#x27;surprisingly elementary... a construction that does not require any advanced machinery, just a lot of persistence and experimentation.&#x27;</li><li>University of Washington mathematician Max Lieblich calls the models &#x27;an alien oracle&#x27; extending mathematical maps built over millennia.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Senior mathematicians express awe mixed with disorientation: Alpöge&#x27;s withheld full proofs for the abc conjecture would normally trigger skepticism, yet his prior Riemann hypothesis verification has led peers to take statements seriously while formal Lean verification becomes the new gold standard.</p><h4>Why It Matters To You</h4><p>Marks an inflection point in automated reasoning, showing how persistent search combined with formal proof assistants like Lean turns AI from a coding copilot into an autonomous scientific discovery engine.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_6372549b903f"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_30d51b0c4a2e" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.95" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 95%</span><span class="badge">6 min</span><span class="badge">AI &amp; Semiconductors</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">Auditing Claims of Severe Yield Failures and Departures on OpenAI&#x27;s Jalapeño Chip</h2><div class="orig-title">Original: OpenAI 自研芯片Jalapeño被曝遭遇严重良率问题，多名早期核心工程师离职，如何看待这一消息？</div><div class="byline">赵泠 · 2026-12-12</div><ul class="teaser"><li>Key architect Mark Gottscho—veteran of Google TPUv4–v6e and SambaNova—has reportedly departed OpenAI&#x27;s custom Jalapeño chip program for Jeff Dean&#x27;s Discovery Loop.</li><li>Rumors allege only ~30% of A0 chips hit 2GHz within a 700W envelope due to NoC, floating-point, or memory controller instability, sparking friction with Broadcom.</li><li>A skeptical technical audit shows the leaker provides zero wafer-defect data and conflates a 25% performance-per-watt B0 gain with FMAX recovery.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_30d51b0c4a2e" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2114457496295362752/answer/2115051012700610682" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_30d51b0c4a2e"><h4>Core Thesis</h4><p>While losing a foundational hardware-software co-design leader like Mark Gottscho is a tangible operational blow to OpenAI&#x27;s custom silicon effort, viral claims of a catastrophic &#x27;Jalapeño&#x27; yield failure rest on shaky inference rather than verified fab metrics.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Talent loss is concrete: Gottscho owned Jalapeño&#x27;s RTL base library, functional/performance simulators, low-level compiler, runtime, bit-exact numerical models, and silicon bring-up—making his exit (alongside up to 12 reported departures) a genuine execution risk.</li><li>Credibility &amp; metric audit: Quant Data audited 79 finance influencers and found source &#x27;Irrational Analysis&#x27; was 1 of only 3 to pass (59% win rate, 16% median excess return across 54 trades), yet his Jalapeño post omits wafer test yields and defect densities.</li><li>FMAX vs. Performance-per-Watt confusion: The leaker inferred a disastrous A0 tape-out by claiming a 25% FMAX jump from A0 to B0 on the same TSMC N3P node; however, OpenAI and SemiAnalysis cited a 25% improvement in performance-per-watt—achievable via voltage tuning, power gating, and firmware optimization rather than fixing broken logic.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Alleged A0 target vs. failure rumor: only 30 out of 100 chips supposedly reached 2GHz under 700W power, with blame shifting between OpenAI and Broadcom over NoC, FP units, and memory controllers.</li><li>Standard A0 silicon norms: an FMAX shortfall within -5% on A0 spin is normal; -10% to -15% is a serious error; -25% is catastrophic, though binning (like selling i5 and i7 from one wafer) mitigates yield loss.</li><li>Digital logic PVT (Process, Voltage, Temperature) behavior is well-modeled by modern EDA tools, whereas analog circuitry remains sensitive and prone to post-tape-out surprises.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Commenters split between structural alarm over OpenAI&#x27;s Broadcom outsourcing and talent bleed to Discovery Loop, versus skepticism toward financial Twitter extrapolations that treat A0-to-B0 power-efficiency gains as proof of defective first silicon.</p><h4>Why It Matters To You</h4><p>Provides a disciplined engineering framework for separating real semiconductor supply-chain bottlenecks from speculative market noise as AI labs race to break Nvidia&#x27;s hardware monopoly.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_30d51b0c4a2e"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_b20a5ff128f2" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.94" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 94%</span><span class="badge">6 min</span><span class="badge">Sports &amp; Esports (LoL LPL/LCK, NBA/Spurs, Football)</span></div><h2 class="card-title">2026–27 NBA Cup Final: How Boston&#x27;s Defensive Blueprint Neutralized Wembanyama (84–94)</h2><div class="orig-title">Original: 2627赛季NBA杯决赛马刺 84:94 凯尔特人，如何评价这场比赛？</div><div class="byline">张佳玮 · 2026-12-12</div><ul class="teaser"><li>Boston beat San Antonio 94–84 in Indianapolis despite Jayson Tatum shooting 5-for-21, as Paul George delivered 17 shots/8 makes and dagger threes in his former home arena.</li><li>The Celtics executed a surgical &#x27;take away the paint&#x27; gameplan: throttling transition tempo and sealing driving lanes so Wembanyama made just two rim baskets and posted 0 blocks.</li><li>San Antonio&#x27;s lack of big wings and experienced backup bigs showed starkly as Boston&#x27;s bench outscored the Spurs&#x27; reserves 16–0 in the first quarter.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_b20a5ff128f2" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2115012359408316924/answer/2115058562045065069" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_b20a5ff128f2"><h4>Core Thesis</h4><p>Boston won the NBA Cup Final by systematically dismantling San Antonio&#x27;s offensive ecosystem—slowing the pace, walling off the paint to force perimeter jumpers, and exploiting the Spurs&#x27; lack of two-way wing size.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Rim deprivation &amp; tempo control: Only three high-volume NBA rim finishers shoot above 75% at the basket this season—Anthony Davis (78%), Dylan Harper (77%), and Wembanyama (75%). Boston (the league&#x27;s 3rd-slowest team) killed San Antonio&#x27;s transition attack and packed the paint with Queta and Mitchell Robinson, forcing 12 three-pointers among the Spurs&#x27; first 14 shots.</li><li>Decoy playmaking &amp; big-wing advantage: Even with Tatum shooting 5-for-21 (matching Kobe&#x27;s 2010 Game 7 grit with 17–18 rebounds and 7 assists), his gravity pulled Wembanyama into weak-side rotations, unlocking corner threes and cuts while Paul George punished mismatches whenever San Antonio rallied.</li><li>Bench &amp; roster asymmetry: With Wembanyama off the floor, George immediately attacked young backup big Reid in pick-and-roll, while Boston&#x27;s Scheierman added 4 threes, 5 offensive boards, and 2 forced jump balls against undersized Spurs lineups.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Wembanyama finished with 30 points but managed just 2 rim field goals, 1 rim attempt through three quarters, and 0 blocks—his first zero-block game of the season.</li><li>Dylan Harper went 4-for-5 at the rim (just 3 restricted-area shots through 3 quarters) and 1-for-9 elsewhere; San Antonio scored only 12 paint points in the first half.</li><li>First-quarter bench scoring was 16–0 Celtics; Mitchell Robinson has now beaten Wembanyama for both an NBA title (with the Knicks) and an NBA Cup.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Other top-voted Spurs analysts echoed concerns about roster construction—arguing that surrounding Wembanyama with undersized guards leaves him overloaded on both ends and exposes De&#x27;Aaron Fox&#x27;s struggles in high-leverage half-court playoff-style games.</p><h4>Why It Matters To You</h4><p>Highlights the exact structural flaws—wing length, half-court creation, and backup center reliability—that separate regular-season excitement from championship viability around a generational big man.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_b20a5ff128f2"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_bdee5ac86707" data-platform="news" data-serendipity="false" data-must="true" data-score="0.91" data-mins="6"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 91%</span><span class="badge">6 min</span><span class="badge">Finance &amp; Markets</span><span class="badge">Policy &amp; Regulation</span></div><h2 class="card-title">Nine-Day Outage at Principal Financial Locks Millions Out of $625B in Retirement Accounts</h2><div class="byline">NPR News · 2026-12-11</div><ul class="teaser"><li>Principal Financial disabled customer-facing portals on Dec. 3 after detecting &#x27;suspicious activity,&#x27; cutting off 11.3 million plan participants for nine days.</li><li>Legal experts note that unless customer data is confirmed stolen, Principal owes disclosure primarily to employers and regulators rather than individual savers.</li><li>Consumer advocates warn that federal agency staff cuts under the current administration leave financial cybersecurity oversight hollowed out as AI-powered attacks rise.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_bdee5ac86707" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.npr.org/2026/12/11/nx-s1-6076340/principal-retirement-accounts-outage" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_bdee5ac86707"><h4>Core Thesis</h4><p>A nine-day blackout at a $625 billion retirement custodian exposes a glaring structural blind spot in U.S. financial regulation: institutions can freeze individual liquidity indefinitely without triggering consumer-disclosure mandates so long as no data breach is confirmed.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Operational vs. legal accountability gap: Vanderbilt law professor Yesha Yadav explains that strict consumer-notification laws trigger only when personal data leaks; for a purely defensive system shutdown, Principal&#x27;s legal duty runs to plan-sponsoring employers, investors, and regulators, leaving workers in the dark—even on whether payroll 401(k) contributions are still processing.</li><li>Real liquidity harm: Although Principal guarantees against unauthorized losses, Pension Rights Center director Karen Friedman stresses that account holders facing rent deadlines or medical emergencies are effectively locked out of their own money, prompting at least one federal lawsuit.</li><li>Regulatory hollowing amid AI threats: Brookings senior fellow Mark Iwry warns unplanned blackouts could multiply as AI lowers the barrier for cyberattacks, while National Consumer League CEO Sally Greenberg points out that federal cybersecurity teams have been reduced to &#x27;skeleton agencies.&#x27;</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Scale of impact: Principal Financial managed over $625 billion for roughly 11.3 million retirement plan participants at end-2025; suspicious activity was detected Dec. 2 and portals went dark Dec. 3.</li><li>Karen Friedman: &#x27;That&#x27;s not much comfort to someone who needs access to their retirement account to pay a bill or has a health crisis right now... They&#x27;re going to be out of luck.&#x27;</li><li>Mark Iwry&#x27;s practical defense rule against AI/phishing threats during outages: keep physical paper statements because &#x27;hackers and AI, after all, still can&#x27;t hack paper.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Watchdogs like the National Consumer League are demanding congressional investigations into Principal&#x27;s transparency, while employers fielding panicked employee calls weigh the friction of switching pension custodians.</p><h4>Why It Matters To You</h4><p>Underscores tail-risk illiquidity in digitized retirement infrastructure—reminding investors that counterparty cybersecurity lockouts and regulatory blind spots pose practical cash-flow hazards beyond market volatility.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_bdee5ac86707"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_ca9a7cd206d4" data-platform="news" data-serendipity="false" data-must="false" data-score="0.9" data-mins="6"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 90%</span><span class="badge">6 min</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">Kyiv Car Bomb and Zaporizhzhia Bus Strikes Kill 29 as US Floats Holiday Ceasefires</h2><div class="byline">BBC World · 2026-12-11</div><ul class="teaser"><li>Russian FPV drone strikes on two buses in Zaporizhzhia and a rare car bombing in central Kyiv killed 29 people on Friday, including Brig Gen Serhiy Sirchenko and two other senior officers.</li><li>Hours later, Trump announced Putin and Zelensky were discussing temporary ceasefires (Dec. 24–26, Dec. 31–Jan. 2, Jan. 6–8) alongside a 3,404-prisoner swap.</li><li>Ukraine&#x27;s SBU traced the Kyiv assassination suspect—a retired serviceman with Russian ties—fleeing across Poland into Belarus.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_ca9a7cd206d4" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_ca9a7cd206d4"><h4>Core Thesis</h4><p>Moscow is coupling an aggressive escalation in rear-area sabotage and civilian drone strikes with tactical diplomatic overtures to Washington, creating sharp tension between battlefield terror and fragile holiday ceasefire talks.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>High-value Kyiv sabotage: The car bombing—classified as a terrorist act—killed Brig Gen Serhiy Sirchenko (a Hero of Ukraine and former 11th Army Corps commander), Lt Col Bogdan Kalyniuk, Maj Viktor Romaniuk, and former National Guard member Serhii Ohii, marking the deadliest attack on senior officers in Kyiv in years.</li><li>Escalating civilian drone warfare: In Zaporizhzhia, a remote-controlled FPV drone struck municipal bus No. 18 crossing the Dnipro bridge, killing 20 and injuring 11, hours after a minibus strike killed five—incidents Zelensky condemned as &#x27;absolutely insane, savage.&#x27;</li><li>Dual-track ceasefire diplomacy: Following phone calls with Trump, Putin proposed ceasefires along the entire 1,000–1,200 km frontline for Dec. 31–Jan. 2 and Orthodox Christmas (Jan. 6–8); Zelensky backed the US-mediated pauses—also floating Dec. 24–26—and a 1,702-for-1,702 prisoner exchange while urging the pauses become permanent.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Casualty &amp; sabotage toll: 29 killed Friday; Ukraine&#x27;s SBU says it has thwarted 152 Russian destabilization attacks this year and jointly uncovered a wider Polish-Ukrainian sabotage ring last week.</li><li>Zelensky identified the Kyiv bomb organizer as a retired military serviceman with property in Russian-occupied territory who crossed into Poland and was extracted through Belarus.</li><li>Local Kyiv cafe owner Anton Zhytlov noted the strike shattered neighborhood storefronts without an air raid alert, calling it a tactic &#x27;to break our spirit.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>European officials and analysts remain wary that temporary holiday pauses serve Kremlin tactical breathing room rather than good-faith peace, especially given Russia&#x27;s ongoing shadow sabotage operations across Europe.</p><h4>Why It Matters To You</h4><p>Illustrates how asymmetric drone warfare and intelligence assassinations now directly shape diplomatic leverage in great-power ceasefire negotiations.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_ca9a7cd206d4"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_e5dac4b4819b" data-platform="news" data-serendipity="true" data-must="true" data-score="0.92" data-mins="7"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 92%</span><span class="badge">7 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span><span class="badge">Frontier Science &amp; Math</span></div><h2 class="card-title">The Vindication of Ernst Mach? The Physics Feud Over Observer-Independent Reality</h2><div class="byline">Aeon · 2026-12-11</div><ul class="teaser"><li>At the turn of the 20th century, Ernst Mach and Max Planck clashed bitterly over whether physics describes an objective world-in-itself or solely what observers measure.</li><li>Mach&#x27;s anti-metaphysical stance—treating &#x27;elements&#x27; of sensation (information) as primary—directly inspired Einstein&#x27;s special relativity before Einstein later sided with Planck&#x27;s realism.</li><li>Though atomic theory seemed to crown Planck the victor, modern quantum mechanics has reopened Mach&#x27;s core insight about the inseparability of observer and observed.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_e5dac4b4819b" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_e5dac4b4819b"><h4>Core Thesis</h4><p>The early-20th-century clash between Ernst Mach&#x27;s radical empiricism and Max Planck&#x27;s scientific realism—long thought settled by atomic theory—has re-emerged at the heart of quantum foundations, reframing physics around observer-accessible information.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Banishing the &#x27;thing-in-itself&#x27;: Rejecting Kant at age 15, Mach argued an object like a table is nothing beyond the sum of measurements and sensory &#x27;elements&#x27; (today termed information), uniting physics and psychology around observation rather than unobservable metaphysics.</li><li>From Mach&#x27;s inspiration to Planck&#x27;s fury: Mach&#x27;s *The Science of Mechanics* (1883) helped spark Einstein&#x27;s 1905 special relativity via observer reference frames; yet Max Planck attacked Mach in 1908–1909 as a &#x27;false prophet&#x27; whose rejection of observer-independent atoms would cripple scientific imagination.</li><li>Quantum mechanics reopens the verdict: Ironically, Planck&#x27;s own 1900 discovery of energy quanta (*h*) birthed quantum theory—where measurement outcomes resist classical observer-independent realism, bringing Mach&#x27;s informational framing back into serious debate.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Mach on atomic theory: atoms are merely &#x27;a mathematical model for facilitating the mental reproduction of facts,&#x27; not necessarily &#x27;real&#x27; metaphysical building blocks.</li><li>Planck&#x27;s 1908 Leiden broadside quoted scripture against Mach: &#x27;By their fruits shall ye know them!&#x27;—arguing physics must seek a picture valid even for &#x27;the inhabitants of other heavenly bodies.&#x27;</li><li>Philosophical lineage traced from the Upanishads (*Tat tvam asi*) through George Berkeley (*esse is percipi*, 1710) and Schopenhauer (1818) to modern quantum information.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Physicists remain divided between neo-realist interpretations that preserve an objective wavefunction and relational or QBist views that echo Mach by treating quantum states as summaries of an observer&#x27;s information.</p><h4>Why It Matters To You</h4><p>Connects deep epistemology to foundational physics—showing how philosophical clarity about &#x27;what counts as real&#x27; repeatedly drives paradigm shifts in science.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_e5dac4b4819b"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_35d82c717ec7" data-platform="zhihu" data-serendipity="true" data-must="true" data-score="0.9" data-mins="7"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 90%</span><span class="badge">7 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">From Zenkyoto Barricades to Sukiya: What Became of Japan&#x27;s 1968 Student Radicals?</h2><div class="orig-title">Original: 日本当年全共斗的那些大学生现在都怎么样了，仍是左翼吗?</div><div class="byline">Tokai Teio · 2026-12-12</div><ul class="teaser"><li>Kentaro Ogawa (1948–2026), founder of restaurant giant Sukiya, went from a Tokyo University Zenkyoto street fighter and Yokohama dockworker to a hardline capitalist.</li><li>Sociological surveys from 1967–68 show 55% of activists joined in sophomore year against corporate conformity, only to execute &#x27;job-hunting conversions&#x27; by senior year.</li><li>When Sukiya faced 2014 overwork scandals—employees logging 500-hour months—Ogawa denounced unionized workers using his old Marxist-Leninist vocabulary.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_35d82c717ec7" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/623382615/answer/2112443678035797654" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_35d82c717ec7"><h4>Core Thesis</h4><p>Most of Japan&#x27;s 1968 New Left student militants did not remain lifelong revolutionaries; instead, the vast majority pivoted into corporate salarymen or capitalists, leaving behind a small radicalized fringe that self-destructed and a bitter generational legacy.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>The Kentaro Ogawa archetype: Driven by the Vietnam War and Minamata pollution, Ogawa dropped out of Todai after the Yasuda Auditorium siege and worked as a Yokohama dockworker to organize labor. Disillusioned by bureaucratic unions and convinced after 1975 that socialism couldn&#x27;t end poverty, he studied accounting, joined Yoshinoya in 1978, and built Sukiya.</li><li>Ideological inversion under capital: By 2014, third-party audits exposed Sukiya staff working 48-hour shifts and 400+ monthly overtime hours without pay. Ogawa refused remorse, smearing protesting staff as &#x27;syndicalists&#x27; and &#x27;lumpenproletariat&#x27; and claiming &#x27;entrepreneurs are the vulnerable group.&#x27;</li><li>Structural sorting of a generation: Surveys by Hiroo Suzuki (1967) and Toru Takahashi (1968) reveal students rebelled mainly against the &#x27;conveyor belt&#x27; of exam-to-salaryman life, but most performed a &#x27;job-hunting conversion&#x27; in senior year—while holdouts like Kunio Yoshino (son of a Mitsubishi Heavy Industries exec) drifted into the Japanese Red Army&#x27;s self-destructive purges.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>2014 Zensho Holdings third-party report documented staff working up to 30 consecutive days without rest and &gt;500 hours/month, forcing store closures amid walkouts.</li><li>Ogawa&#x27;s 2014 interview claim: &#x27;Capitalism will last at least another 300 years... the entity that materializes capitalist production is the joint-stock corporation.&#x27;</li><li>Japanese commenter &#x27;Eda-r7p&#x27; (born 1953) on YouTube under Okabayashi Nobuyasu&#x27;s anthem *Tomo yo*: &#x27;We experienced high-speed growth and were boiled like frogs in warm water... leaving our grandchildren to bear the burden.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Modern Japanese commenters view the 1968 cohort with sharp irony: former anti-establishment students reaped the rewards of Japan&#x27;s high-growth and bubble eras as corporate managers, leaving younger generations to shoulder precarious service labor.</p><h4>Why It Matters To You</h4><p>Offers a vivid historical case study in how anti-systemic youth movements get absorbed into—and often intensify—the managerial capitalism they once sought to dismantle.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_35d82c717ec7"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_7ff948d313f8" data-platform="zhihu" data-serendipity="true" data-must="false" data-score="0.89" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 89%</span><span class="badge">6 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">Dopamine, Genetics, and Letting Go: A Father&#x27;s Account of Severe Teen Screen Addiction</h2><div class="orig-title">Original: 现在不在乎断子绝孙的人越来越多了吗？</div><div class="byline">四眼看世界 · 2026-12-12</div><ul class="teaser"><li>A provincial key high school entrant who ranked in the top few dozen out of 1,200 collapsed to 427 on the Gaokao after all-night mobile gaming.</li><li>Confiscating three phones failed: the teen bought decoy handsets to hand teachers, grinded boosting gigs overnight to buy new devices, and downloaded novels onto an MP4 player.</li><li>Garnering 26,300 upvotes, the father argues neuro-biological addiction susceptibility limits what parenting can fix—and refuses to gamble on a second child.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_7ff948d313f8" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/1992884441522120264/answer/2046914853126791918" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_7ff948d313f8"><h4>Core Thesis</h4><p>Extreme adolescent screen addiction exposes the limits of purely educational or punitive parenting when individual neuro-biological vulnerability collides with algorithmically engineered dopamine loops.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Asymmetric arms race against platforms: An academically capable student (2nd in middle school class, admitted early to a top provincial high school) plummeted to the bottom of his class and missed the undergraduate cutoff (427 points) by staying up until 3 a.m.—or all night—playing *Peacekeeper Elite* and *Honor of Kings* for social validation.</li><li>Failure of authoritarian controls: Strict confiscation triggered physical confrontation and evasion tactics—turning in cheap &#x27;decoy phones&#x27; during dorm checks, earning money via overnight game-boosting, and switching to smartwatches and MP4 players whenever phones were seized.</li><li>Rejection of &#x27;education omnipotence&#x27; &amp; lineage anxiety: Comparing compulsive gaming to alcohol or nicotine addiction, the father contends innate dopamine/self-control variance makes parenting an uncertain &#x27;blind-box&#x27; bet, concluding that &#x27;respecting another&#x27;s fate&#x27; beats pouring infinite emotional and financial capital into a losing struggle.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Academic trajectory: Top dozens out of 1,200 at entry -&gt; &gt;300th at high school Year 1 midterms -&gt; 700–800th at Year 1 finals -&gt; 427 Gaokao score; botched college applications to avoid backup public vocational colleges and ended up in a private junior college.</li><li>Post-Gaokao reality check: Sent to deliver Meituan food orders, the son earned a few hundred RMB, rented a room to play games in secret, and told his parents he was still working.</li><li>&#x27;Individuals and parents are fighting elite 985/211 engineers hired by capital specifically to exploit human weaknesses.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Among 26,300+ upvotes and massive comment engagement from teachers and tech workers, many echoed similar helplessness; while critics blamed excessive early pressure, the author countered that his child had a relaxed, tutor-free childhood prior to high school.</p><h4>Why It Matters To You</h4><p>Reframes the generational debate over fertility and parenting around asymmetric risk, addiction neuroscience, and the asymmetric power of modern attention engineering.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_7ff948d313f8"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_1b023eab3c20" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.88" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 88%</span><span class="badge">5 min</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">From Blank Page to Verification: How LLMs and Audio Hardware Reshape Workplace Workflows</h2><div class="orig-title">Original: 当 AI 大模型与 AI 硬件逐渐进入职场，你的个人工作流发生了哪些变化？</div><div class="byline">千千 · 2026-12-12</div><ul class="teaser"><li>Knowledge workers report shifting from &#x27;0-to-1 manual drafting&#x27; to &#x27;AI rough-cast + human judgment,&#x27; cutting routine prep and reporting time by 30–70%.</li><li>In HR and analytics, models now clean raw Excel tables, flag compensation anomalies across 25th–90th percentiles, and auto-compile weekly reports from meeting audio.</li><li>Practitioners highlight external low-noise microphones for whisper voice-input and multi-model cross-checking against hallucinations as core 2026 workflow upgrades.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_1b023eab3c20" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2101758014218658515/answer/2105684616996730574" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_1b023eab3c20"><h4>Core Thesis</h4><p>AI&#x27;s real workplace disruption in 2026 is not merely faster search, but an inversion of workflow architecture—outsourcing blank-page assembly and data hygiene to agents while concentrating human effort on private-data calibration and final verification.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Structural inversion in HR &amp; research: Previously, cleaning Excel sheets consumed ~70% of compensation benchmarking time and weekly reports took 2–3 hours; now enterprise agents ingest meeting recordings directly, extract percentile benchmarks, and generate rough drafts in 30 minutes.</li><li>Hardware &amp; input shift: Mature voice-to-text has sharply reduced keyboard use, making sensitive external microphones (capable of picking up quiet speech in cafes or offices) and specialized recording hardware critical peripherals—though all-day action-camera capture still creates transcription bottlenecks.</li><li>Defending against slop and hallucinations: Experienced creators avoid raw copy-paste; instead, they cross-examine facts across multiple models, anchor outputs in private local archives (historical reports, vehicle/project specs), and build reusable prompt Skills.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Top-voted HR veteran (&#x27;好人缘&#x27;, 95 upvotes): generative AI cuts transactional knowledge-work time (emails, minutes, policy Q&amp;A) by roughly one-third to one-half, shifting competitiveness to &#x27;leaving efficiency to AI and judgment to yourself.&#x27;</li><li>Creator &#x27;李明殊&#x27; replaced manual Keynote/After Effects motion graphics with code-generated video pipelines so AI renders animations asynchronously while he works on other tasks.</li><li>Multi-screen split pattern (&#x27;了凡同学&#x27;): one monitor runs AI screening/drafting; the other serves human fact-checking against proprietary hard-drive archives.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Across product testers, HR directors, and solo developers, consensus holds that AI rarely replaces judgment outright—it penalizes workers who refuse to re-architect their daily toolchains around verification and proprietary context.</p><h4>Why It Matters To You</h4><p>Captures concrete, ground-level patterns of enterprise AI adoption—showing where productivity gains actually land and why local private context remains the decisive moat.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_1b023eab3c20"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_f4918a4547c0" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.87" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 87%</span><span class="badge">5 min</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">50 km Wrong-Way on a Rainy Expressway at 136 km/h: Why the 3-Year Sentence Sparked Debate</h2><div class="orig-title">Original: 女子雨夜驾车在高速上逆行近 50 公里，车速飙至 136 km/h，最终获刑三年，如何从法律角度解读？</div><div class="byline">法职萤光 · 2026-12-12</div><ul class="teaser"><li>After an emotional fallout with an ex-boyfriend, a driver executed a U-turn at a rainy expressway ramp and drove ~50 km against traffic in the fast lane at up to 136 km/h.</li><li>Courts rejected the lighter &#x27;dangerous driving&#x27; charge (capped at 6 months detention) in favor of &#x27;endangering public security by dangerous means&#x27; under Criminal Law Art. 114.</li><li>Legal analysts argue the 3-year sentence—the statutory minimum for the charge—shows judicial leniency that underweights the extreme abstract danger created.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_f4918a4547c0" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2114745933741168027/answer/2114816893886453130" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_f4918a4547c0"><h4>Core Thesis</h4><p>Convicting a 50-kilometer wrong-way highway driver under Article 114 rather than misdemeanor dangerous driving reflects sound legal doctrine on uncontrollable public hazard, even though imposing the statutory three-year floor arguably under-punishes the risk.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Why &#x27;dangerous driving&#x27; fails: Under Criminal Law Art. 133-1, dangerous driving (such as street racing or DUI) carries a maximum penalty of six months&#x27; criminal detention—vastly inadequate for sustained, high-speed wrong-way driving that forced multiple oncoming drivers into emergency braking.</li><li>Equivalence to arson and explosives: Article 114 penalizes &#x27;other dangerous methods&#x27; substantially equivalent in hazard to arson, flooding, or bombing, carrying 3–10 years even without casualties; a 136 km/h vehicle with high beams on in the overtaking lane at night creates an uncontrollable, lethal kinetic hazard.</li><li>Sentencing leniency critique: Because Art. 114 is an &#x27;abstract endangerment offense,&#x27; guilt does not require actual injuries—yet sentencing her to the 3-year floor suggests the court weighed the absence of fatalities too heavily despite her refusal to plead guilty.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Incident specifics: pre-dawn heavy rain on the Hukun Expressway near Loudi hub; U-turned at ramp merge and again at an overpass, driving ~50 km in the overtaking lane up to 136 km/h.</li><li>Statutory escalation threshold: had a collision caused serious injury, death, or major property loss, sentencing would have jumped to the second tier—10 years to life or death.</li><li>Top-voted legal analysis (1,033 upvotes): &#x27;Choosing the crime under Art. 114 was rational, but in sentencing, the judge showed misplaced mercy.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Commenters overwhelmingly supported the Article 114 classification while questioning why the offender was not given a lifetime driving ban alongside the three-year prison term, especially after appealing despite zero remorse.</p><h4>Why It Matters To You</h4><p>Clarifies how Chinese criminal jurisprudence draws the line between traffic misdemeanors and felony public-endangerment offenses through the lens of hazard controllability.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_f4918a4547c0"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_686f51a50721" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.87" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 87%</span><span class="badge">5 min</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">Subway Policing vs. Courtroom Justice: Unpacking the Political Debate Over the Liang Jiecai Case</h2><div class="orig-title">Original: 马斯克一周内第四次为梁杰财发声，转评报道「不能把谋杀案简化为地铁增警事件」称说得好，如何看待这个观点？</div><div class="byline">35号庇护所 · 2026-12-12</div><ul class="teaser"><li>Elon Musk amplified criticism warning against reducing the NYC subway killing of Chinese chef Liang Jiecai to a debate over adding transit police.</li><li>Analysts highlight a sharp policy-accountability gap: NYPD deployed 100 extra daily subway officers and National Guard patrols immediately, whereas New York juvenile statutes cap initial placement for a 12-year-old suspect at 18 months.</li><li>Commentators also trace how GOP figures like Rep. Nancy Mace and Musk leverage the tragedy amid shifting Chinese-American voter alignment and strategic commercial interests.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_686f51a50721" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2114353693080434648/answer/2115015190018380488" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_686f51a50721"><h4>Core Thesis</h4><p>The viral debate over Liang Jiecai&#x27;s murder exposes a structural tension between performative urban policing responses and the statutory constraints of juvenile homicide prosecution, amplified by American partisan realignment.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Instant policing vs. delayed justice: As legal-social commentator Bai Lanlv argues, deploying 100 extra NYPD officers daily and expanding National Guard patrols across 35 stations is an immediate, photographable policy gesture aimed at future deterrence—not individual accountability for the 13-, 15-, and 17-year-old suspects inside that train car.</li><li>Statutory juvenile ceilings: Unlike visible platform patrols, murder trials face lengthy evidentiary delays and strict juvenile-justice caps—under New York State law, a suspect aged 12 at the time of an offense faces an initial placement ceiling of 18 months.</li><li>Partisan &amp; commercial subtext: With Chinese-American voters historically favoring Democrats (&gt;60% pre-2024) but increasingly frustrated over affirmative action and urban crime, Republicans like Rep. Nancy Mace (calling for death/life sentences for the older teens) and Musk gain political traction—while Musk also burnishes goodwill in China&#x27;s EV and robotics market.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Administrative response: NYPD +100 daily transit officers and National Guard patrols expanded to 35 subway stations post-incident.</li><li>Bai Lanlv: &#x27;Replacing the courtroom with the platform blurs the focus... security patrols are redeemed instantly; trials are redeemed with delay.&#x27;</li><li>Statutory constraint cited: initial placement maximum of 18 months under New York law for the youngest suspect.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Zhihu readers balance sympathy for the victim&#x27;s family with sharp political realism—separating the valid critique of New York&#x27;s juvenile sentencing limits from Musk&#x27;s and GOP lawmakers&#x27; self-interested traffic and electoral calculus.</p><h4>Why It Matters To You</h4><p>Connects overseas Chinese public-safety concerns directly to US municipal governance, juvenile criminal statutes, and shifting diaspora voting dynamics.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_686f51a50721"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_dc26d6db463a" data-platform="news" data-serendipity="false" data-must="false" data-score="0.89" data-mins="4"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 89%</span><span class="badge">4 min</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span><span class="badge">Finance &amp; Markets</span></div><h2 class="card-title">Bessent&#x27;s Market Interventions Fade as Investors Bet Against &#x27;The House&#x27;</h2><div class="byline">Financial Times · 2026-12-11</div><ul class="teaser"><li>Financial Times reports that Treasury Secretary Scott Bessent&#x27;s market interventions are losing traction against macro positioning.</li><li>The Japanese yen has given back nearly all gains triggered by official currency intervention.</li><li>Meanwhile, Treasury buybacks have failed to lift US government bond prices, signaling deep market skepticism toward policy backstops.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_dc26d6db463a" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.ft.com/content/067c9b3f-f836-4c78-aaa9-69535b3f3ada?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_dc26d6db463a"><h4>Core Thesis</h4><p>Official market interventions by the US Treasury—spanning both foreign exchange and sovereign debt buybacks—are being overwhelmed by structural macro flows, demonstrating the limits of liquidity engineering against skeptical bond and currency traders.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Erosion of FX intervention impact: Although coordinated or signaled currency intervention temporarily propped up the yen, market forces have unwound almost all of those gains.</li><li>Ineffective bond buybacks: US Treasury buyback operations intended to support liquidity and stabilize yields have failed to generate sustained upward momentum in US Treasuries.</li><li>Credibility test for policy makers: When global investors actively &#x27;bet against the house,&#x27; tactical operations without underlying fiscal or monetary alignment struggle to shift equilibrium pricing.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>FT headline reporting: &#x27;The yen gives up nearly all the gains sparked by intervention, while buybacks have failed to lift US Treasuries.&#x27;</li><li>Note: Full article text is paywalled; analysis reflects the Financial Times summary dispatch.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Bond and FX desks view fading intervention bounces as a classic symptom of fiscal dominance fears—where technical buybacks cannot offset supply pressure and rate-divergence fundamentals.</p><h4>Why It Matters To You</h4><p>Key macro signal for tracking Treasury yield convexity, yen carry-trade fragility, and the diminishing marginal return of sovereign market interventions.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_dc26d6db463a"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_42e5a4c96618" data-platform="news" data-serendipity="false" data-must="false" data-score="0.88" data-mins="3"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 88%</span><span class="badge">3 min</span><span class="badge">Finance &amp; Markets</span><span class="badge">AI &amp; Machine Learning</span></div><h2 class="card-title">Anthropic to Enter Nasdaq 100 as CoreWeave Exits in Annual Index Reshuffle</h2><div class="byline">Bloomberg Tech · 2026-12-12</div><ul class="teaser"><li>Bloomberg reports that Anthropic PBC and four other companies will join the Nasdaq 100 during its annual reconstitution.</li><li>AI cloud-infrastructure provider CoreWeave is slated to exit the benchmark index in the same reshuffle.</li><li>The swap underscores a capital-market rotation from leveraged GPU-rental infrastructure toward frontier model leaders.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_42e5a4c96618" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.bloomberg.com/news/articles/2026-12-12/anthropic-to-enter-nasdaq-100-coreweave-exit-in-index-reshuffle" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_42e5a4c96618"><h4>Core Thesis</h4><p>Anthropic&#x27;s admission into the Nasdaq 100 alongside CoreWeave&#x27;s removal marks a symbolic changing of the guard in public AI equities—shifting passive index capital from pure compute-infrastructure plays toward frontier foundation-model companies.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Benchmark validation: Entering the Nasdaq 100 forces automatic inflows from massive passive ETFs (such as QQQ) and institutional index trackers into Anthropic PBC.</li><li>Infrastructure compression: CoreWeave&#x27;s exit reflects relative valuation pressure as GPU-cloud providers face rising competition, capex burdens, and margin scrutiny.</li><li>Public-market maturation of AI labs: Following its transition into public markets, Anthropic&#x27;s index inclusion cements foundation-model developers as core mega-cap tech constituents.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Bloomberg dispatch (Dec. 12, 2026): &#x27;Anthropic PBC and four other companies are set to join the Nasdaq 100 during the index&#x27;s annual reconstitution, the benchmark&#x27;s overseer said Friday.&#x27;</li><li>Note: Full article text is paywalled; details are drawn from the Bloomberg Tech feed summary.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Tech investors see the reconstitution as reinforcing a barbell market where model-layer leaders capture index liquidity while capital-intensive neoclouds face stricter unit-economics tests.</p><h4>Why It Matters To You</h4><p>Directly tracks how passive capital flows and index governance are repricing value across the AI stack between compute landlords and model developers.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_42e5a4c96618"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="yt_0f65360eeda1" data-platform="youtube" data-serendipity="false" data-must="false" data-score="0.85" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#FF0033">YouTube</span><span class="badge">Match 85%</span><span class="badge">5 min</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span></div><h2 class="card-title">Roman Historian Lauren D. Ginsberg Fact-Checks Viral Ancient Rome AI Slop</h2><div class="orig-title">Original: Professor Fact Checks Ancient Rome Slop</div><div class="byline">WIRED · 2026-12-11</div><ul class="teaser"><li>WIRED pairs Roman history professor Lauren D. Ginsberg with viral social-media &#x27;Ancient Rome&#x27; clips and AI-generated historical claims.</li><li>The segment targets how automated &#x27;AI slop&#x27; feeds distort primary Roman history—from Julius Caesar myths to fabricated daily-life visuals.</li><li>Serves as an antidote to algorithmic historical misinformation by grounding internet tropes in academic epigraphy and classical sources.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-yt_0f65360eeda1" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.youtube.com/watch?v=Jw0S_FzPZn8" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-yt_0f65360eeda1"><h4>Core Thesis</h4><p>As generative AI floods short-form feeds with plausible-looking but fabricated &#x27;history&#x27; clips, domain specialists are increasingly needed to dismantle viral Roman myths before synthetic errors harden into common knowledge.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Rise of historical &#x27;AI slop&#x27;: Automated channels exploit enduring fascination with the Roman Empire and Julius Caesar by packaging hallucinated anecdotes and anachronistic visuals into high-engagement shorts.</li><li>Primary-source correction: Professor Lauren D. Ginsberg evaluates popular online claims against actual Roman historiography and archaeological evidence.</li><li>Information-hygiene value: Demonstrating *why* specific viral Roman tropes fail historical scrutiny equips viewers with heuristics to spot synthetic misinformation.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Featured expert: Lauren D. Ginsberg, Professor of Roman History, appearing in WIRED&#x27;s fact-check format.</li><li>Note: Video transcript was unavailable via API; summary reflects WIRED&#x27;s official program metadata.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Viewers increasingly value expert-led &#x27;slop debunking&#x27; formats as a counterweight to algorithmic historical clickbait across TikTok, Reels, and Shorts.</p><h4>Why It Matters To You</h4><p>Combines rigorous classical Roman historiography with timely media literacy on how generative AI degrades public historical memory.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="yt_0f65360eeda1"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="bili_472bb0808f77" data-platform="bilibili" data-serendipity="false" data-must="false" data-score="0.86" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#00A1D6">B站 Bilibili</span><span class="badge">Match 86%</span><span class="badge">5 min</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">2007 Hong Kong Ha Pak Nai Murder: Convicting Without a Weapon or Eyewitnesses</h2><div class="orig-title">Original: 香港富家女失踪，警方循着一张情侣合照，找到了那晚见过她的人 ｜ 香港下白泥情杀案 ｜ X调查会员</div><div class="byline">X调查 · 2026-12-12</div><ul class="teaser"><li>In February 2007, a wealthy Hong Kong woman vanished after dining with her boyfriend Su Junxiu, shortly after calling family about buying oysters.</li><li>With no eyewitnesses, no murder weapon, and no direct physical proof of the killing act, investigators faced a steep circumstantial-evidence hurdle.</li><li>Police reconstructed the night&#x27;s timeline by tracing a single couple&#x27;s photo to locate crucial third-party witnesses.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-bili_472bb0808f77" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.bilibili.com/video/BV1a2CtzoEZM" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-bili_472bb0808f77"><h4>Core Thesis</h4><p>Hong Kong&#x27;s 2007 Ha Pak Nai murder case demonstrates how painstaking timeline reconstruction and collateral photographic leads can build an airtight circumstantial prosecution even when direct forensic links are absent.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Zero-direct-evidence dilemma: Suspect Su Junxiu became the focal point after the victim disappeared following their dinner, yet investigators lacked a weapon, confession, or direct witness to the homicide itself.</li><li>Digital/photographic forensic pivot: Rather than stalling at the missing crime scene, detectives used a photograph of the couple to track down people who had crossed paths with them that evening in the remote Ha Pak Nai area.</li><li>Circumstantial chain-building: Piecing together mundane pre-disappearance details—like the victim&#x27;s phone call discussing buying oysters—anchored the timeline against the suspect&#x27;s alibi.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Case timestamp: February 2007 disappearance following dinner with boyfriend Su Junxiu in Hong Kong.</li><li>Note: Full video transcript is not included in the feed excerpt; key investigative anchors are verified from the creator&#x27;s case synopsis.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>True-crime audiences praise classic Hong Kong police procedural work where analog street-level photo tracing breaks open seemingly dead-end circumstantial cases.</p><h4>Why It Matters To You</h4><p>A tight procedural study in investigative logic—showing how circumstantial evidence chains overcome missing weapons and silent suspects.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="bili_472bb0808f77"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_e03db569585a" data-platform="zhihu" data-serendipity="true" data-must="false" data-score="0.85" data-mins="4"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 85%</span><span class="badge">4 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">Why Years Feel Faster With Age: Friction, Convenience, and Memory Compression</h2><div class="orig-title">Original: 为什么感觉一年比一年过得快，是因为年龄增长的原因吗？</div><div class="byline">阿卡不鸽 · 2026-12-12</div><ul class="teaser"><li>Finding out a &#x27;one-year-old&#x27; electric toothbrush actually died four years past purchase sparks a meditation on why adult years vanish in a blur.</li><li>Rather than biology alone, the author blames money and technology for sanding away life&#x27;s &#x27;friction&#x27;—turning 20-minute walks into seamless car commutes and 2x-speed media.</li><li>Only when forced onto the floor to untangle hair and a child&#x27;s lost Lego from a jammed robot vacuum—followed by a dizzy spell—does subjective time suddenly slow down.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_e03db569585a" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/1998112125915267964/answer/2113348572389417049" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_e03db569585a"><h4>Core Thesis</h4><p>Subjective time accelerates in adulthood not merely because of aging, but because modern income and convenience technologies systematically eliminate sensory friction—leaving the brain with nothing memorable to encode.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Poverty as a time-stretcher: At age nine, waiting without AC while a mother got a perm felt longer than four adult years combined because unmediated boredom forced hyper-detailed observation—ceiling fans, a fly on a poster, melting popsicles, and street vendors.</li><li>The frictionless slide of convenience: Electric toothbrushes, cars, and 2x video playback sand down daily life into an &#x27;oiled slide,&#x27; compressing a 20-minute commute into an unremembered blink between underground garages.</li><li>Recovering texture via breakdown: Only when a robot vacuum jams under the sofa—exposing dried rice grains, hair ties, and old Lego bricks—or when a sudden orthostatic blackout forces a pause, does friction return and stretch 30 seconds back into felt time.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Opening shock: checking an order history for a broken electric toothbrush reveals four unremembered years have elapsed.</li><li>Core metaphor: &#x27;Technology gets more advanced, everything gets faster—where did all those saved minutes go? Like deleted clips tossed straight into the recycle bin.&#x27;</li><li>Ironic coda: recovering from a dizzy spell that finally slowed time down, the narrator reaches straight for instant-delivery pain patches on a smartphone.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Readers resonated strongly with the &#x27;friction&#x27; thesis, noting it captures the phenomenology of urban efficiency far more vividly than textbook proportional-time theories.</p><h4>Why It Matters To You</h4><p>A sharp philosophical counter-perspective on optimization culture—highlighting the hidden experiential cost of automating away every micro-inconvenience.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_e03db569585a"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article></section>
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top">↑</button>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <h3 id="settingsModalTitle">Feedback Sync Settings <span style="font-size:12px;font-weight:500;color:var(--text-muted);">v3.0</span></h3>
+      <p style="font-size:13px;color:var(--text-muted);margin:0 0 6px 0;">
+        Enter your <strong>private feedback repo</strong> (format: <code>owner/repo</code>) and Fine-grained GitHub PAT. Stored only in this browser.
+      </p>
+      <label for="ghRepo">1. Private Feedback Repo (owner/repo)</label>
+      <input id="ghRepo" placeholder="e.g. yourname/feedback-repo" autocomplete="off" spellcheck="false" />
+      <label for="ghToken">2. Fine-grained GitHub PAT (Contents: Read &amp; Write)</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
+      <details>
+        <summary>Advanced (Branch &amp; File Path)</summary>
+        <label for="ghBranch">Branch</label>
+        <input id="ghBranch" placeholder="main" value="main" autocomplete="off" spellcheck="false" />
+        <label for="ghPath">File Path</label>
+        <input id="ghPath" placeholder="data/feedback.jsonl" value="data/feedback.jsonl" autocomplete="off" spellcheck="false" />
+      </details>
+      <div id="settingsStatus" aria-live="polite" style="font-size:12.5px;margin-top:10px;color:var(--text-muted);min-height:18px;word-break:break-word;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">Save &amp; Sync Pending</button>
+        <button type="button" class="btn" id="copyFbBtn">Copy JSONL</button>
+        <button type="button" class="btn" id="exportFbBtn">Export</button>
+        <button type="button" class="btn" id="closeSettingsBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="brief-data">{"date": "2026-12-12", "items": [{"id": "news_6372549b903f", "platform": "news", "title": "The AI Avalanche Continues to Sweep Over Math", "author": "Quanta Magazine", "topic_tags": ["Frontier Science \u0026 Math", "AI \u0026 Machine Learning"], "is_serendipity": true, "reading_minutes": 7}, {"id": "zhihu_30d51b0c4a2e", "platform": "zhihu", "title": "Auditing Claims of Severe Yield Failures and Departures on OpenAI's Jalapeño Chip", "author": "赵泠", "topic_tags": ["AI \u0026 Semiconductors", "AI, RecSys \u0026 Software Engineering"], "is_serendipity": false, "reading_minutes": 6}, {"id": "zhihu_b20a5ff128f2", "platform": "zhihu", "title": "2026–27 NBA Cup Final: How Boston's Defensive Blueprint Neutralized Wembanyama (84–94)", "author": "张佳玮", "topic_tags": ["Sports \u0026 Esports (LoL LPL/LCK, NBA/Spurs, Football)"], "is_serendipity": false, "reading_minutes": 6}, {"id": "news_bdee5ac86707", "platform": "news", "title": "Nine-Day Outage at Principal Financial Locks Millions Out of $625B in Retirement Accounts", "author": "NPR News", "topic_tags": ["Finance \u0026 Markets", "Policy \u0026 Regulation"], "is_serendipity": false, "reading_minutes": 6}, {"id": "news_ca9a7cd206d4", "platform": "news", "title": "Kyiv Car Bomb and Zaporizhzhia Bus Strikes Kill 29 as US Floats Holiday Ceasefires", "author": "BBC World", "topic_tags": ["Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": false, "reading_minutes": 6}, {"id": "news_e5dac4b4819b", "platform": "news", "title": "The Vindication of Ernst Mach? The Physics Feud Over Observer-Independent Reality", "author": "Aeon", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities", "Frontier Science \u0026 Math"], "is_serendipity": true, "reading_minutes": 7}, {"id": "zhihu_35d82c717ec7", "platform": "zhihu", "title": "From Zenkyoto Barricades to Sukiya: What Became of Japan's 1968 Student Radicals?", "author": "Tokai Teio", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities", "Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": true, "reading_minutes": 7}, {"id": "zhihu_7ff948d313f8", "platform": "zhihu", "title": "Dopamine, Genetics, and Letting Go: A Father's Account of Severe Teen Screen Addiction", "author": "四眼看世界", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": true, "reading_minutes": 6}, {"id": "zhihu_1b023eab3c20", "platform": "zhihu", "title": "From Blank Page to Verification: How LLMs and Audio Hardware Reshape Workplace Workflows", "author": "千千", "topic_tags": ["AI, RecSys \u0026 Software Engineering"], "is_serendipity": false, "reading_minutes": 5}, {"id": "zhihu_f4918a4547c0", "platform": "zhihu", "title": "50 km Wrong-Way on a Rainy Expressway at 136 km/h: Why the 3-Year Sentence Sparked Debate", "author": "法职萤光", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health", "Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": false, "reading_minutes": 5}, {"id": "zhihu_686f51a50721", "platform": "zhihu", "title": "Subway Policing vs. Courtroom Justice: Unpacking the Political Debate Over the Liang Jiecai Case", "author": "35号庇护所", "topic_tags": ["Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": false, "reading_minutes": 5}, {"id": "news_dc26d6db463a", "platform": "news", "title": "Bessent's Market Interventions Fade as Investors Bet Against 'The House'", "author": "Financial Times", "topic_tags": ["Global Geopolitics, Macro Finance \u0026 Public Affairs", "Finance \u0026 Markets"], "is_serendipity": false, "reading_minutes": 4}, {"id": "news_42e5a4c96618", "platform": "news", "title": "Anthropic to Enter Nasdaq 100 as CoreWeave Exits in Annual Index Reshuffle", "author": "Bloomberg Tech", "topic_tags": ["Finance \u0026 Markets", "AI \u0026 Machine Learning"], "is_serendipity": false, "reading_minutes": 3}, {"id": "yt_0f65360eeda1", "platform": "youtube", "title": "Roman Historian Lauren D. Ginsberg Fact-Checks Viral Ancient Rome AI Slop", "author": "WIRED", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities"], "is_serendipity": false, "reading_minutes": 5}, {"id": "bili_472bb0808f77", "platform": "bilibili", "title": "2007 Hong Kong Ha Pak Nai Murder: Convicting Without a Weapon or Eyewitnesses", "author": "X调查", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": false, "reading_minutes": 5}, {"id": "zhihu_e03db569585a", "platform": "zhihu", "title": "Why Years Feel Faster With Age: Friction, Convenience, and Memory Compression", "author": "阿卡不鸽", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities", "Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": true, "reading_minutes": 4}], "music_items": []}</script>
+  <script>
+  (function () {
+    function safeStorageGet(k, fallback) {
+      try {
+        const v = localStorage.getItem(k);
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(k, v) {
+      try {
+        localStorage.setItem(k, v);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? fallback : parsed;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function fetchWithTimeout(url, options, timeoutMs) {
+      const ms = timeoutMs || 15000;
+      if (typeof AbortController === "undefined") {
+        return fetch(url, options);
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    const briefData = safeJsonParse(document.getElementById("brief-data").textContent, { date: "", items: [], music_items: [] });
+    const metaMap = {};
+    (briefData.items || []).forEach(it => {
+      metaMap[it.id] = {
+        id: it.id, item_type: "article", platform: it.platform, title: it.title,
+        author: it.author || "", topics: it.topic_tags || [], genres: [],
+        is_serendipity: !!it.is_serendipity, reading_minutes: it.reading_minutes || 5
+      };
+    });
+    (briefData.music_items || []).forEach(m => {
+      metaMap[m.id] = {
+        id: m.id, item_type: "music", platform: "music",
+        title: (m.artist || "") + " — " + (m.album || ""),
+        author: m.artist || "", topics: [], genres: m.genres || [],
+        is_serendipity: !!m.is_serendipity, reading_minutes: m.reading_minutes || 3
+      };
+    });
+
+    function findCardById(id) {
+      const cards = document.querySelectorAll(".card");
+      for (let i = 0; i < cards.length; i++) {
+        if (cards[i].dataset.id === id) return cards[i];
+      }
+      return null;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = (b64 || "").replace(/\s+/g, "");
+      if (!clean) return "";
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function normalizeRepo(raw) {
+      let s = (raw || "").trim();
+      s = s.replace(/^https?:\/\/(?:www\.)?github\.com\//i, "");
+      s = s.replace(/\.git$/i, "").replace(/^\/+|\/+$/g, "");
+      const parts = s.split("/");
+      if (parts.length >= 2) s = parts[0] + "/" + parts[1];
+      return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s) ? s : "";
+    }
+
+    function normalizeBranch(raw) {
+      const s = (raw || "main").trim() || "main";
+      return (/^[A-Za-z0-9_.\/-]+$/.test(s) && s.indexOf("..") === -1) ? s : "";
+    }
+
+    function normalizePath(raw) {
+      const s = (raw || "data/feedback.jsonl").trim().replace(/^\/+/, "");
+      if (!s || s.indexOf("..") !== -1 || s.indexOf("?") !== -1 || s.indexOf("#") !== -1) return "";
+      return s;
+    }
+
+    // Keep sticky header scroll margin accurate across responsive wraps
+    const topbarEl = document.getElementById("topbar");
+    function syncTopbarHeight() {
+      if (!topbarEl) return;
+      const h = topbarEl.getBoundingClientRect ? Math.ceil(topbarEl.getBoundingClientRect().height) : 72;
+      if (h > 0) document.documentElement.style.setProperty("--topbar-h", h + "px");
+    }
+    syncTopbarHeight();
+    if (typeof ResizeObserver !== "undefined" && topbarEl) {
+      try { new ResizeObserver(syncTopbarHeight).observe(topbarEl); } catch (e) {}
+    }
+
+    // Theme & font size (respects OS dark mode on first visit)
+    const themes = ["light", "sepia", "dark"];
+    const themeLabels = { light: "☀️ Light", sepia: "📜 Sepia", dark: "🌙 Dark" };
+    const prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const savedTheme = safeStorageGet("db_theme", prefersDark ? "dark" : "light");
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      const valid = themes.indexOf(t) >= 0 ? t : "light";
+      document.documentElement.setAttribute("data-theme", valid);
+      if (themeBtn) themeBtn.textContent = themeLabels[valid];
+    }
+    applyTheme(savedTheme);
+
+    let bodySize = parseInt(safeStorageGet("db_fontsize", "17"), 10);
+    if (isNaN(bodySize) || bodySize < 14 || bodySize > 22) bodySize = 17;
+    document.documentElement.style.setProperty("--body-size", bodySize + "px");
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+        applyTheme(next);
+        safeStorageSet("db_theme", next);
+      });
+    }
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      bodySize = Math.min(22, bodySize + 1);
+      document.documentElement.style.setProperty("--body-size", bodySize + "px");
+      safeStorageSet("db_fontsize", String(bodySize));
+    });
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      bodySize = Math.max(14, bodySize - 1);
+      document.documentElement.style.setProperty("--body-size", bodySize + "px");
+      safeStorageSet("db_fontsize", String(bodySize));
+    });
+
+    // Collapsible Executive Radar
+    const radarBody = document.getElementById("radarBody");
+    const radarToggleBtn = document.getElementById("radarToggleBtn");
+    const radarKey = "db_radar_collapsed_" + briefData.date;
+    function setRadarCollapsed(collapsed) {
+      if (!radarBody || !radarToggleBtn) return;
+      radarBody.classList.toggle("collapsed", collapsed);
+      radarToggleBtn.textContent = collapsed ? "Show Radar" : "Hide";
+      radarToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+    }
+    if (safeStorageGet(radarKey, "0") === "1") setRadarCollapsed(true);
+    if (radarToggleBtn) {
+      radarToggleBtn.addEventListener("click", () => {
+        const next = !radarBody.classList.contains("collapsed");
+        setRadarCollapsed(next);
+        safeStorageSet(radarKey, next ? "1" : "0");
+      });
+    }
+
+    const archSel = document.getElementById("archiveSelect");
+    if (archSel) {
+      archSel.addEventListener("change", (e) => {
+        if (e.target.value) window.location.href = e.target.value;
+      });
+    }
+
+    const readKey = "db_read_" + briefData.date;
+    const voteKey = "db_votes_" + briefData.date;
+    const logKey = "db_feedback_log";
+    const syncedKey = "db_synced_events";
+    const readSet = new Set(safeJsonParse(safeStorageGet(readKey, "[]"), []));
+    const voteMap = safeJsonParse(safeStorageGet(voteKey, "{}"), {});
+    const syncedSet = new Set(safeJsonParse(safeStorageGet(syncedKey, "[]"), []));
+    let activeFilter = "all";
+    let searchQuery = "";
+    let ghQueue = Promise.resolve();
+    let lastSyncError = "";
+    const pendingTimers = {};
+
+    function eventKey(ev) {
+      return [ev.timestamp || "", ev.item_id || "", ev.vote || "", (ev.note || "").slice(0, 40)].join("|");
+    }
+
+    function saveSyncedSet() {
+      const arr = Array.from(syncedSet);
+      safeStorageSet(syncedKey, JSON.stringify(arr.slice(-1000)));
+    }
+
+    function getPendingEvents() {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      return logs.filter(ev => !syncedSet.has(eventKey(ev)));
+    }
+
+    function updateSyncBadge() {
+      const btn = document.getElementById("settingsBtn");
+      if (!btn) return;
+      btn.classList.remove("sync-warn", "sync-ok");
+      const host = window.location.hostname;
+      if (host === "127.0.0.1" || host === "localhost") {
+        btn.textContent = "⚙️ Local";
+        btn.classList.add("sync-ok");
+        return;
+      }
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents().length;
+      if (!ghRepo || !ghToken) {
+        btn.textContent = pending ? ("⚙️ Setup (" + pending + ")") : "⚙️ Setup";
+        btn.classList.add("sync-warn");
+      } else if (lastSyncError) {
+        btn.textContent = "⚙️ Sync ⚠️";
+        btn.classList.add("sync-warn");
+      } else if (pending > 0) {
+        btn.textContent = "⚙️ Pending (" + pending + ")";
+        btn.classList.add("sync-warn");
+      } else {
+        btn.textContent = "⚙️ Sync ✓";
+        btn.classList.add("sync-ok");
+      }
+    }
+
+    function setCardStatus(id, statusEl, text) {
+      if (statusEl) statusEl.textContent = text;
+      if (voteMap[id]) {
+        voteMap[id].status = text;
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+      }
+      updateSyncBadge();
+    }
+
+    function cardMatchesFilter(card, filter) {
+      const plat = card.dataset.platform;
+      const isSer = card.dataset.serendipity === "true";
+      const isMust = card.dataset.must === "true";
+      const isRead = readSet.has(card.dataset.id);
+      if (filter === "must") return isMust;
+      if (filter === "serendipity") return isSer;
+      if (filter === "unread") return !isRead;
+      if (filter !== "all") return plat === filter;
+      return true;
+    }
+
+    function updateFilterCounts() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      document.querySelectorAll("#filterBar .pill").forEach(pill => {
+        const f = pill.dataset.filter;
+        const base = pill.dataset.baseLabel || pill.textContent;
+        const count = cards.filter(c => cardMatchesFilter(c, f)).length;
+        pill.textContent = base + " (" + count + ")";
+        // Hide 0-count platform tabs so dead empty tabs don't clutter mobile
+        const isPlatformTab = ["zhihu", "news", "youtube", "wechat", "music", "reddit", "bilibili"].indexOf(f) >= 0;
+        if (isPlatformTab) {
+          pill.style.display = count > 0 ? "" : "none";
+        }
+      });
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter || "all";
+      const q = (searchQuery || "").trim().toLowerCase();
+      document.querySelectorAll("#filterBar .pill").forEach(p => {
+        const isActive = p.dataset.filter === activeFilter;
+        p.classList.toggle("active", isActive);
+        p.setAttribute("aria-pressed", String(isActive));
+      });
+      let visible = 0;
+      document.querySelectorAll(".card").forEach(card => {
+        let show = cardMatchesFilter(card, activeFilter);
+        if (show && q) {
+          const hay = (card.textContent || "").toLowerCase();
+          show = hay.indexOf(q) >= 0;
+        }
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      const emptyEl = document.getElementById("emptyState");
+      const emptyMsg = document.getElementById("emptyStateMsg");
+      if (emptyEl) {
+        emptyEl.classList.toggle("open", visible === 0);
+        if (visible === 0 && emptyMsg) {
+          if (activeFilter === "unread" && !q) {
+            emptyMsg.textContent = "🎉 All items marked read for today!";
+          } else if (q) {
+            emptyMsg.textContent = 'No items match "' + searchQuery + '".';
+          } else {
+            emptyMsg.textContent = "No items in this category today.";
+          }
+        }
+      }
+    }
+
+    function updateProgress() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      let readCount = 0;
+      let remMins = 0;
+      cards.forEach(c => {
+        const id = c.dataset.id;
+        const mins = parseInt(c.dataset.mins || "5", 10);
+        const isRead = readSet.has(id);
+        c.classList.toggle("is-read", isRead);
+        const rb = c.querySelector(".read-toggle");
+        if (rb) {
+          rb.classList.toggle("active-read", isRead);
+          rb.setAttribute("aria-pressed", String(isRead));
+          rb.textContent = isRead ? "✓ Read" : "Mark Read";
+        }
+        if (isRead) readCount += 1;
+        else remMins += mins;
+      });
+      const pct = cards.length ? Math.round((readCount / cards.length) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent =
+        readCount + " / " + cards.length + " read · ~" + remMins + " min left";
+      updateFilterCounts();
+    }
+
+    function configureDrawerPolarity(drawer, vote) {
+      drawer.dataset.pendingVote = vote;
+      drawer.querySelectorAll(".chip").forEach(chip => {
+        const pol = chip.dataset.polarity;
+        const show = !pol || pol === vote;
+        chip.classList.toggle("hidden", !show);
+        if (!show) {
+          chip.classList.remove("selected");
+          chip.setAttribute("aria-pressed", "false");
+        }
+      });
+      const inp = drawer.querySelector("input");
+      if (inp) {
+        inp.placeholder = vote === "dislike"
+          ? "Optional: what should we avoid? (saved to anti-patterns)"
+          : "Optional: what did you like? (more like this)";
+      }
+    }
+
+    function applySavedVotes() {
+      const pendingIds = new Set(getPendingEvents().map(ev => ev.item_id));
+      Object.keys(voteMap).forEach(id => {
+        const card = findCardById(id);
+        if (!card) return;
+        const v = voteMap[id].vote;
+        const likeBtn = card.querySelector('.fb-btn[data-vote="like"]');
+        const disBtn = card.querySelector('.fb-btn[data-vote="dislike"]');
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-like", v === "like");
+          likeBtn.setAttribute("aria-pressed", String(v === "like"));
+        }
+        if (disBtn) {
+          disBtn.classList.toggle("active-dislike", v === "dislike");
+          disBtn.setAttribute("aria-pressed", String(v === "dislike"));
+        }
+        const st = card.querySelector(".fb-status");
+        let savedStatus = voteMap[id].status || "";
+        if (savedStatus === "Saving..." || savedStatus === "Syncing to GitHub..." || savedStatus.indexOf("Queued") === 0) {
+          savedStatus = pendingIds.has(id) ? "⏳ Pending sync (tap ⚙️)" : "✓ Synced to GitHub";
+          voteMap[id].status = savedStatus;
+          safeStorageSet(voteKey, JSON.stringify(voteMap));
+        }
+        if (st && savedStatus) st.textContent = savedStatus;
+      });
+    }
+
+    async function pushEventsToGitHub(eventsToPush) {
+      const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+      const ghRepo = normalizeRepo(rawRepo);
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const ghBranch = normalizeBranch(safeStorageGet("db_gh_branch", "main"));
+      const ghPath = normalizePath(safeStorageGet("db_gh_path", "data/feedback.jsonl"));
+
+      if (!ghRepo && !ghToken) return { ok: false, reason: "Missing Repo and PAT (tap ⚙️)" };
+      if (!ghRepo) return { ok: false, reason: rawRepo ? "Invalid repo format (use owner/repo)" : "Missing Feedback Repo in ⚙️" };
+      if (!ghToken) return { ok: false, reason: "Missing PAT in ⚙️" };
+      if (!ghBranch || !ghPath) return { ok: false, reason: "Invalid branch or file path in ⚙️" };
+
+      const apiUrl = "https://api.github.com/repos/" + ghRepo + "/contents/" + ghPath;
+      const headers = {
+        "Authorization": "Bearer " + ghToken,
+        "Accept": "application/vnd.github+json"
+      };
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const bust = "&_t=" + Date.now() + "_" + attempt;
+          const getResp = await fetchWithTimeout(apiUrl + "?ref=" + encodeURIComponent(ghBranch) + bust, { headers: headers }, 15000);
+          let existing = "";
+          let sha = undefined;
+          if (getResp.status === 200) {
+            const info = await getResp.json();
+            sha = info.sha;
+            existing = base64ToUtf8(info.content || "");
+          } else if (getResp.status === 404) {
+            sha = undefined;
+            existing = "";
+          } else {
+            let detail = "";
+            try {
+              const errBody = await getResp.json();
+              detail = errBody && errBody.message ? ": " + errBody.message : "";
+            } catch (e) {}
+            lastSyncError = "HTTP " + getResp.status + detail;
+            return { ok: false, reason: lastSyncError };
+          }
+
+          if (!eventsToPush.length) {
+            lastSyncError = "";
+            return { ok: true, synced: 0, repo: ghRepo };
+          }
+
+          const existingKeys = new Set();
+          existing.split(/\r?\n/).forEach(line => {
+            const t = line.trim();
+            if (!t) return;
+            try { existingKeys.add(eventKey(JSON.parse(t))); } catch (e) {}
+          });
+
+          const freshLines = [];
+          eventsToPush.forEach(ev => {
+            const k = eventKey(ev);
+            if (!existingKeys.has(k)) {
+              existingKeys.add(k);
+              freshLines.push(JSON.stringify(ev));
+            }
+          });
+
+          if (!freshLines.length) {
+            eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
+            saveSyncedSet();
+            lastSyncError = "";
+            return { ok: true, synced: 0, repo: ghRepo };
+          }
+
+          const prefix = existing && !existing.endsWith("\n") ? existing + "\n" : existing;
+          const nextText = prefix + freshLines.join("\n") + "\n";
+          const b64 = utf8ToBase64(nextText);
+          const msg = freshLines.length === 1
+            ? ("feedback: " + eventsToPush[0].vote + " " + eventsToPush[0].item_id)
+            : ("feedback: sync " + freshLines.length + " votes");
+
+          const putBody = { message: msg, content: b64, branch: ghBranch };
+          if (sha) putBody.sha = sha;
+
+          const putResp = await fetchWithTimeout(apiUrl, {
+            method: "PUT",
+            headers: Object.assign({}, headers, { "Content-Type": "application/json" }),
+            body: JSON.stringify(putBody)
+          }, 15000);
+          if (putResp.ok) {
+            eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
+            saveSyncedSet();
+            lastSyncError = "";
+            return { ok: true, synced: freshLines.length, repo: ghRepo };
+          }
+          if (putResp.status === 409 && attempt < 2) continue;
+          let putDetail = "";
+          try {
+            const errBody = await putResp.json();
+            putDetail = errBody && errBody.message ? ": " + errBody.message : "";
+          } catch (e) {}
+          lastSyncError = "PUT HTTP " + putResp.status + putDetail;
+          return { ok: false, reason: lastSyncError };
+        } catch (err) {
+          const isTimeout = err && err.name === "AbortError";
+          lastSyncError = isTimeout
+            ? "Timeout (15s) reaching api.github.com — check network/VPN"
+            : ("Network error (" + (err && err.message ? err.message : "offline") + ")");
+          return { ok: false, reason: lastSyncError };
+        }
+      }
+      lastSyncError = "Conflict retry limit exceeded (HTTP 409)";
+      return { ok: false, reason: lastSyncError };
+    }
+
+    function enqueueGitHubPush(eventsToPush) {
+      const task = ghQueue.then(() => pushEventsToGitHub(eventsToPush));
+      ghQueue = task.catch(() => {});
+      return task;
+    }
+
+    function saveEventToLocalLog(eventObj) {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      // Replace an unsynced draft for the same item so quick chip selection doesn't emit 2 commits
+      const idx = logs.findIndex(l => l.item_id === eventObj.item_id && l.date === eventObj.date && !syncedSet.has(eventKey(l)));
+      if (idx >= 0) logs[idx] = eventObj;
+      else logs.push(eventObj);
+      safeStorageSet(logKey, JSON.stringify(logs));
+    }
+
+    async function persistFeedback(eventObj, statusEl) {
+      try {
+        saveEventToLocalLog(eventObj);
+
+        const host = window.location.hostname;
+        if (host === "127.0.0.1" || host === "localhost") {
+          try {
+            const resp = await fetchWithTimeout("/api/feedback", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(eventObj)
+            }, 8000);
+            if (resp.ok) {
+              syncedSet.add(eventKey(eventObj));
+              saveSyncedSet();
+              setCardStatus(eventObj.item_id, statusEl, "✓ Saved locally");
+              return;
+            }
+          } catch (err) {}
+        }
+
+        const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+        const ghRepo = normalizeRepo(rawRepo);
+        const ghToken = safeStorageGet("db_gh_token", "").trim();
+        if (ghRepo && ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "Syncing to GitHub...");
+          const res = await enqueueGitHubPush([eventObj]);
+          if (res.ok) {
+            setCardStatus(eventObj.item_id, statusEl, "✓ Synced to GitHub");
+          } else {
+            setCardStatus(eventObj.item_id, statusEl, "❌ " + res.reason);
+          }
+          return;
+        }
+        if (ghToken && !ghRepo) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing Feedback Repo in ⚙️");
+          return;
+        }
+        if (ghRepo && !ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing PAT in ⚙️");
+          return;
+        }
+        setCardStatus(eventObj.item_id, statusEl, "Saved on device (tap ⚙️ to sync)");
+      } catch (err) {
+        setCardStatus(eventObj.item_id, statusEl, "❌ " + (err && err.message ? err.message : "Unexpected error"));
+      }
+    }
+
+    function schedulePersist(eventObj, statusEl, immediate) {
+      const id = eventObj.item_id;
+      if (pendingTimers[id]) {
+        clearTimeout(pendingTimers[id].timer);
+        delete pendingTimers[id];
+      }
+      saveEventToLocalLog(eventObj);
+      if (immediate) {
+        persistFeedback(eventObj, statusEl);
+        return;
+      }
+      setCardStatus(id, statusEl, "Queued (add reason or tap Done)...");
+      const timer = setTimeout(() => {
+        delete pendingTimers[id];
+        persistFeedback(eventObj, statusEl);
+      }, 3500);
+      pendingTimers[id] = { timer, eventObj, statusEl };
+    }
+
+    function flushAllDebounced(exceptId) {
+      Object.keys(pendingTimers).forEach(id => {
+        if (id === exceptId) return;
+        const entry = pendingTimers[id];
+        clearTimeout(entry.timer);
+        delete pendingTimers[id];
+        persistFeedback(entry.eventObj, entry.statusEl);
+      });
+    }
+
+    function buildFeedbackEvent(card, id, vote, reasons, note) {
+      const meta = metaMap[id] || {};
+      return {
+        timestamp: new Date().toISOString(),
+        date: briefData.date,
+        item_id: id,
+        item_type: meta.item_type || "article",
+        platform: meta.platform || "",
+        title: meta.title || "",
+        vote: vote,
+        reasons: reasons || [],
+        note: note || "",
+        author: meta.author || "",
+        topics: meta.topics || [],
+        genres: meta.genres || [],
+        is_serendipity: !!meta.is_serendipity
+      };
+    }
+
+    function setCardExpanded(card, open) {
+      const panel = card.querySelector(".deep-dive");
+      const btn = card.querySelector(".toggle-deep");
+      if (!panel) return;
+      panel.classList.toggle("open", open);
+      if (btn) {
+        const openLabel = btn.dataset.openLabel || "Collapse Deep Dive";
+        const closedLabel = btn.dataset.closedLabel || "Read Deep Dive";
+        btn.textContent = open ? openLabel : closedLabel;
+        btn.setAttribute("aria-expanded", String(open));
+      }
+    }
+
+    const feedContainer = document.getElementById("feedContainer");
+
+    // Broken album art fallback (no inline onerror needed)
+    if (feedContainer && typeof feedContainer.addEventListener === "function") {
+      feedContainer.addEventListener("error", (e) => {
+        const img = e.target;
+        if (!img || !img.classList || !img.classList.contains("album-cover")) return;
+        const placeholder = document.createElement("div");
+        placeholder.className = "album-placeholder";
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.textContent = img.dataset.initials || "♪";
+        if (img.parentNode) img.parentNode.replaceChild(placeholder, img);
+      }, true);
+    }
+
+    feedContainer.addEventListener("click", (e) => {
+      const target = e.target;
+      const card = target.closest(".card");
+      if (!card) return;
+      const id = card.dataset.id;
+
+      const toggleBtn = target.closest(".toggle-deep");
+      if (toggleBtn) {
+        const panel = card.querySelector(".deep-dive");
+        setCardExpanded(card, !(panel && panel.classList.contains("open")));
+        return;
+      }
+
+      const collapseBottom = target.closest(".collapse-bottom");
+      if (collapseBottom) {
+        setCardExpanded(card, false);
+        if (typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const readNextBtn = target.closest(".read-and-next");
+      if (readNextBtn) {
+        readSet.add(id);
+        safeStorageSet(readKey, JSON.stringify(Array.from(readSet)));
+        setCardExpanded(card, false);
+        updateProgress();
+        if (activeFilter === "unread") applyFilter("unread");
+        const visibleCards = Array.from(document.querySelectorAll(".card")).filter(c => c.style.display !== "none");
+        const curIdx = visibleCards.indexOf(card);
+        const nextCard = visibleCards.slice(curIdx + 1).find(c => !readSet.has(c.dataset.id)) || visibleCards[curIdx + 1];
+        if (nextCard && typeof nextCard.scrollIntoView === "function") {
+          nextCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const readToggle = target.closest(".read-toggle");
+      if (readToggle) {
+        if (readSet.has(id)) readSet.delete(id);
+        else readSet.add(id);
+        safeStorageSet(readKey, JSON.stringify(Array.from(readSet)));
+        updateProgress();
+        if (activeFilter === "unread") applyFilter("unread");
+        return;
+      }
+
+      const fbBtn = target.closest(".fb-btn[data-vote]");
+      if (fbBtn) {
+        const vote = fbBtn.dataset.vote;
+        const drawer = card.querySelector(".fb-drawer");
+        const alreadyActive = voteMap[id] && voteMap[id].vote === vote;
+        if (alreadyActive) {
+          configureDrawerPolarity(drawer, vote);
+          drawer.classList.toggle("open");
+          return;
+        }
+        flushAllDebounced(id);
+        const likeBtn = card.querySelector('.fb-btn[data-vote="like"]');
+        const disBtn = card.querySelector('.fb-btn[data-vote="dislike"]');
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-like", vote === "like");
+          likeBtn.setAttribute("aria-pressed", String(vote === "like"));
+        }
+        if (disBtn) {
+          disBtn.classList.toggle("active-dislike", vote === "dislike");
+          disBtn.setAttribute("aria-pressed", String(vote === "dislike"));
+        }
+        configureDrawerPolarity(drawer, vote);
+        drawer.classList.add("open");
+        const ev = buildFeedbackEvent(card, id, vote, [], "");
+        const st = card.querySelector(".fb-status");
+        voteMap[id] = { vote: vote, status: "Queued..." };
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        schedulePersist(ev, st, false);
+        return;
+      }
+
+      const chip = target.closest(".chip");
+      if (chip) {
+        const sel = chip.classList.toggle("selected");
+        chip.setAttribute("aria-pressed", String(sel));
+        return;
+      }
+
+      const dismissBtn = target.closest(".dismiss-fb-drawer");
+      if (dismissBtn) {
+        const drawer = card.querySelector(".fb-drawer");
+        if (drawer) drawer.classList.remove("open");
+        if (pendingTimers[id]) {
+          const entry = pendingTimers[id];
+          clearTimeout(entry.timer);
+          delete pendingTimers[id];
+          persistFeedback(entry.eventObj, entry.statusEl);
+        }
+        return;
+      }
+
+      const saveDetailBtn = target.closest(".save-fb-detail");
+      if (saveDetailBtn) {
+        const drawer = card.querySelector(".fb-drawer");
+        const vote = drawer.dataset.pendingVote || (voteMap[id] && voteMap[id].vote) || "like";
+        const reasons = Array.from(drawer.querySelectorAll(".chip.selected:not(.hidden)")).map(c => c.textContent.trim());
+        const note = (drawer.querySelector("input") && drawer.querySelector("input").value.trim()) || "";
+        const ev = buildFeedbackEvent(card, id, vote, reasons, note);
+        const st = card.querySelector(".fb-status");
+        voteMap[id] = { vote: vote, status: "Saving..." };
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        if (st) st.textContent = "Saving...";
+        schedulePersist(ev, st, true);
+        drawer.classList.remove("open");
+      }
+    });
+
+    feedContainer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target && e.target.closest(".fb-note-row input")) {
+        e.preventDefault();
+        const card = e.target.closest(".card");
+        const saveBtn = card && card.querySelector(".save-fb-detail");
+        if (saveBtn) saveBtn.click();
+      }
+    });
+
+    document.querySelectorAll(".jump-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const tid = el.dataset.target;
+        const card = findCardById(tid);
+        if (!card) return;
+        if (card.style.display === "none") {
+          searchQuery = "";
+          const si = document.getElementById("searchInput");
+          if (si) si.value = "";
+          applyFilter("all");
+        }
+        setCardExpanded(card, true);
+        card.classList.add("just-jumped");
+        setTimeout(() => card.classList.remove("just-jumped"), 1600);
+        if (typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      applyFilter(btn.dataset.filter);
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value || "";
+        applyFilter(activeFilter);
+      });
+    }
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener("click", () => {
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        applyFilter("all");
+      });
+    }
+
+    // Back-to-top button
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    if (backToTopBtn && typeof window.addEventListener === "function") {
+      window.addEventListener("scroll", () => {
+        backToTopBtn.classList.toggle("visible", (window.scrollY || 0) > 600);
+      }, { passive: true });
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // Settings Modal
+    const modal = document.getElementById("settingsModal");
+    const settingsStatus = document.getElementById("settingsStatus");
+    const ghRepoInput = document.getElementById("ghRepo");
+    const ghTokenInput = document.getElementById("ghToken");
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("settingsBtn").addEventListener("click", () => {
+      ghRepoInput.value = safeStorageGet("db_gh_repo", "");
+      document.getElementById("ghBranch").value = safeStorageGet("db_gh_branch", "main");
+      document.getElementById("ghPath").value = safeStorageGet("db_gh_path", "data/feedback.jsonl");
+      ghTokenInput.value = safeStorageGet("db_gh_token", "");
+      ghRepoInput.classList.remove("input-missing");
+      ghTokenInput.classList.remove("input-missing");
+      const pending = getPendingEvents().length;
+      const totalLocal = safeJsonParse(safeStorageGet(logKey, "[]"), []).length;
+      settingsStatus.textContent = pending
+        ? (pending + " local vote(s) waiting to sync (" + totalLocal + " total on device). Tap Save & Sync Pending.")
+        : (lastSyncError ? ("Last error: " + lastSyncError) : ("No pending votes (" + totalLocal + " recorded on device)."));
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const saveBtn = document.getElementById("saveSettingsBtn");
+      const rawRepo = ghRepoInput.value.trim();
+      const normRepo = normalizeRepo(rawRepo);
+      const normBranch = normalizeBranch(document.getElementById("ghBranch").value);
+      const normPath = normalizePath(document.getElementById("ghPath").value);
+      const token = ghTokenInput.value.trim();
+
+      ghRepoInput.classList.toggle("input-missing", !normRepo);
+      ghTokenInput.classList.toggle("input-missing", !token);
+
+      if (rawRepo && !normRepo) {
+        settingsStatus.textContent = "❌ Repo must be owner/repo (e.g. yourname/feedback-repo)";
+        return;
+      }
+      if (!normBranch || !normPath) {
+        settingsStatus.textContent = "❌ Invalid branch or file path.";
+        return;
+      }
+      ghRepoInput.value = normRepo;
+      safeStorageSet("db_gh_repo", normRepo);
+      safeStorageSet("db_gh_branch", normBranch);
+      safeStorageSet("db_gh_path", normPath);
+      safeStorageSet("db_gh_token", token);
+      updateSyncBadge();
+
+      if (!normRepo && !token) {
+        settingsStatus.textContent = "⚠️ Fill both box 1 (Feedback Repo) and box 2 (PAT) above.";
+        return;
+      }
+      if (!normRepo) {
+        settingsStatus.textContent = "⚠️ Please fill box 1: Private Feedback Repo (e.g. yourname/feedback-repo).";
+        return;
+      }
+      if (!token) {
+        settingsStatus.textContent = "⚠️ Please fill box 2: Fine-grained GitHub PAT.";
+        return;
+      }
+
+      flushAllDebounced(null);
+      saveBtn.disabled = true;
+      try {
+        const pending = getPendingEvents();
+        settingsStatus.textContent = "Testing connection & syncing " + pending.length + " pending vote(s)...";
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          if (pending.length) {
+            pending.forEach(ev => {
+              const card = findCardById(ev.item_id);
+              setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+            });
+          }
+          settingsStatus.textContent = "✅ Connected to " + res.repo + (res.synced ? (" · Synced " + res.synced + " vote(s)!") : " · Ready (0 pending).");
+        } else {
+          settingsStatus.textContent = "❌ " + res.reason;
+        }
+      } finally {
+        saveBtn.disabled = false;
+        updateSyncBadge();
+      }
+    });
+
+    document.getElementById("copyFbBtn").addEventListener("click", async () => {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
+      if (!text) {
+        settingsStatus.textContent = "No feedback votes recorded on this device yet.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        settingsStatus.textContent = "✅ Copied " + logs.length + " vote(s) to clipboard!";
+      } catch (e) {
+        settingsStatus.textContent = "Clipboard blocked — use Export instead.";
+      }
+    });
+
+    document.getElementById("exportFbBtn").addEventListener("click", () => {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
+      const blob = new Blob([text], { type: "application/x-ndjson" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "feedback.jsonl";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("pagehide", () => flushAllDebounced(null));
+    }
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushAllDebounced(null);
+      });
+    }
+
+    applySavedVotes();
+    updateProgress();
+    applyFilter("all");
+    updateSyncBadge();
+
+    (async function autoFlushPending() {
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents();
+      if (ghRepo && ghToken && pending.length > 0) {
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          pending.forEach(ev => {
+            const card = findCardById(ev.item_id);
+            setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+          });
+        } else {
+          updateSyncBadge();
+        }
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
