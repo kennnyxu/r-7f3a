@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https:; connect-src 'self' https://api.github.com; script-src 'unsafe-inline'; font-src 'self' data:;" />
+  <title>Daily Brief · 2026-12-14</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.9);
+      --surface-2: #f0ede6;
+      --text: #1c1b18;
+      --text-muted: #5e5b52;
+      --border: #e4dfd5;
+      --accent: #1d4ed8;
+      --accent-btn: #1d4ed8;
+      --on-accent: #ffffff;
+      --accent-soft: #e8efff;
+      --serendipity: #7c3aed;
+      --serendipity-soft: #f3ecff;
+      --spotify: #1DB954;
+      --like: #15803d;
+      --like-soft: #dcfce7;
+      --dislike: #b91c1c;
+      --dislike-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --serif: Georgia, "Charter", "Noto Serif", "Noto Serif SC", "Songti SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      --body-size: 17px;
+      --topbar-h: 72px;
+    }
+    html[data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6ea;
+      --surface-glass: rgba(251, 246, 234, 0.92);
+      --surface-2: #ebe0c8;
+      --text: #2b2318;
+      --text-muted: #6b5b47;
+      --border: #dfd1b4;
+      --accent: #8b4513;
+      --accent-btn: #8b4513;
+      --on-accent: #ffffff;
+      --accent-soft: #efe2cc;
+      --serendipity: #6d28d9;
+      --serendipity-soft: #efe5f6;
+      --like: #166534;
+      --like-soft: #e4eed9;
+      --dislike: #991b1b;
+      --dislike-soft: #f6e1dc;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0d10;
+      --surface: #14171c;
+      --surface-glass: rgba(20, 23, 28, 0.9);
+      --surface-2: #1c2028;
+      --text: #e7e9ee;
+      --text-muted: #98a0ae;
+      --border: #272c36;
+      --accent: #60a5fa;
+      --accent-btn: #2563eb;
+      --on-accent: #ffffff;
+      --accent-soft: #172554;
+      --serendipity: #c084fc;
+      --serendipity-soft: #2e1065;
+      --like: #4ade80;
+      --like-soft: #052e16;
+      --dislike: #f87171;
+      --dislike-soft: #450a0a;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--surface-2);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .icon-btn, select.archive-select {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn.sync-warn {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .icon-btn.sync-ok {
+      border-color: var(--like);
+      background: var(--like-soft);
+      color: var(--like);
+    }
+    .icon-btn:hover, select.archive-select:hover, .btn:hover, .pill:hover, .fb-btn:hover {
+      filter: brightness(0.97);
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left));
+    }
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .radar-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .radar-card h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .radar-toggle {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .radar-body.collapsed { display: none; }
+    .tuning-box {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin: 10px 0 12px 0;
+    }
+    .radar-bullets {
+      margin: 10px 0 14px 0;
+      padding-left: 18px;
+      font-size: calc(var(--body-size) - 1.5px);
+    }
+    .radar-bullets li { margin-bottom: 8px; }
+    .jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .jump-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .jump-item strong { display: block; font-size: 14px; line-height: 1.3; }
+    .jump-item span { font-size: 12.5px; color: var(--text-muted); }
+    .jump-time {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--accent) !important;
+    }
+    .toolbar-sticky-wrap {
+      margin-bottom: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .search-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .filter-wrap {
+      position: relative;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 20px 8px 0;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: calc(var(--topbar-h) + 12px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card.is-read {
+      border-left: 4px solid var(--like);
+    }
+    .card.is-read .card-title,
+    .card.is-read .teaser {
+      opacity: 0.72;
+    }
+    .card.just-jumped {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .badge-platform { color: #fff; }
+    html[data-theme="dark"] .badge-platform-news {
+      background: #334155 !important;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .badge-serendipity {
+      background: var(--serendipity-soft);
+      color: var(--serendipity);
+    }
+    .badge-bnm {
+      background: #dc2626;
+      color: #fff;
+    }
+    .badge-demo {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .card-title {
+      margin: 0 0 4px 0;
+      font-size: 19px;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+    .orig-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .byline {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .teaser {
+      margin: 0 0 12px 0;
+      padding-left: 18px;
+      font-size: calc(var(--body-size) - 1.5px);
+    }
+    .teaser li { margin-bottom: 5px; }
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent-btn);
+      color: var(--on-accent);
+      border-color: var(--accent-btn);
+    }
+    .btn-spotify {
+      background: var(--spotify);
+      color: #052e16;
+      border-color: var(--spotify);
+      font-weight: 800;
+    }
+    .deep-dive {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--serif);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      max-width: 65ch;
+    }
+    .deep-dive.open { display: block; }
+    .deep-dive h4 {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 16px 0 6px 0;
+    }
+    .deep-dive h4:first-child { margin-top: 0; }
+    .deep-dive p { margin: 0 0 10px 0; }
+    .deep-dive ul { margin: 0 0 10px 0; padding-left: 20px; }
+    .deep-dive li { margin-bottom: 7px; }
+    .deep-dive-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--sans);
+    }
+    .feedback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .fb-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fb-btn.active-like {
+      background: var(--like-soft);
+      color: var(--like);
+      border-color: var(--like);
+    }
+    .fb-btn.active-dislike {
+      background: var(--dislike-soft);
+      color: var(--dislike);
+      border-color: var(--dislike);
+    }
+    .fb-btn.active-read {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .fb-drawer {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .fb-drawer.open { display: block; }
+    .fb-drawer-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.hidden { display: none; }
+    .chip.selected {
+      background: var(--accent-btn);
+      color: var(--on-accent);
+      border-color: var(--accent-btn);
+    }
+    .fb-note-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fb-note-row input {
+      flex: 1 1 180px;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .fb-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+    .music-header {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .album-cover {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .album-placeholder {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1db95433, #1d4ed833);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 4px 0;
+    }
+    .score-pill {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .score-pill.high-score {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .music-subline {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 28px 18px;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+    .empty-state.open { display: block; }
+    .empty-state p { margin: 0 0 12px 0; font-size: 14.5px; }
+    .back-to-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 40;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-to-top.visible { display: inline-flex; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .modal h3 { margin: 0 0 8px 0; }
+    .modal label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 4px 0; }
+    .modal input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .modal input.input-missing {
+      border-color: var(--dislike);
+      box-shadow: 0 0 0 2px var(--dislike-soft);
+    }
+    .modal details {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .modal details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) {
+      .topbar-inner { padding-top: 6px; padding-bottom: 6px; gap: 6px; }
+      .icon-btn, select.archive-select { min-height: 36px; padding: 0 8px; font-size: 12.5px; }
+      .radar-card { padding: 14px; }
+      .card { padding: 14px; }
+      .card-title { font-size: 17.5px; }
+      .album-cover, .album-placeholder { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Daily Brief · 2026-12-14</span>
+        <span class="progress-text" id="progressText">0 / 0 read</span>
+      </div>
+      <div class="controls">
+        <select class="archive-select" id="archiveSelect" aria-label="Select issue date"><option value="../index.html">Latest</option><option value="2026-12-14.html" selected>2026-12-14</option></select>
+        <button type="button" class="icon-btn" id="fontDownBtn" aria-label="Decrease font size" title="Decrease font">A-</button>
+        <button type="button" class="icon-btn" id="fontUpBtn" aria-label="Increase font size" title="Increase font">A+</button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch reading theme" title="Switch theme">☀️ Light</button>
+        <button type="button" class="icon-btn" id="settingsBtn" aria-label="Feedback sync settings" title="Feedback sync settings">⚙️ Sync</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="radar-card" id="radarSection">
+      <div class="radar-header">
+        <div>
+          <div class="section-kicker">Executive Radar · 2026-12-14</div>
+          <h1>Key Signals &amp; High-Scoring Music</h1>
+        </div>
+        <button type="button" class="radar-toggle" id="radarToggleBtn" aria-expanded="true" aria-controls="radarBody">Hide</button>
+      </div>
+      <div class="radar-body" id="radarBody">
+        <div class="tuning-box"><strong>Today's Taste Tuning:</strong> Processed 5 feedback votes (4 👍, 1 👎). Exploration ratio now 32%.</div>
+        <ul class="radar-bullets"><li><strong>AI &amp; Microelectronics:</strong> GPU-backed debt facilities exceed $200B while heavy rare-earth trade friction threatens advanced semiconductor packaging and datacenters.</li><li><strong>Macro Finance &amp; Real Estate:</strong> Chinese state-backed property developers tap 76.6B RMB in bond issuance to refinance liabilities while private developers remain shut out.</li><li><strong>Scientific Integrity &amp; Compute:</strong> Automated image-auditing scripts run on LLMs uncover widespread western blot duplications across top-cited Alzheimer&#x27;s disease literature.</li><li><strong>Theoretical Mathematics:</strong> Researchers disprove the universal existence of EFX (Envy-Free up to any item) allocations, rewriting a decade of fair-division consensus.</li></ul>
+        <div class="section-kicker" style="margin-top:12px;">Quick Jump</div>
+        <div class="jump-list"><button type="button" class="jump-item" data-target="zhihu_fd9cdbb5f0d1"><div><strong>LLMs Expose Systematic Image Reuse in Alzheimer&#x27;s Papers</strong><span>ZHIHU · A $100 LLM token run uncovered blatant image recycling across 17 of 200 top-cited Alzheimer&#x27;s research labs.</span></div><span class="jump-time">6m →</span></button><button type="button" class="jump-item" data-target="news_58b053561318"><div><strong>Chip-Backed AI Debt Deals Surpass $200B</strong><span>NEWS · Tech giants and neo-clouds leverage depreciating GPU clusters as loan collateral, raising serious convexity concerns.</span></div><span class="jump-time">5m →</span></button><button type="button" class="jump-item" data-target="news_43eb1617602a"><div><strong>Mathematicians Disprove EFX Fair-Division Conjecture</strong><span>NEWS · Max Planck researchers construct complex non-additive counterexamples showing that truly envy-free division is mathematically impossible in general cases.</span></div><span class="jump-time">7m →</span></button><button type="button" class="jump-item" data-target="zhihu_c81e115ac891"><div><strong>MiniMax Cuts DeepSeek Hosting Costs via Dynamic Verify Decoding</strong><span>ZHIHU · Custom speculative decoding and infra tuning allow self-hosted DeepSeek-V4.1-Flash instances to undercut official API pricing by 50%.</span></div><span class="jump-time">6m →</span></button></div>
+      </div>
+    </section>
+
+    <div class="toolbar-sticky-wrap">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search titles, authors, topics, or deep dives..." aria-label="Search brief cards" />
+      </div>
+      <div class="filter-wrap">
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter items">
+          <button type="button" class="pill active" data-filter="all" data-base-label="All" aria-pressed="true">All</button>
+          <button type="button" class="pill" data-filter="must" data-base-label="🔥 Must-Read" aria-pressed="false">🔥 Must-Read</button>
+          <button type="button" class="pill" data-filter="serendipity" data-base-label="🔭 Outside Bubble" aria-pressed="false">🔭 Outside Bubble</button>
+          <button type="button" class="pill" data-filter="zhihu" data-base-label="知乎" aria-pressed="false">知乎</button>
+          <button type="button" class="pill" data-filter="news" data-base-label="🌍 News" aria-pressed="false">🌍 News</button>
+          <button type="button" class="pill" data-filter="youtube" data-base-label="YouTube" aria-pressed="false">YouTube</button>
+          <button type="button" class="pill" data-filter="wechat" data-base-label="公众号" aria-pressed="false">公众号</button>
+          <button type="button" class="pill" data-filter="music" data-base-label="🎵 Music" aria-pressed="false">🎵 Music</button>
+          <button type="button" class="pill" data-filter="reddit" data-base-label="Reddit" aria-pressed="false">Reddit</button>
+          <button type="button" class="pill" data-filter="bilibili" data-base-label="B站" aria-pressed="false">B站</button>
+          <button type="button" class="pill" data-filter="unread" data-base-label="Unread" aria-pressed="false">Unread</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState" role="status" aria-live="polite">
+      <p id="emptyStateMsg">No items match this filter.</p>
+      <button type="button" class="btn btn-primary" id="resetFilterBtn">Show All Items</button>
+    </div>
+
+    <section id="feedContainer"><article class="card" data-id="zhihu_fd9cdbb5f0d1" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.96" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 96%</span><span class="badge">6 min</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">Automated Vision Audits Uncover Systematic Image Duplication Across Alzheimer&#x27;s Literature</h2><div class="orig-title">Original: 怎么看待多篇阿尔茨海默病论文存在图片复用现象？</div><div class="byline">赵泠 · 2026-12-14</div><ul class="teaser"><li>Astrophysicist Casey Handmer repurposed image-consistency algorithms to audit peer-reviewed Alzheimer&#x27;s literature.</li><li>Using less than $100 in API tokens, the scan flagged overt western blot and microscopy duplications in 17 of 200 top-cited groups.</li><li>Highlights how academic gatekeeping and funding structures entrench flawed amyloid hypotheses while dismissing anomalies.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_fd9cdbb5f0d1" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2115751308074524672/answer/2115758959583814608" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_fd9cdbb5f0d1"><h4>Core Thesis</h4><p>The entrenched peer-review apparatus and multi-billion-dollar grant distribution system in Alzheimer&#x27;s disease research have failed as quality filters, permitting widespread, uncorrected image duplication across foundational papers that computational vision models can now detect for negligible cost.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Legacy scientific publishing operates on unpaid, overburdened peer review that lacks both the tools and incentives to detect fabricated gel electrophoresis or spliced histology images across disparate journals.</li><li>By deploying multi-modal LLM pipelines to cross-reference visual figures across the 200 most-cited Alzheimer&#x27;s labs, an independent auditor identified duplicated and manipulated figures in 17 research groups with under $100 in compute, estimating that ~90% of erroneous biomedical literature remains unflagged.</li><li>The institutional capture surrounding the beta-amyloid cascade hypothesis has starved rival etiologies—such as neuroinflammation or vascular dysfunction—of grant funding, turning falsified foundational data into systemic multi-decade clinical dead ends.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Handmer&#x27;s audit cost less than $100 in token consumption across 200 top research labs, yielding 17 unambiguous multi-paper image reuses.</li><li>Upvoted respondents noted: &#x27;Beta-amyloid in Alzheimer&#x27;s and cardiac stem cell research represent the two largest scientific illusions of this century, where titles and tenure were secured on irreproducible positive markers.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Commenters observe that while automated AI auditing will democratize whistleblower scrutiny and bypass complicit journal editorial boards, real institutional reform requires dismantling the grant-allocation cartels that protect fraudulent principal investigators.</p><h4>Why It Matters To You</h4><p>Proves that off-the-shelf multimodal model inference can conduct automated post-publication forensic audits at industrial scale, threatening rent-seeking academic publishing models and exposing compromised medical literature.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_fd9cdbb5f0d1"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_c81e115ac891" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.95" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 95%</span><span class="badge">6 min</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">Engineering Dynamic Verify: How MiniMax Slashes DeepSeek-Flash Inference Overhead</h2><div class="orig-title">Original: 离谱，MiniMax接入DeepSeek，竟然还比DS官方便宜一半！</div><div class="byline">小林coding · 2026-12-14</div><ul class="teaser"><li>MiniMax integrated DeepSeek-V4.1-Flash into its developer platform, undercutting official upstream API costs by over 50%.</li><li>Cost reductions stem from in-house inference engineering: custom dynamic verification algorithms built on top of DeepInfer.</li><li>Benchmarks verify equivalent quality across complex SVG animation and Three.js 3D mechanical simulations while maintaining &gt;220 tokens/sec throughput.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_c81e115ac891" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://zhuanlan.zhihu.com/p/2115746979271668355" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_c81e115ac891"><h4>Core Thesis</h4><p>Third-party platform providers can successfully undercut open-weights foundation model API pricing by optimizing GPU cluster orchestration, speculative decoding verification layers, and headless browser validation loops rather than merely reselling raw compute.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>MiniMax deployed self-hosted instances of DeepSeek-V4.1-Flash using custom &#x27;Dynamic Verify&#x27; speculative decoding algorithms, improving prefill throughput by 5% and decode throughput by 15% under identical GPU cluster load.</li><li>Rather than billing via purely consumption-based variable metering, packaging the weights into a multi-tiered plan with KV cache hit rates reaching 98% compresses token serving costs below native upstream pricing.</li><li>Head-to-head empirical evaluations on complex frontend code generation (such as multi-actor Three.js manufacturing pipelines and interactive SVG vector animators) confirm zero model degradation compared to official endpoints.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Throughput metrics clocked 221 tokens/sec on MiniMax self-hosted infrastructure versus 257 tokens/sec on official DeepSeek Harness, with a 98% prompt cache hit rate.</li><li>Internal architecture reports indicate hybrid developer routing (using flagship M4 for high-level planning and DeepSeek-Flash for high-frequency completion) trims baseline token spend by 72%.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Engineers emphasize that model providers must transition toward specialized infrastructure moats; when model weights are open, execution runtime efficiencies dictate commercial viability.</p><h4>Why It Matters To You</h4><p>Demonstrates the commoditization of frontier lightweight coding models and highlights that runtime inference systems and speculative decoding optimizations now drive real developer margins.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_c81e115ac891"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_58b053561318" data-platform="news" data-serendipity="false" data-must="true" data-score="0.94" data-mins="5"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 94%</span><span class="badge">5 min</span><span class="badge">Finance &amp; Markets</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">Chip-Backed AI Debt Facilities Surge Past $200B Amid Rapid Hardware Depreciation Risks</h2><div class="byline">Financial Times · 2026-12-13</div><ul class="teaser"><li>Asset-backed debt secured directly against enterprise AI accelerator chips has crossed the $200 billion mark.</li><li>The asset class is expanding faster than traditional data-center real estate loans as neo-cloud compute providers raise leverage.</li><li>Private credit lenders face acute convexity and structural default risk if hardware depreciation accelerates faster than loan amortization.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_58b053561318" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.ft.com/content/f8922b91-410c-4b73-beb6-da307d53bbb7?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_58b053561318"><h4>Core Thesis</h4><p>The financialization of generative AI infrastructure has generated a $200B+ bespoke debt market collateralized by high-end GPUs, exposing institutional lenders to unprecedented depreciation risks if hardware architectural cycles render current clusters obsolete before loan maturity.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Specialized cloud operators and AI model startups have turned to asset-backed securitization (ABS) and private credit to acquire cutting-edge accelerator silicon without diluting corporate equity.</li><li>Unlike traditional physical real estate or telecom dark fiber, AI accelerators experience aggressive operational decay, power-density shifts, and compressed functional obsolescence windows (often under 3-4 years).</li><li>Should secondary market liquidation values drop precipitously upon the release of next-generation tensor architectures, senior secured debt tranches could face steep structural write-downs.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Total outstanding structured debt volume backed by semiconductor collateral has officially surpassed $200 billion, eclipsing total debt allocated to hyperscale data center real estate.</li><li>Credit analysts flag that loan-to-value (LTV) models assume straight-line hardware residual values that fail to account for nonlinear price drops triggered by sudden technological jumps in efficiency.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Macro analysts compare the AI GPU ABS market to early telecom capacity debt prior to the 2001 fiber collapse, noting that lenders rely on assumed perpetual high compute utilization rates that macro slowdowns could abruptly puncture.</p><h4>Why It Matters To You</h4><p>Essential for tracking systemic leverage and capital structure fragilities in the AI ecosystem, as private credit exposure shifts from tech equity risk to physical hardware collateral valuation.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_58b053561318"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_753118e20303" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.93" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 93%</span><span class="badge">6 min</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span><span class="badge">Finance &amp; Markets</span></div><h2 class="card-title">Deconstructing China&#x27;s 76.6B RMB State Developer Financing: Liquidity Relief vs. Private Sector Exclusion</h2><div class="orig-title">Original: 保利发展等 4 家央企房企募资 766 亿元用于项目建设，民营房企跟进落地有哪些障碍？</div><div class="byline">35号庇护所 · 2026-12-14</div><ul class="teaser"><li>Four top central state-owned enterprise (SOE) developers raised 76.6 billion RMB under post-August 28 debt expansion rules.</li><li>Over 58% of proceeds are earmarked for existing liability repayment and working capital rather than new construction starts.</li><li>Private developers remain structurally excluded from credit channels, waiting out market consolidation amid 25T RMB in supply-chain payables.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_753118e20303" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2114283564711858300/answer/2115740921916674836" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_753118e20303"><h4>Core Thesis</h4><p>Recent marquee bond issuances by central state-owned developers are primarily balance-sheet refinancing operations designed to manage maturing obligations ahead of the 2027-2028 debt peak, while private property developers remain locked out of bank credit and capital markets.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Nominally designated for unfinished construction under updated regulatory guidance, in reality only 23.35 billion RMB (41.3%) of the 56.6 billion RMB raised across CR Land, China Merchants, and COGO is channeled directly into active building, with the remainder servicing debt obligations.</li><li>Private real estate enterprises cannot replicate this liquidity lifeline due to zero appetite for unsecured corporate medium-term notes (MTN), frozen offshore dollar bond channels, and narrow regulatory filters on project whitelist funds.</li><li>State-backed developers are absorbing market consolidation, waiting for private competitors to default or liquidate assets to concentrate long-term market share under subsidized municipal borrowing costs.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Cumulative developer payables owed to supply chain contractors surpassed 25 trillion RMB, with tier-2 and tier-3 city property cash flow deficits exceeding 45%.</li><li>Following the &#x27;8.28&#x27; debt policy adjustments, only 10 to 15 issuers qualified for fresh bonds—nearly all SOEs—with private firms receiving less than 5 billion RMB in cumulative quota.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Financial commenters observe that land auction premiums across top-tier cities continue to deteriorate because even dominant central SOEs are rationing discretionary capital to ensure balance-sheet survival into 2028.</p><h4>Why It Matters To You</h4><p>Directly illuminates macro credit segmentation in China, revealing how asymmetric liquidity allocations reinforce state developer monopolies while real-estate supply chains bear the brunt of debt contraction.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_753118e20303"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_9b8a9d641c58" data-platform="news" data-serendipity="false" data-must="false" data-score="0.91" data-mins="5"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 91%</span><span class="badge">5 min</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">Severe Heavy Rare-Earth Shortages Threaten Advanced Semiconductor Packaging Ahead of Bilateral Talks</h2><div class="byline">NYT Business · 2026-12-14</div><ul class="teaser"><li>Critical refined heavy rare-earth elements outside China are trading at over 100 times their domestic Chinese benchmark prices.</li><li>Bottlenecks in specialized dysprosium and terbium alloys threaten production continuity for high-end AI accelerator packages.</li><li>The price disparity sets an aggressive backdrop for upcoming US-China bilateral trade negotiations in Miami.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_9b8a9d641c58" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.nytimes.com/2026/12/13/business/china-us-rare-earths.html" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_9b8a9d641c58"><h4>Core Thesis</h4><p>Asymmetrical export quotas and processing monopolies on refined heavy rare earths have created a critical supply choke point for western semiconductor and AI hardware supply chains, turning mineral processing into potent diplomatic leverage.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Export restrictions on refined magnetic and thermal elements have caused spot prices outside China to surge up to 100-fold compared to domestic rates, directly penalizing western foundries and magnet assemblers.</li><li>Advanced chip packaging and high-efficiency datacenter power conversion units require specific heavy rare earths that lack near-term substitute metallurgy in North American supply chains.</li><li>The friction disrupts the tentative semiconductor export-control truce, highlighting that western fab reshoring initiatives remain deeply vulnerable to raw and intermediate materials dependencies.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>International price spreads for select separated heavy rare earths expanded beyond 10,000% relative to mainland domestic transfer pricing.</li><li>Industry analysts warning that prolonged shipping halts could disrupt wafer assembly and cooling subcomponents required for Nvidia enterprise datacenter deployments.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Supply chain observers emphasize that while light rare earths (neodymium/praseodymium) can be mined globally, the complex solvent extraction and refining of heavy elements remains an unhedged single-point-of-failure in Asia.</p><h4>Why It Matters To You</h4><p>Exposes the fragile chemical foundations of the artificial intelligence boom, demonstrating how mineral extraction bottlenecks can paralyze multi-billion-dollar advanced tech fabrication.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_9b8a9d641c58"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_43eb1617602a" data-platform="news" data-serendipity="true" data-must="true" data-score="0.91" data-mins="7"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 91%</span><span class="badge">7 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span></div><h2 class="card-title">The End of an Ideal: Mathematicians Disprove Universal Envy-Free Fair Division</h2><div class="byline">Quanta Magazine · 2026-12-02</div><ul class="teaser"><li>For a decade, mathematicians believed &#x27;envy-freeness up to any one item&#x27; (EFX) was an achievable universal standard.</li><li>A research team in Germany constructed an intricate counterexample showing that general indivisible goods allocations cannot guarantee EFX.</li><li>The theoretical breakthrough resets decades of social choice theory and algorithmic mechanism design.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_43eb1617602a" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_43eb1617602a"><h4>Core Thesis</h4><p>The foundational open problem in algorithmic fair division—whether an envy-free allocation up to any item (EFX) always exists for indivisible goods—has been settled in the negative by constructing mathematical counterexamples involving non-additive valuations.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Fair-division theorists had long established EF1 (envy-freeness up to the most valuable item removed) through round-robin algorithms, but pursued EFX as the gold standard where removing even the least valuable item eliminates envy.</li><li>Researchers had proven EFX allocations hold for constrained edge cases (identical valuations, additive three-agent setups, binary goods), cultivating an academic consensus that an existential proof for arbitrary scenarios was inevitable.</li><li>Kurt Mehlhorn and colleagues at the Max Planck Institute constructed a non-additive preference instance where interdependent valuation curves create inescapable cyclic envy, showing EFX is fundamentally too rigid to serve as a universal fair-allocation benchmark.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Ioannis Caragiannis noted: &#x27;EFX was the property closest to true fairness.&#x27; Tim Roughgarden described the problem as pure &#x27;theorist catnip&#x27; sitting on the jagged razor-edge between true and false.</li><li>The disproof shatters the universal conjecture, prompting researchers to seek relaxed benchmarks such as (1-ε)-EFX or probabilistic approximations.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Social choice theorists reflect that while real-world estate or asset distributions may still frequently admit empirical EFX partitions, relying on EFX as a robust mathematical baseline for legal or market algorithms is officially dead.</p><h4>Why It Matters To You</h4><p>Resolves a premier decade-long conjecture in theoretical computer science and game theory, establishing hard mathematical limits on human fairness mechanisms.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_43eb1617602a"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_81542fcca0a3" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.9" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 90%</span><span class="badge">6 min</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span><span class="badge">Policy &amp; Regulation</span></div><h2 class="card-title">Forensic Intent vs. Accidental Fatality: Legal Dissection of the Shanghai Industrialist Murder Case</h2><div class="orig-title">Original: 上海 74 岁富豪在家门口遇害，前妻及两男子被控故意伤害罪，哪些信息值得关注？</div><div class="byline">法职萤光 · 2026-12-14</div><ul class="teaser"><li>A 74-year-old printing magnate was fatally beaten in an underground garage ambush orchestrated by his ex-wife and a disgruntled worker.</li><li>Prosecutors indicted the co-conspirators on intentional injury resulting in death rather than intentional homicide.</li><li>Legal analysis unpacks how strike locations, instrument choices, and post-crime delay determine criminal classification and sentencing ceilings.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_81542fcca0a3" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2114740330885075927/answer/2115581785673295088" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_81542fcca0a3"><h4>Core Thesis</h4><p>In Chinese criminal jurisprudence, charging premeditated ambushes resulting in fatality as &#x27;intentional injury causing death&#x27; rather than &#x27;intentional homicide&#x27; reflects evidentiary caution regarding subjective intent, while preserving full statutory latitude for capital sentencing.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>The legal dividing line between intentional homicide (Article 232) and intentional injury resulting in death (Article 234) hinges not on the fatal outcome, but on whether the perpetrators subjectively sought or accepted lethal results versus aiming merely to cause severe bodily harm.</li><li>Prosecutors infer subjective intent from objective criteria: the assailant used bare fists rather than lethal bludgeons or edged weapons, and prior text communications framed the conspiracy as a retaliatory &#x27;beating/teaching a lesson&#x27; to extract unpaid wages.</li><li>Despite being an instigator who did not deliver blows, the ex-wife is legally classified as a principal co-perpetrator whose repeated post-assault delays, withholding of medical 120 calls, and evidence concealment eliminate grounds for leniency.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Surveillance revealed that between 1:00 AM and 6:00 AM, the ex-wife made multiple trips to the victim&#x27;s bleeding body in the garage, retrieving personal items and stashing a bloodstained thermos rather than dialing emergency services.</li><li>Statutory analysis confirms Article 234 Clause 2 carries a penalty range of ten years&#x27; imprisonment, life imprisonment, or the death penalty—identical to the ceiling of Article 232.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Legal practitioners emphasize that an intentional injury charge does not indicate judicial softness; rather, it solidifies an airtight conviction that closes appellate loopholes based on reasonable doubt regarding lethal premeditation.</p><h4>Why It Matters To You</h4><p>Provides deep forensic and doctrinal clarity on how prosecutorial strategies evaluate circumstantial evidence, criminal instigation, and post-offense negligence in high-profile homicide cases.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_81542fcca0a3"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_754731be670f" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.89" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 89%</span><span class="badge">5 min</span><span class="badge">Game Design, Strategy Board Games &amp; Industry</span></div><h2 class="card-title">Ludonarrative Friction: How GTA 6 Leverages Physical Slowdown to Bridge Story and Open World</h2><div class="orig-title">Original: 如何评价GTA6剧情?</div><div class="byline">奋武鹰扬洪承畴 · 2026-12-14</div><ul class="teaser"><li>Open-world scale inherently dilutes narrative tension, generating unavoidable ludonarrative dissonance.</li><li>Rockstar counters this in GTA 6 by embedding character intimacy and criminal profiling into mechanical pacing systems.</li><li>Enforcing physical friction—limited carrying slots, deliberate loot animations, and forced walking—forces players into protagonists&#x27; psychological tempo.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_754731be670f" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2106513501678211091/answer/2115755050933015622" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_754731be670f"><h4>Core Thesis</h4><p>Grand Theft Auto 6 tackles the classic open-world dilemma of ludonarrative dissonance not through passive cinematic exposition, but by imposing physical operational friction and mechanical constraints that anchor player pacing to character vulnerability.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Expansive open worlds inevitably weaken central story momentum because player exploration disperses dramatic urgency; Rockstar disperses narrative fragments into traversal dialogue, psychological reflections, and ambient environmental encounters.</li><li>Carrying forward design philosophies from Red Dead Redemption 2, the game implements tangible physical friction—restricting weapons to what can be physically strapped, forcing slow indoor walk speeds, and requiring manual inventory rummaging.</li><li>This mechanical friction intentionally introduces a tripartite tension (&#x27;mechanic vs. mechanic vs. story&#x27;): it sacrifices uninhibited sandbox empowerment in order to depict protagonists as vulnerable, grounded criminals rather than omnipotent demigods.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Narrative systems reject the &#x27;omnipotent cyber-deus-ex-machina&#x27; archetype (such as Lester Crest hacking federal buildings in minutes), instead designing heist crews with logistical miscalculations and operational blind spots.</li><li>Key character arcs are conveyed through interactive behavioral glances—such as Lucia&#x27;s hesitation during a squad vehicle escape—rather than locked cinematic cutscenes.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Game designers agree that while speed-running sandbox players find physical animation locks frustrating, they constitute an intentional systemic filter necessary to ground mature, high-stakes heist drama.</p><h4>Why It Matters To You</h4><p>Exemplifies modern AAA systemic game design, showcasing how physical animation constraints and carrying capacity math can be deployed as narrative architecture.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_754731be670f"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_3cf1a1c99c5a" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.89" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 89%</span><span class="badge">6 min</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">Tectonic Stress Accumulation Along the Haiyuan Fault: Structural Realities Behind the Gansu Earthquake</h2><div class="orig-title">Original: 甘肃会宁5.8级地震已致39人遇难，目前救援进展如何？还有哪些信息值得关注？</div><div class="byline">塔拉扎 · 2026-12-14</div><ul class="teaser"><li>A shallow 5.8-magnitude earthquake struck Huining, Gansu, near the 106th anniversary of the 1920 Haiyuan megaquake.</li><li>The Haiyuan fault zone slips horizontally at 3.2 to 9 mm per year, accommodating northeastern Tibetan Plateau compression.</li><li>Loess soil cave homes, winter temperature extremes, and seismic lock gaps compound rural structural vulnerabilities.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_3cf1a1c99c5a" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2115708293750583412/answer/2115728253977638696" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_3cf1a1c99c5a"><h4>Core Thesis</h4><p>The shallow seismicity across the Gansu-Ningxia corridor is an unavoidable manifestation of northeastern Tibetan crustal extrusion along the 1,000-kilometer left-lateral Haiyuan strike-slip fault, where loess geomorphology and winter conditions turn moderate tremors into severe human crises.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>As the Indian plate drives northward into Eurasia, crustal deformation forces lateral slip along the margins of the plateau, where the Haiyuan fault absorbs steady displacement at 3.2 to 9 millimeters annually.</li><li>When accumulated slip over centuries ruptures at shallow focal depths (10 km), high-frequency energy transfers directly to the surface with minimal attenuation, violently impacting regional structures.</li><li>Historical fatality spikes in this region—most notably the 1920 Haiyuan earthquake (&gt;250,000 deaths)—stem from the lethal combination of unreinforced dry loess cave dwellings, massive slope liquefaction landslides, and sub-zero winter temperatures.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>The Huining 5.8 epicenter sat just 143 kilometers from Lanzhou at a shallow 10-kilometer focal depth, following 28 quakes of magnitude 3+ within a 200 km radius over five years.</li><li>The 260-kilometer Tianzhu seismic gap within the Haiyuan fault system has preserved unbroken stress for nearly a millennium, posing long-term tectonic debt.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Geologists point out that modern rural reinforced masonry has reduced catastrophic cave-in rates, but shallow winter tremors still expose acute insulation and post-disaster heating deficits in remote loess hills.</p><h4>Why It Matters To You</h4><p>Provides rigorous geomechanical context on continental strike-slip faults, debunking alarmism while explaining structural risk factors in northwestern China&#x27;s seismic zones.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_3cf1a1c99c5a"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_105e2c2c6267" data-platform="news" data-serendipity="true" data-must="false" data-score="0.88" data-mins="7"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 88%</span><span class="badge">7 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">Decentering the European Core: Sven Beckert on the Multi-Polar History of Global Capitalism</h2><div class="byline">Aeon · 2026-12-08</div><ul class="teaser"><li>Harvard historian Sven Beckert challenges the Eurocentric paradigm that treats capitalism as a uniquely European invention.</li><li>Explores how Western historiography misread Asia as stagnant, failing to predict contemporary shifts in economic dynamism.</li><li>Argues that long-distance trade networks, coercive state apparatuses, and Asian manufacturing co-created global market structures.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_105e2c2c6267" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://aeon.co/essays/we-need-to-rethink-global-capitalism-to-see-asias-role" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_105e2c2c6267"><h4>Core Thesis</h4><p>Contemporary Western disorientation over Asia&#x27;s economic dominance stems from two centuries of parochial historiography that mischaracterized capitalism as a uniquely European cultural invention rather than a global, polycentric evolution.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>From Max Weber&#x27;s Protestant rationality to Marx&#x27;s Asiatic mode of production and modern &#x27;inclusive institutions&#x27; theories, European scholars built universal economic theories on narrow, localized empirical samples.</li><li>Treating Asia as a passive periphery obscured the reality that early modern European merchants relied entirely on Asian liquidity, textile production capabilities, and existing Indian Ocean trade circuits.</li><li>Recognizing that capitalism&#x27;s mechanisms were forged through global coercion, state power, and cross-continental networks allows us to understand Asia&#x27;s 21st-century economic re-emergence not as an aberration, but as a reversion to historical equilibrium.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Beckert notes: &#x27;If capitalism is a child of Protestantism or unique European rationality, how can we explain a present in which Asia has, in important ways, overtaken the West?&#x27;</li><li>Historiographical critique highlights how classic economic treatises routinely dismissed the vast majority of the world&#x27;s population as static bystanders awaiting Western awakening.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Economic historians emphasize that overcoming Eurocentrism does not negate the specific institutional breakthroughs of the British industrial revolution, but reframes them as contingent events embedded in global imperial extractions.</p><h4>Why It Matters To You</h4><p>Deepens analytical frameworks for interpreting global trade shifts, supply-chain reorientation, and geopolitical multipolarity through long-arc economic history.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_105e2c2c6267"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_e0c22e2033c0" data-platform="news" data-serendipity="true" data-must="false" data-score="0.87" data-mins="6"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 87%</span><span class="badge">6 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">Genomic Vitrification: How Subzero Snow Insects Defy Biological Freezing Limits</h2><div class="byline">Quanta Magazine · 2026-12-04</div><ul class="teaser"><li>Snow flies remain briskly active on top of snowdrifts at subfreezing temperatures that immobilize virtually all other ectotherms.</li><li>Genome sequencing reveals a genetic toolkit borrowed across domains: Antarctic fish antifreeze proteins and mammalian cryoprotectants.</li><li>Insects utilize cellular dehydration, glycerol synthesis, and liquid-to-glass vitrification to block ice crystallization.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_e0c22e2033c0" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_e0c22e2033c0"><h4>Core Thesis</h4><p>Ectothermic snow flies and arctic beetles endure sub-zero environments not by retaining metabolic heat, but by orchestrating a convergence of genetic mechanisms that prevent destructive ice crystal nucleation through bodily vitrification and biochemical antifreeze.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>When water drops below freezing point, the expansion of sharp crystalline lattices ruptures cell membranes; freeze-tolerant insects evade this via supercooling and high-concentration glycerol synthesis.</li><li>Certain high-latitude species employ severe seasonal dehydration—purging up to 70% of intra-tissue liquid—to eliminate the free water molecules necessary to initiate lethal ice nucleation.</li><li>Alaskan flat bark beetles undergo full biological glass transitions (vitrification) at temperatures below minus 58°C, transforming remaining bodily fluids into stable, amorphous, non-crystalline solid states capable of surviving down to minus 100°C.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Northwestern neurobiologist Marco Gallio found snow flies uniquely active at sub-zero temperatures, displaying gene expressions parallel to both Antarctic notothenioid fish and hibernating Arctic mammals.</li><li>Ash borer larvae in Winnipeg survive minus 52°C by doubling hemolymph glycerol titers compared to temperate Ontario populations.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Biochemists and cryobiologists point out that mapping these multi-tiered vitrification genes offers direct engineering blueprints for organ preservation and biopharmaceutical cold-chain stability.</p><h4>Why It Matters To You</h4><p>Expands fundamental biological understanding of extreme environmental adaptation, with direct practical implications for cryopreservation and biomaterials engineering.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_e0c22e2033c0"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_0f5a0a8273cf" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.88" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 88%</span><span class="badge">5 min</span><span class="badge">Sports &amp; Esports (LoL LPL/LCK, NBA/Spurs, Football)</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">Deceleration Dynamics and Kinetic Wear: The Biomechanical Reality of NBA Player Fragility</h2><div class="orig-title">Original: NBA 球员受伤越来越频繁，是球员变脆了还是赛程赛制确实有问题？</div><div class="byline">龚绛 · 2026-12-14</div><ul class="teaser"><li>Modern sports nutrition and physical therapy are at all-time highs, yet marquee NBA athletes face unprecedented soft-tissue breakdowns.</li><li>Rule changes expanding half-court floor spacing and resetting offensive rebounds to 14 seconds have sharply elevated total game pace.</li><li>Extreme deceleration maneuvers—Eurosteps and step-back cross-drags—load knees and hips with unmonitorable torque.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_0f5a0a8273cf" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2104171902646182004/answer/2104216321005205192" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_0f5a0a8273cf"><h4>Core Thesis</h4><p>The perceived fragility of elite basketball players is not driven by biological degradation, but by the collision of modern tactical spacing, high-frequency pace rules, and extreme deceleration mechanics that place catastrophic shear forces on human tendons.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Old-school half-court static post collisions caused blunt bruising and muscular fatigue that recovered quickly; modern 5-out floor spacing forces non-stop transition sprinting and continuous spatial closeouts that accumulate micro-tears in ligaments.</li><li>Signature contemporary moves—such as hard lateral Eurosteps, zero-step gather decelerations, and violent side-steps popularized by perimeter creators—impose immense rotational force on ankles and hips that current load-monitoring sensors cannot accurately measure.</li><li>Rule modifications like resetting offensive rebounds to 14 seconds compress transition intervals, forcing 7-foot athletes to maneuver like wing guards at maximal cardiovascular limits without adequate physiological rest periods.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Veteran athletic trainers note that while star players previously logged 40 minutes per night in walking-pace sets, logging 36 minutes in today&#x27;s continuous spatial switching produces 2-3x the cumulative kinetic braking load.</li><li>Commentary highlights: &#x27;In pursuit of unguardable efficiency, athletes adopt mechanical actions that medicine knows will shred cartilage in retirement—everyone is sprinting toward the same physiological cliff.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Fans and trainers agree that load management cannot prevent structural tendon failures when on-court deceleration requirements exceed the biological yield strength of human collagen.</p><h4>Why It Matters To You</h4><p>Delivers an incisive biomechanical and sports-analytics breakdown of modern professional athletics, dismantling superficial narratives about player work ethic.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_0f5a0a8273cf"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="yt_41ff3839f309" data-platform="youtube" data-serendipity="true" data-must="false" data-score="0.86" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#FF0033">YouTube</span><span class="badge">Match 86%</span><span class="badge">6 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span><span class="badge">Consumer Tech, EVs &amp; Motorcycles</span></div><h2 class="card-title">Geometric Deflection Over Radar Absorbing Materials: The Counterintuitive Physics of Stealth Aircraft</h2><div class="byline">Veritasium · 2026-12-07</div><ul class="teaser"><li>Stealth aviation owes far more to flat triangular geometry than exotic radar-absorbent coatings.</li><li>The Lockheed &#x27;Hopeless Diamond&#x27; exploited Pyotr Ufimtsev&#x27;s diffraction equations to redirect radar reflection spikes away from receivers.</li><li>Aerodynamically unstable faceted airframes required high-frequency fly-by-wire computer stabilization to remain airborne.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-yt_41ff3839f309" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.youtube.com/watch?v=A_5xGnBny0k" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-yt_41ff3839f309"><h4>Core Thesis</h4><p>Radar cross-section reduction in stealth aircraft is fundamentally a mathematical victory of edge diffraction and geometric ray redirection rather than chemical surface absorption.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Radar works via specular return: radio waves striking perpendicular curved surfaces bounce directly back to the transmitter; smooth curved fuselages inadvertently create continuous reflection lobes across all incident angles.</li><li>By employing faceted planar surfaces calculated via Soviet physicist Pyotr Ufimtsev&#x27;s edge-diffraction equations, engineers ensured that 99.9% of electromagnetic returns bounce into harmless empty directions.</li><li>Faceted stealth shapes—such as the F-117 Nighthawk—were so aerodynamically unstable on pitch, roll, and yaw axes that human pilots could not physically control them without continuous computerized fly-by-wire correction.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>The &#x27;Hopeless Diamond&#x27; radar prototype exhibited a radar cross-section smaller than a metallic marble despite weighing over 20 metric tons.</li><li>Lockheed Skunk Works&#x27; breakthrough was proving that a plane made of flat triangles could evade early warning radars even before advanced RAM coatings were applied.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Aviation enthusiasts emphasize that while modern 5th-generation jets incorporate smooth computer-modeled curves (continuous curvature stealth), the foundational math of edge alignment remains identical to early 1970s faceting.</p><h4>Why It Matters To You</h4><p>A masterclass in applied electromagnetic physics and aeronautical engineering, demonstrating how counterintuitive mathematical proofs overcome intuitive physical constraints.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="yt_41ff3839f309"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="bili_a7dd92c0f463" data-platform="bilibili" data-serendipity="false" data-must="true" data-score="0.92" data-mins="7"><div class="card-meta"><span class="badge badge-platform" style="background:#00A1D6">B站 Bilibili</span><span class="badge">Match 92%</span><span class="badge">7 min</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">Forensic Deconstruction of Narcissistic Triangulation in Interrogation Rooms</h2><div class="orig-title">Original: 把男友闷死在行李箱，她带着问题清单走进警察审讯室，最荒诞的神奇审讯现场，深度拆解终极自恋狂的微表情与三角化操控 | Eric长安万年</div><div class="byline">eric长安万年 · 2026-12-14</div><ul class="teaser"><li>Deep forensic breakdown of the viral suitcase homicide interrogation and psychological dynamics.</li><li>Details how pathological narcissists deploy prepared question lists, feigned victimization, and emotional triangulation against investigators.</li><li>Examines micro-expressions and deceptive narrative framing when confronting undeniable physical video evidence.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-bili_a7dd92c0f463" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.bilibili.com/video/BV1StCBzSESP" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-bili_a7dd92c0f463"><h4>Core Thesis</h4><p>Pathological narcissism during high-stakes police interrogations manifests as an obsessive impulse to control the conversational frame, deploying triangulation and pseudo-rational victimhood to deflect responsibility even when trapped by direct objective recordings.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>The suspect entered interrogation holding a curated list of procedural inquiries, an attempt to invert power dynamics by shifting from criminal subject to administrative evaluator.</li><li>Triangulation was deployed to pit investigators against the deceased victim&#x27;s family, reframing a fatal asphyxiation act as an unintended domestic misunderstanding caused by external stress.</li><li>Forensic video analysis reveals micro-expression incongruence: cold calculated evaluation during evidence presentation alternating with abrupt, tears-free theatrical hysteria when caught in demonstrably false alibis.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Over 44 minutes of interrogation footage illustrate the classic shift from condescending cooperation to explosive cognitive dissonance as detectives played back the suspect&#x27;s own smartphone recordings.</li><li>Clinical psychological frameworks categorize this behavior under malignant narcissistic collapse, where preservation of ego dominance supersedes even legal survival instincts.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Criminology audiences highlight how professional detectives patiently dismantled the manipulation by refusing to validate emotional bait, relying strictly on chronological timeline pinning.</p><h4>Why It Matters To You</h4><p>High-signal criminological and psychological analysis offering practical forensic insights into coercive control, behavioral manipulation, and interrogation mechanics.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="bili_a7dd92c0f463"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="yt_70f00c43bf4d" data-platform="youtube" data-serendipity="false" data-must="false" data-score="0.88" data-mins="4"><div class="card-meta"><span class="badge badge-platform" style="background:#FF0033">YouTube</span><span class="badge">Match 88%</span><span class="badge">4 min</span><span class="badge">Western Stand-Up &amp; Comedy</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">Satirizing AI Person of the Year: SNL Weekend Update on Dario Amodei</h2><div class="orig-title">Original: Weekend Update: Anthropic CEO Dario Amodei on Being TIME&#x27;s Person of the Year - SNL</div><div class="byline">Saturday Night Live · 2026-12-13</div><ul class="teaser"><li>SNL skewers Silicon Valley&#x27;s messianic tech executives through a parody of Anthropic CEO Dario Amodei.</li><li>Satirizes the absurdity of AI labs marketing apocalypse insurance while accelerating trillion-token models.</li><li>Sharp late-night comedy skewering the collision of tech hubris, regulatory theater, and corporate PR.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-yt_70f00c43bf4d" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.youtube.com/watch?v=n2v0EvPGHTE" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-yt_70f00c43bf4d"><h4>Core Thesis</h4><p>SNL&#x27;s parody exposes the cognitive dissonance of frontier AI lab leaders who simultaneously frame their proprietary technology as an existential extinction threat and aggressively commercialize it to capture enterprise valuation.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>The sketch targets the solemn moral grandstanding pervasive among AI lab founders who position themselves as reluctant guardians of humanity.</li><li>Jane Wickline&#x27;s deadpan portrayal lampoons the media industry&#x27;s obsession with christening tech executives as epochal figures on magazine covers while models suffer from mundane hallucinations and compute cost crises.</li><li>Sharp comedic timing demonstrates that public consciousness has moved past naive tech awe into weary cynicism regarding Silicon Valley safety manifestos.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Punchlines riff on &#x27;safe superintelligence&#x27; pledges functioning as the tech industry&#x27;s ultimate monopolistic moat: &#x27;We are terrified this model might destroy the world, which is why only our corporate partners should have the enterprise subscription.&#x27;</li><li>Cut-for-time segment earned widespread social pickup for accurately mimicking the understated cadence and doomer jargon of AI safety summits.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Comedy writers and tech observers note that late-night satire has evolved from clumsy &#x27;robot overlord&#x27; tropes to pinpoint parodies of tech governance and founder egoism.</p><h4>Why It Matters To You</h4><p>A sharp comedic pulse-check on mainstream cultural fatigue surrounding artificial intelligence hype cycles and tech-billionaire saviors.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="yt_70f00c43bf4d"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="music_a8d001955f7d" data-platform="music" data-serendipity="false" data-must="true" data-score="0.82" data-mins="3"><div class="card-meta"><span class="badge badge-platform" style="background:#1DB954;color:#052e16">🎵 New Music</span><span class="badge">3 min</span><span class="badge">Experimental &amp; Abstract Hip-Hop</span><span class="badge">Rap</span></div><div class="music-header"><div class="album-placeholder" aria-hidden="true">AR</div><div><h2 class="card-title">Armand Hammer — Snakes &amp; Ladders</h2><div class="score-row"><span class="score-pill high-score">ADM: 8.2</span></div><div class="music-subline">FFO: billy woods, ELUCID, Moor Mother, Quelle Chris · 2026-11-18</div></div></div><ul class="teaser"><li>The eighth studio release from underground rap titans billy woods and ELUCID.</li><li>Dense, claustrophobic industrial production paired with relentless sociopolitical allegories.</li></ul><div class="action-row"><a class="btn btn-spotify" href="https://open.spotify.com/search/Armand+Hammer+Snakes+%26+Ladders" target="_blank" rel="noopener noreferrer">🎧 Search on Spotify</a> <a class="btn" href="https://music.apple.com/us/album/snakes-ladders/6826321007?uo=4" target="_blank" rel="noopener noreferrer">🎧 Apple Music</a><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-music_a8d001955f7d" data-open-label="Collapse Review" data-closed-label="Read Review">Read Review</button><a class="btn" href="http://www.anydecentmusic.com/review/15780/Armand-Hammer-Snakes--Ladders.aspx" target="_blank" rel="noopener noreferrer">↗ ADM</a></div><div class="deep-dive" id="deep-music_a8d001955f7d"><h4>Standout Tracks</h4><p>Chutes, Gilded Rungs, Square One</p><h4>Critic Consensus &amp; Why Listen</h4><p>Armand Hammer returns with &#x27;Snakes &amp; Ladders&#x27;, their eighth joint statement and one of their most texturally unforgiving projects to date. ELUCID and billy woods weave dense, labyrinthine verses through fractured boom-bap, droning analog feedback, and off-kilter percussion loops. While previous records balanced grime with surrealist blues, &#x27;Snakes &amp; Ladders&#x27; leans hard into mechanical grit and existential board-game motifs, dissecting late-capitalist survival and generational trauma. The interplay between woods&#x27; literary fatalism and ELUCID&#x27;s kinetic, dub-influenced vocal cadence remains the gold standard in experimental hip-hop.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="music_a8d001955f7d"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="music_47ccdb6d1758" data-platform="music" data-serendipity="false" data-must="true" data-score="0.81" data-mins="3"><div class="card-meta"><span class="badge badge-platform" style="background:#1DB954;color:#052e16">🎵 New Music</span><span class="badge">3 min</span><span class="badge">Club</span><span class="badge">Electronic</span><span class="badge">Hyperpop</span><span class="badge badge-demo">Not on Spotify</span></div><div class="music-header"><div class="album-placeholder" aria-hidden="true">SL</div><div><h2 class="card-title">Slayyyter — Wor$t Man in America</h2><div class="score-row"><span class="score-pill high-score">ADM: 8.1</span></div><div class="music-subline">FFO: Charli XCX, Ayesha Erotica, Shygirl, Cobrah · 2026-12-04</div></div></div><ul class="teaser"><li>Fourth full-length project and conceptual sibling to &#x27;Worst Girl in America&#x27;.</li><li>Blistering electroclash and hyper-kinetic club production with scathing pop satire.</li></ul><div class="action-row"><a class="btn btn-primary" href="https://www.youtube.com/results?search_query=Slayyyter+Wor%24t+Man+in+America+full+album" target="_blank" rel="noopener noreferrer">🎧 Listen on YouTube</a><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-music_47ccdb6d1758" data-open-label="Collapse Review" data-closed-label="Read Review">Read Review</button><a class="btn" href="http://www.anydecentmusic.com/review/15790/Slayyyter-Wort-Man-in-America.aspx" target="_blank" rel="noopener noreferrer">↗ ADM</a></div><div class="deep-dive" id="deep-music_47ccdb6d1758"><h4>Standout Tracks</h4><p>Male Chauvinist, Gaslight Rodeo, Redline VIP</p><h4>Critic Consensus &amp; Why Listen</h4><p>On &#x27;Wor$t Man in America&#x27;, Catherine Grace Garner (Slayyyter) delivers an aggressive, bass-heavy companion album that subverts the hedonistic tropes of her breakthrough material. Trading glossy electropop for blown-out electroclash synths, distorted Miami bass kicks, and industrial club grooves, she targets toxic masculinity and commercial artifice with razor-sharp satire. The production is abrasive and relentlessly energetic, channeling early 2000s bloghouse through contemporary hyperpop engineering. It stands as her most sonically punchy and structurally coherent statement yet.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="music_47ccdb6d1758"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="music_70b8c6beaa28" data-platform="music" data-serendipity="false" data-must="true" data-score="0.85" data-mins="3"><div class="card-meta"><span class="badge badge-platform" style="background:#1DB954;color:#052e16">🎵 New Music</span><span class="badge">3 min</span><span class="badge">Rap</span><span class="badge">Philly Street Rap</span><span class="badge">Experimental &amp; Abstract Hip-Hop</span></div><div class="music-header"><div class="album-placeholder" aria-hidden="true">RO</div><div><h2 class="card-title">Roc Marciano — Mount Marci II</h2><div class="score-row"><span class="score-pill high-score">stereogum: 8.5</span><span class="score-pill high-score">🏅 Stereogum · Album of the Week</span></div><div class="music-subline">FFO: Action Bronson, The Alchemist, Westside Gunn, Ka · 2026-12-08</div></div></div><ul class="teaser"><li>Selected as Stereogum&#x27;s Album of the Week.</li><li>Masterclass in drumless luxury underground hip-hop featuring Q-Tip and Action Bronson.</li></ul><div class="action-row"><a class="btn btn-spotify" href="https://open.spotify.com/search/Roc+Marciano+Mount+Marci+II" target="_blank" rel="noopener noreferrer">🎧 Search on Spotify</a> <a class="btn" href="https://music.apple.com/us/album/mount-marci-ii/6844252871?uo=4" target="_blank" rel="noopener noreferrer">🎧 Apple Music</a><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-music_70b8c6beaa28" data-open-label="Collapse Review" data-closed-label="Read Review">Read Review</button><a class="btn" href="https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week/" target="_blank" rel="noopener noreferrer">↗ Stereogum</a></div><div class="deep-dive" id="deep-music_70b8c6beaa28"><h4>Standout Tracks</h4><p>Caviar Spoons, Alabaster Stone, Silk Tapestry</p><h4>Critic Consensus &amp; Why Listen</h4><p>The architect of modern drumless underground rap returns to his landmark monolithic aesthetic with &#x27;Mount Marci II&#x27;. Roc Marciano&#x27;s signature understated baritone flows effortlessly over loop-driven, dusty soul chops, shimmering vibraphones, and subtle jazz fragments. Collaborations with titans like Q-Tip and Action Bronson bolster rather than distract from Marciano&#x27;s supreme lyrical composure. With surgical wordplay centered on underworld luxury, stoic grit, and haute-couture street commerce, the album reinforces Marciano&#x27;s unmatched status as hip-hop&#x27;s reigning minimalist auteur.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="music_70b8c6beaa28"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="music_3b729f7a4512" data-platform="music" data-serendipity="true" data-must="false" data-score="0.77" data-mins="3"><div class="card-meta"><span class="badge badge-platform" style="background:#1DB954;color:#052e16">🎵 New Music</span><span class="badge">3 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Electronic</span><span class="badge">Experimental</span></div><div class="music-header"><img class="album-cover" src="https://media.pitchfork.com/photos/6b182e66e45a4a7db51e5150/16:9/w_1280,c_limit/Eliane%20Radigue%20-%20Occam%20XIII,%20Occam%20River%20XI,%20Occam%20V%20.jpg" alt="Occam XIII, Occam River XI, Occam V" data-initials="ÉL" loading="lazy" referrerpolicy="no-referrer" /><div><h2 class="card-title">Éliane Radigue — Occam XIII, Occam River XI, Occam V</h2><div class="score-row"><span class="score-pill">Pitchfork: 7.7</span></div><div class="music-subline">FFO: Pauline Oliveros, Kali Malone, Tony Conrad, La Monte Young · 2026-12-09</div></div></div><ul class="teaser"><li>Posthumous archival release of the late French drone pioneer&#x27;s acoustic compositions.</li><li>Performed on acoustic bassoon and cello by Dafne Vicente-Sandoval and Charles Curtis.</li></ul><div class="action-row"><a class="btn btn-spotify" href="https://open.spotify.com/search/%C3%89liane+Radigue+Occam+XIII%2C+Occam+River+XI%2C+Occam+V" target="_blank" rel="noopener noreferrer">🎧 Search on Spotify</a> <a class="btn" href="https://music.apple.com/us/album/occam-xiii-occam-river-xi-occam-v/6780962644?uo=4" target="_blank" rel="noopener noreferrer">🎧 Apple Music</a><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-music_3b729f7a4512" data-open-label="Collapse Review" data-closed-label="Read Review">Read Review</button><a class="btn" href="https://pitchfork.com/reviews/albums/eliane-radigue-occam-xiii-occam-river-xi-occam-v/" target="_blank" rel="noopener noreferrer">↗ Pitchfork</a></div><div class="deep-dive" id="deep-music_3b729f7a4512"><h4>Standout Tracks</h4><p>Occam River XI (Version 1), Occam XIII, Occam V</p><h4>Critic Consensus &amp; Why Listen</h4><p>Documenting the late French pioneer&#x27;s final creative chapter, &#x27;Occam XIII, Occam River XI, Occam V&#x27; captures Éliane Radigue&#x27;s transition from the analog ARP 2500 synthesizer to acoustic microtonality. Interpreted by long-time collaborators Dafne Vicente-Sandoval (bassoon) and Charles Curtis (cello), the compositions explore sustained tones that morph continuously through breath, bow friction, and shifting harmonic overtones. In the 17-minute centerpiece &#x27;Occam River XI&#x27;, bassoon and cello merge into a seamless breathing organism, demonstrating how minute mechanical timbre shifts can evoke immense oceanic resonance.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="music_3b729f7a4512"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article></section>
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top">↑</button>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <h3 id="settingsModalTitle">Feedback Sync Settings <span style="font-size:12px;font-weight:500;color:var(--text-muted);">v3.0</span></h3>
+      <p style="font-size:13px;color:var(--text-muted);margin:0 0 6px 0;">
+        Enter your <strong>private feedback repo</strong> (format: <code>owner/repo</code>) and Fine-grained GitHub PAT. Stored only in this browser.
+      </p>
+      <label for="ghRepo">1. Private Feedback Repo (owner/repo)</label>
+      <input id="ghRepo" placeholder="e.g. yourname/feedback-repo" autocomplete="off" spellcheck="false" />
+      <label for="ghToken">2. Fine-grained GitHub PAT (Contents: Read &amp; Write)</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
+      <details>
+        <summary>Advanced (Branch &amp; File Path)</summary>
+        <label for="ghBranch">Branch</label>
+        <input id="ghBranch" placeholder="main" value="main" autocomplete="off" spellcheck="false" />
+        <label for="ghPath">File Path</label>
+        <input id="ghPath" placeholder="data/feedback.jsonl" value="data/feedback.jsonl" autocomplete="off" spellcheck="false" />
+      </details>
+      <div id="settingsStatus" aria-live="polite" style="font-size:12.5px;margin-top:10px;color:var(--text-muted);min-height:18px;word-break:break-word;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">Save &amp; Sync Pending</button>
+        <button type="button" class="btn" id="copyFbBtn">Copy JSONL</button>
+        <button type="button" class="btn" id="exportFbBtn">Export</button>
+        <button type="button" class="btn" id="closeSettingsBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="brief-data">{"date": "2026-12-14", "items": [{"id": "zhihu_fd9cdbb5f0d1", "platform": "zhihu", "title": "Automated Vision Audits Uncover Systematic Image Duplication Across Alzheimer's Literature", "author": "赵泠", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health", "AI, RecSys \u0026 Software Engineering"], "is_serendipity": false, "reading_minutes": 6}, {"id": "zhihu_c81e115ac891", "platform": "zhihu", "title": "Engineering Dynamic Verify: How MiniMax Slashes DeepSeek-Flash Inference Overhead", "author": "小林coding", "topic_tags": ["AI, RecSys \u0026 Software Engineering"], "is_serendipity": false, "reading_minutes": 6}, {"id": "news_58b053561318", "platform": "news", "title": "Chip-Backed AI Debt Facilities Surge Past $200B Amid Rapid Hardware Depreciation Risks", "author": "Financial Times", "topic_tags": ["Finance \u0026 Markets", "Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": false, "reading_minutes": 5}, {"id": "zhihu_753118e20303", "platform": "zhihu", "title": "Deconstructing China's 76.6B RMB State Developer Financing: Liquidity Relief vs. Private Sector Exclusion", "author": "35号庇护所", "topic_tags": ["Global Geopolitics, Macro Finance \u0026 Public Affairs", "Finance \u0026 Markets"], "is_serendipity": false, "reading_minutes": 6}, {"id": "news_9b8a9d641c58", "platform": "news", "title": "Severe Heavy Rare-Earth Shortages Threaten Advanced Semiconductor Packaging Ahead of Bilateral Talks", "author": "NYT Business", "topic_tags": ["Global Geopolitics, Macro Finance \u0026 Public Affairs", "AI, RecSys \u0026 Software Engineering"], "is_serendipity": false, "reading_minutes": 5}, {"id": "news_43eb1617602a", "platform": "news", "title": "The End of an Ideal: Mathematicians Disprove Universal Envy-Free Fair Division", "author": "Quanta Magazine", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities"], "is_serendipity": true, "reading_minutes": 7}, {"id": "zhihu_81542fcca0a3", "platform": "zhihu", "title": "Forensic Intent vs. Accidental Fatality: Legal Dissection of the Shanghai Industrialist Murder Case", "author": "法职萤光", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health", "Policy \u0026 Regulation"], "is_serendipity": false, "reading_minutes": 6}, {"id": "zhihu_754731be670f", "platform": "zhihu", "title": "Ludonarrative Friction: How GTA 6 Leverages Physical Slowdown to Bridge Story and Open World", "author": "奋武鹰扬洪承畴", "topic_tags": ["Game Design, Strategy Board Games \u0026 Industry"], "is_serendipity": false, "reading_minutes": 5}, {"id": "zhihu_3cf1a1c99c5a", "platform": "zhihu", "title": "Tectonic Stress Accumulation Along the Haiyuan Fault: Structural Realities Behind the Gansu Earthquake", "author": "塔拉扎", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities", "Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": false, "reading_minutes": 6}, {"id": "news_105e2c2c6267", "platform": "news", "title": "Decentering the European Core: Sven Beckert on the Multi-Polar History of Global Capitalism", "author": "Aeon", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities", "Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": true, "reading_minutes": 7}, {"id": "news_e0c22e2033c0", "platform": "news", "title": "Genomic Vitrification: How Subzero Snow Insects Defy Biological Freezing Limits", "author": "Quanta Magazine", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": true, "reading_minutes": 6}, {"id": "zhihu_0f5a0a8273cf", "platform": "zhihu", "title": "Deceleration Dynamics and Kinetic Wear: The Biomechanical Reality of NBA Player Fragility", "author": "龚绛", "topic_tags": ["Sports \u0026 Esports (LoL LPL/LCK, NBA/Spurs, Football)", "Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": false, "reading_minutes": 5}, {"id": "yt_41ff3839f309", "platform": "youtube", "title": "Geometric Deflection Over Radar Absorbing Materials: The Counterintuitive Physics of Stealth Aircraft", "author": "Veritasium", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities", "Consumer Tech, EVs \u0026 Motorcycles"], "is_serendipity": true, "reading_minutes": 6}, {"id": "bili_a7dd92c0f463", "platform": "bilibili", "title": "Forensic Deconstruction of Narcissistic Triangulation in Interrogation Rooms", "author": "eric长安万年", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": false, "reading_minutes": 7}, {"id": "yt_70f00c43bf4d", "platform": "youtube", "title": "Satirizing AI Person of the Year: SNL Weekend Update on Dario Amodei", "author": "Saturday Night Live", "topic_tags": ["Western Stand-Up \u0026 Comedy", "AI, RecSys \u0026 Software Engineering"], "is_serendipity": false, "reading_minutes": 4}], "music_items": [{"id": "music_a8d001955f7d", "artist": "Armand Hammer", "album": "Snakes \u0026 Ladders", "genres": ["Experimental \u0026 Abstract Hip-Hop", "Rap"], "is_serendipity": false, "reading_minutes": 3}, {"id": "music_47ccdb6d1758", "artist": "Slayyyter", "album": "Wor$t Man in America", "genres": ["Club", "Electronic", "Hyperpop"], "is_serendipity": false, "reading_minutes": 3}, {"id": "music_70b8c6beaa28", "artist": "Roc Marciano", "album": "Mount Marci II", "genres": ["Rap", "Philly Street Rap", "Experimental \u0026 Abstract Hip-Hop"], "is_serendipity": false, "reading_minutes": 3}, {"id": "music_3b729f7a4512", "artist": "Éliane Radigue", "album": "Occam XIII, Occam River XI, Occam V", "genres": ["Electronic", "Experimental"], "is_serendipity": true, "reading_minutes": 3}]}</script>
+  <script>
+  (function () {
+    function safeStorageGet(k, fallback) {
+      try {
+        const v = localStorage.getItem(k);
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(k, v) {
+      try {
+        localStorage.setItem(k, v);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? fallback : parsed;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function fetchWithTimeout(url, options, timeoutMs) {
+      const ms = timeoutMs || 15000;
+      if (typeof AbortController === "undefined") {
+        return fetch(url, options);
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    const briefData = safeJsonParse(document.getElementById("brief-data").textContent, { date: "", items: [], music_items: [] });
+    const metaMap = {};
+    (briefData.items || []).forEach(it => {
+      metaMap[it.id] = {
+        id: it.id, item_type: "article", platform: it.platform, title: it.title,
+        author: it.author || "", topics: it.topic_tags || [], genres: [],
+        is_serendipity: !!it.is_serendipity, reading_minutes: it.reading_minutes || 5
+      };
+    });
+    (briefData.music_items || []).forEach(m => {
+      metaMap[m.id] = {
+        id: m.id, item_type: "music", platform: "music",
+        title: (m.artist || "") + " — " + (m.album || ""),
+        author: m.artist || "", topics: [], genres: m.genres || [],
+        is_serendipity: !!m.is_serendipity, reading_minutes: m.reading_minutes || 3
+      };
+    });
+
+    function findCardById(id) {
+      const cards = document.querySelectorAll(".card");
+      for (let i = 0; i < cards.length; i++) {
+        if (cards[i].dataset.id === id) return cards[i];
+      }
+      return null;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = (b64 || "").replace(/\s+/g, "");
+      if (!clean) return "";
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function normalizeRepo(raw) {
+      let s = (raw || "").trim();
+      s = s.replace(/^https?:\/\/(?:www\.)?github\.com\//i, "");
+      s = s.replace(/\.git$/i, "").replace(/^\/+|\/+$/g, "");
+      const parts = s.split("/");
+      if (parts.length >= 2) s = parts[0] + "/" + parts[1];
+      return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s) ? s : "";
+    }
+
+    function normalizeBranch(raw) {
+      const s = (raw || "main").trim() || "main";
+      return (/^[A-Za-z0-9_.\/-]+$/.test(s) && s.indexOf("..") === -1) ? s : "";
+    }
+
+    function normalizePath(raw) {
+      const s = (raw || "data/feedback.jsonl").trim().replace(/^\/+/, "");
+      if (!s || s.indexOf("..") !== -1 || s.indexOf("?") !== -1 || s.indexOf("#") !== -1) return "";
+      return s;
+    }
+
+    // Keep sticky header scroll margin accurate across responsive wraps
+    const topbarEl = document.getElementById("topbar");
+    function syncTopbarHeight() {
+      if (!topbarEl) return;
+      const h = topbarEl.getBoundingClientRect ? Math.ceil(topbarEl.getBoundingClientRect().height) : 72;
+      if (h > 0) document.documentElement.style.setProperty("--topbar-h", h + "px");
+    }
+    syncTopbarHeight();
+    if (typeof ResizeObserver !== "undefined" && topbarEl) {
+      try { new ResizeObserver(syncTopbarHeight).observe(topbarEl); } catch (e) {}
+    }
+
+    // Theme & font size (respects OS dark mode on first visit)
+    const themes = ["light", "sepia", "dark"];
+    const themeLabels = { light: "☀️ Light", sepia: "📜 Sepia", dark: "🌙 Dark" };
+    const prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const savedTheme = safeStorageGet("db_theme", prefersDark ? "dark" : "light");
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      const valid = themes.indexOf(t) >= 0 ? t : "light";
+      document.documentElement.setAttribute("data-theme", valid);
+      if (themeBtn) themeBtn.textContent = themeLabels[valid];
+    }
+    applyTheme(savedTheme);
+
+    let bodySize = parseInt(safeStorageGet("db_fontsize", "17"), 10);
+    if (isNaN(bodySize) || bodySize < 14 || bodySize > 22) bodySize = 17;
+    document.documentElement.style.setProperty("--body-size", bodySize + "px");
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+        applyTheme(next);
+        safeStorageSet("db_theme", next);
+      });
+    }
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      bodySize = Math.min(22, bodySize + 1);
+      document.documentElement.style.setProperty("--body-size", bodySize + "px");
+      safeStorageSet("db_fontsize", String(bodySize));
+    });
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      bodySize = Math.max(14, bodySize - 1);
+      document.documentElement.style.setProperty("--body-size", bodySize + "px");
+      safeStorageSet("db_fontsize", String(bodySize));
+    });
+
+    // Collapsible Executive Radar
+    const radarBody = document.getElementById("radarBody");
+    const radarToggleBtn = document.getElementById("radarToggleBtn");
+    const radarKey = "db_radar_collapsed_" + briefData.date;
+    function setRadarCollapsed(collapsed) {
+      if (!radarBody || !radarToggleBtn) return;
+      radarBody.classList.toggle("collapsed", collapsed);
+      radarToggleBtn.textContent = collapsed ? "Show Radar" : "Hide";
+      radarToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+    }
+    if (safeStorageGet(radarKey, "0") === "1") setRadarCollapsed(true);
+    if (radarToggleBtn) {
+      radarToggleBtn.addEventListener("click", () => {
+        const next = !radarBody.classList.contains("collapsed");
+        setRadarCollapsed(next);
+        safeStorageSet(radarKey, next ? "1" : "0");
+      });
+    }
+
+    const archSel = document.getElementById("archiveSelect");
+    if (archSel) {
+      archSel.addEventListener("change", (e) => {
+        if (e.target.value) window.location.href = e.target.value;
+      });
+      // Dynamically hydrate archive switcher from archive/manifest.json so cloud-published past issues always appear
+      (async function hydrateArchiveMenu() {
+        try {
+          const inArchive = /\/archive\//.test(window.location.pathname || "");
+          const manifestUrl = (inArchive ? "manifest.json" : "archive/manifest.json") + "?_t=" + Math.floor(Date.now() / 60000);
+          const r = await fetchWithTimeout(manifestUrl, {}, 6000);
+          if (!r || !r.ok) return;
+          const data = await r.json();
+          const dates = Array.isArray(data && data.dates) ? data.dates.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))) : [];
+          if (!dates.length) return;
+          if (dates.indexOf(briefData.date) < 0 && /^\d{4}-\d{2}-\d{2}$/.test(briefData.date || "")) {
+            dates.unshift(briefData.date);
+          }
+          const uniq = Array.from(new Set(dates)).sort().reverse().slice(0, 30);
+          archSel.innerHTML = "";
+          const latestOpt = document.createElement("option");
+          latestOpt.value = inArchive ? "../index.html" : "index.html";
+          latestOpt.textContent = "Latest";
+          if (!inArchive) latestOpt.selected = true;
+          archSel.appendChild(latestOpt);
+          uniq.forEach(d => {
+            const opt = document.createElement("option");
+            opt.value = (inArchive ? "" : "archive/") + d + ".html";
+            opt.textContent = d;
+            if (inArchive && d === briefData.date) opt.selected = true;
+            archSel.appendChild(opt);
+          });
+        } catch (e) {}
+      })();
+    }
+
+    const readKey = "db_read_" + briefData.date;
+    const voteKey = "db_votes_" + briefData.date;
+    const logKey = "db_feedback_log";
+    const syncedKey = "db_synced_events";
+    const readSet = new Set(safeJsonParse(safeStorageGet(readKey, "[]"), []));
+    const voteMap = safeJsonParse(safeStorageGet(voteKey, "{}"), {});
+    const syncedSet = new Set(safeJsonParse(safeStorageGet(syncedKey, "[]"), []));
+    let activeFilter = "all";
+    let searchQuery = "";
+    let ghQueue = Promise.resolve();
+    let lastSyncError = "";
+    const pendingTimers = {};
+
+    function eventKey(ev) {
+      return [ev.timestamp || "", ev.item_id || "", ev.vote || "", (ev.note || "").slice(0, 40)].join("|");
+    }
+
+    function saveSyncedSet() {
+      const arr = Array.from(syncedSet).slice(-1000);
+      safeStorageSet(syncedKey, JSON.stringify(arr));
+      // Prune old synced entries from local log so >1000 events never cause an infinite re-sync loop
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      if (logs.length > 300) {
+        const unsynced = [];
+        const synced = [];
+        logs.forEach(ev => {
+          if (syncedSet.has(eventKey(ev))) synced.push(ev);
+          else unsynced.push(ev);
+        });
+        safeStorageSet(logKey, JSON.stringify(synced.slice(-200).concat(unsynced)));
+      }
+    }
+
+    function getPendingEvents() {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      return logs.filter(ev => !syncedSet.has(eventKey(ev)));
+    }
+
+    function updateSyncBadge() {
+      const btn = document.getElementById("settingsBtn");
+      if (!btn) return;
+      btn.classList.remove("sync-warn", "sync-ok");
+      const host = window.location.hostname;
+      if (host === "127.0.0.1" || host === "localhost") {
+        btn.textContent = "⚙️ Local";
+        btn.classList.add("sync-ok");
+        return;
+      }
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents().length;
+      if (!ghRepo || !ghToken) {
+        btn.textContent = pending ? ("⚙️ Setup (" + pending + ")") : "⚙️ Setup";
+        btn.classList.add("sync-warn");
+      } else if (lastSyncError) {
+        btn.textContent = "⚙️ Sync ⚠️";
+        btn.classList.add("sync-warn");
+      } else if (pending > 0) {
+        btn.textContent = "⚙️ Pending (" + pending + ")";
+        btn.classList.add("sync-warn");
+      } else {
+        btn.textContent = "⚙️ Sync ✓";
+        btn.classList.add("sync-ok");
+      }
+    }
+
+    function setCardStatus(id, statusEl, text) {
+      if (statusEl) statusEl.textContent = text;
+      if (voteMap[id]) {
+        voteMap[id].status = text;
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+      }
+      updateSyncBadge();
+    }
+
+    function cardMatchesFilter(card, filter) {
+      const plat = card.dataset.platform;
+      const isSer = card.dataset.serendipity === "true";
+      const isMust = card.dataset.must === "true";
+      const isRead = readSet.has(card.dataset.id);
+      if (filter === "must") return isMust;
+      if (filter === "serendipity") return isSer;
+      if (filter === "unread") return !isRead;
+      if (filter !== "all") return plat === filter;
+      return true;
+    }
+
+    function updateFilterCounts() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      document.querySelectorAll("#filterBar .pill").forEach(pill => {
+        const f = pill.dataset.filter;
+        const base = pill.dataset.baseLabel || pill.textContent;
+        const count = cards.filter(c => cardMatchesFilter(c, f)).length;
+        pill.textContent = base + " (" + count + ")";
+        // Hide 0-count platform tabs so dead empty tabs don't clutter mobile
+        const isPlatformTab = ["zhihu", "news", "youtube", "wechat", "music", "reddit", "bilibili"].indexOf(f) >= 0;
+        if (isPlatformTab) {
+          pill.style.display = count > 0 ? "" : "none";
+        }
+      });
+    }
+
+    function getCardSearchText(card) {
+      if (card.dataset.searchText) return card.dataset.searchText;
+      const parts = [];
+      card.querySelectorAll(".card-meta, .card-title, .orig-title, .byline, .music-subline, .score-row, .teaser, .deep-dive").forEach(el => {
+        parts.push(el.textContent || "");
+      });
+      const txt = parts.join(" ").toLowerCase();
+      card.dataset.searchText = txt;
+      return txt;
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter || "all";
+      const q = (searchQuery || "").trim().toLowerCase();
+      document.querySelectorAll("#filterBar .pill").forEach(p => {
+        const isActive = p.dataset.filter === activeFilter;
+        p.classList.toggle("active", isActive);
+        p.setAttribute("aria-pressed", String(isActive));
+      });
+      let visible = 0;
+      document.querySelectorAll(".card").forEach(card => {
+        let show = cardMatchesFilter(card, activeFilter);
+        if (show && q) {
+          show = getCardSearchText(card).indexOf(q) >= 0;
+        }
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      const emptyEl = document.getElementById("emptyState");
+      const emptyMsg = document.getElementById("emptyStateMsg");
+      if (emptyEl) {
+        emptyEl.classList.toggle("open", visible === 0);
+        if (visible === 0 && emptyMsg) {
+          if (activeFilter === "unread" && !q) {
+            emptyMsg.textContent = "🎉 All items marked read for today!";
+          } else if (q) {
+            emptyMsg.textContent = 'No items match "' + searchQuery + '".';
+          } else {
+            emptyMsg.textContent = "No items in this category today.";
+          }
+        }
+      }
+    }
+
+    function updateProgress() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      let readCount = 0;
+      let remMins = 0;
+      cards.forEach(c => {
+        const id = c.dataset.id;
+        const mins = parseInt(c.dataset.mins || "5", 10);
+        const isRead = readSet.has(id);
+        c.classList.toggle("is-read", isRead);
+        const rb = c.querySelector(".read-toggle");
+        if (rb) {
+          rb.classList.toggle("active-read", isRead);
+          rb.setAttribute("aria-pressed", String(isRead));
+          rb.textContent = isRead ? "✓ Read" : "Mark Read";
+        }
+        if (isRead) readCount += 1;
+        else remMins += mins;
+      });
+      const pct = cards.length ? Math.round((readCount / cards.length) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent =
+        readCount + " / " + cards.length + " read · ~" + remMins + " min left";
+      updateFilterCounts();
+    }
+
+    function configureDrawerPolarity(drawer, vote) {
+      drawer.dataset.pendingVote = vote;
+      drawer.querySelectorAll(".chip").forEach(chip => {
+        const pol = chip.dataset.polarity;
+        const show = !pol || pol === vote;
+        chip.classList.toggle("hidden", !show);
+        if (!show) {
+          chip.classList.remove("selected");
+          chip.setAttribute("aria-pressed", "false");
+        }
+      });
+      const inp = drawer.querySelector("input");
+      if (inp) {
+        inp.placeholder = vote === "dislike"
+          ? "Optional: what should we avoid? (saved to anti-patterns)"
+          : "Optional: what did you like? (more like this)";
+      }
+    }
+
+    function applySavedVotes() {
+      const pendingIds = new Set(getPendingEvents().map(ev => ev.item_id));
+      Object.keys(voteMap).forEach(id => {
+        const card = findCardById(id);
+        if (!card) return;
+        const v = voteMap[id].vote;
+        const likeBtn = card.querySelector('.fb-btn[data-vote="like"]');
+        const disBtn = card.querySelector('.fb-btn[data-vote="dislike"]');
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-like", v === "like");
+          likeBtn.setAttribute("aria-pressed", String(v === "like"));
+        }
+        if (disBtn) {
+          disBtn.classList.toggle("active-dislike", v === "dislike");
+          disBtn.setAttribute("aria-pressed", String(v === "dislike"));
+        }
+        const st = card.querySelector(".fb-status");
+        let savedStatus = voteMap[id].status || "";
+        if (savedStatus === "Saving..." || savedStatus === "Syncing to GitHub..." || savedStatus.indexOf("Queued") === 0) {
+          savedStatus = pendingIds.has(id) ? "⏳ Pending sync (tap ⚙️)" : "✓ Synced to GitHub";
+          voteMap[id].status = savedStatus;
+          safeStorageSet(voteKey, JSON.stringify(voteMap));
+        }
+        if (st && savedStatus) st.textContent = savedStatus;
+      });
+    }
+
+    async function pushEventsToGitHub(eventsToPush) {
+      const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+      const ghRepo = normalizeRepo(rawRepo);
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const ghBranch = normalizeBranch(safeStorageGet("db_gh_branch", "main"));
+      const ghPath = normalizePath(safeStorageGet("db_gh_path", "data/feedback.jsonl"));
+
+      if (!ghRepo && !ghToken) return { ok: false, reason: "Missing Repo and PAT (tap ⚙️)" };
+      if (!ghRepo) return { ok: false, reason: rawRepo ? "Invalid repo format (use owner/repo)" : "Missing Feedback Repo in ⚙️" };
+      if (!ghToken) return { ok: false, reason: "Missing PAT in ⚙️" };
+      if (!ghBranch || !ghPath) return { ok: false, reason: "Invalid branch or file path in ⚙️" };
+
+      const apiUrl = "https://api.github.com/repos/" + ghRepo + "/contents/" + ghPath;
+      const headers = {
+        "Authorization": "Bearer " + ghToken,
+        "Accept": "application/vnd.github+json"
+      };
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const bust = "&_t=" + Date.now() + "_" + attempt;
+          const getResp = await fetchWithTimeout(apiUrl + "?ref=" + encodeURIComponent(ghBranch) + bust, { headers: headers }, 15000);
+          let existing = "";
+          let sha = undefined;
+          if (getResp.status === 200) {
+            const info = await getResp.json();
+            sha = info.sha;
+            if ((info.size || 0) > 0 && (!info.content || info.encoding === "none")) {
+              // Fetch raw text from api.github.com (stays within strict connect-src 'self' https://api.github.com CSP)
+              const rawR = await fetchWithTimeout(
+                apiUrl + "?ref=" + encodeURIComponent(ghBranch) + bust,
+                { headers: Object.assign({}, headers, { "Accept": "application/vnd.github.raw+json" }) },
+                15000
+              );
+              if (!rawR.ok) {
+                lastSyncError = "Feedback file >1MB and raw fetch failed (HTTP " + rawR.status + ")";
+                return { ok: false, reason: lastSyncError };
+              }
+              existing = await rawR.text();
+            } else {
+              existing = base64ToUtf8(info.content || "");
+            }
+          } else if (getResp.status === 404) {
+            sha = undefined;
+            existing = "";
+          } else {
+            let detail = "";
+            try {
+              const errBody = await getResp.json();
+              detail = errBody && errBody.message ? ": " + errBody.message : "";
+            } catch (e) {}
+            lastSyncError = "HTTP " + getResp.status + detail;
+            return { ok: false, reason: lastSyncError };
+          }
+
+          if (!eventsToPush.length) {
+            lastSyncError = "";
+            return { ok: true, synced: 0, repo: ghRepo };
+          }
+
+          const existingKeys = new Set();
+          existing.split(/\r?\n/).forEach(line => {
+            const t = line.trim();
+            if (!t) return;
+            try { existingKeys.add(eventKey(JSON.parse(t))); } catch (e) {}
+          });
+
+          const freshLines = [];
+          eventsToPush.forEach(ev => {
+            const k = eventKey(ev);
+            if (!existingKeys.has(k)) {
+              existingKeys.add(k);
+              freshLines.push(JSON.stringify(ev));
+            }
+          });
+
+          if (!freshLines.length) {
+            eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
+            saveSyncedSet();
+            lastSyncError = "";
+            return { ok: true, synced: 0, repo: ghRepo };
+          }
+
+          const prefix = existing && !existing.endsWith("\n") ? existing + "\n" : existing;
+          const nextText = prefix + freshLines.join("\n") + "\n";
+          const b64 = utf8ToBase64(nextText);
+          const msg = freshLines.length === 1
+            ? ("feedback: " + eventsToPush[0].vote + " " + eventsToPush[0].item_id)
+            : ("feedback: sync " + freshLines.length + " votes");
+
+          const putBody = { message: msg, content: b64, branch: ghBranch };
+          if (sha) putBody.sha = sha;
+
+          const putResp = await fetchWithTimeout(apiUrl, {
+            method: "PUT",
+            headers: Object.assign({}, headers, { "Content-Type": "application/json" }),
+            body: JSON.stringify(putBody)
+          }, 15000);
+          if (putResp.ok) {
+            eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
+            saveSyncedSet();
+            lastSyncError = "";
+            return { ok: true, synced: freshLines.length, repo: ghRepo };
+          }
+          if (putResp.status === 409 && attempt < 2) continue;
+          let putDetail = "";
+          try {
+            const errBody = await putResp.json();
+            putDetail = errBody && errBody.message ? ": " + errBody.message : "";
+          } catch (e) {}
+          lastSyncError = "PUT HTTP " + putResp.status + putDetail;
+          return { ok: false, reason: lastSyncError };
+        } catch (err) {
+          const isTimeout = err && err.name === "AbortError";
+          lastSyncError = isTimeout
+            ? "Timeout (15s) reaching api.github.com — check network/VPN"
+            : ("Network error (" + (err && err.message ? err.message : "offline") + ")");
+          return { ok: false, reason: lastSyncError };
+        }
+      }
+      lastSyncError = "Conflict retry limit exceeded (HTTP 409)";
+      return { ok: false, reason: lastSyncError };
+    }
+
+    function enqueueGitHubPush(eventsToPush) {
+      const task = ghQueue.then(() => pushEventsToGitHub(eventsToPush));
+      ghQueue = task.catch(() => {});
+      return task;
+    }
+
+    function saveEventToLocalLog(eventObj) {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      // Replace an unsynced draft for the same item so quick chip selection doesn't emit 2 commits
+      const idx = logs.findIndex(l => l.item_id === eventObj.item_id && l.date === eventObj.date && !syncedSet.has(eventKey(l)));
+      if (idx >= 0) logs[idx] = eventObj;
+      else logs.push(eventObj);
+      safeStorageSet(logKey, JSON.stringify(logs));
+    }
+
+    async function persistFeedback(eventObj, statusEl) {
+      try {
+        saveEventToLocalLog(eventObj);
+
+        const host = window.location.hostname;
+        if (host === "127.0.0.1" || host === "localhost") {
+          try {
+            const resp = await fetchWithTimeout("/api/feedback", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(eventObj)
+            }, 8000);
+            if (resp.ok) {
+              syncedSet.add(eventKey(eventObj));
+              saveSyncedSet();
+              setCardStatus(eventObj.item_id, statusEl, "✓ Saved locally");
+              return;
+            }
+          } catch (err) {}
+        }
+
+        const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+        const ghRepo = normalizeRepo(rawRepo);
+        const ghToken = safeStorageGet("db_gh_token", "").trim();
+        if (ghRepo && ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "Syncing to GitHub...");
+          const res = await enqueueGitHubPush([eventObj]);
+          if (res.ok) {
+            setCardStatus(eventObj.item_id, statusEl, "✓ Synced to GitHub");
+          } else {
+            setCardStatus(eventObj.item_id, statusEl, "❌ " + res.reason);
+          }
+          return;
+        }
+        if (ghToken && !ghRepo) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing Feedback Repo in ⚙️");
+          return;
+        }
+        if (ghRepo && !ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing PAT in ⚙️");
+          return;
+        }
+        setCardStatus(eventObj.item_id, statusEl, "Saved on device (tap ⚙️ to sync)");
+      } catch (err) {
+        setCardStatus(eventObj.item_id, statusEl, "❌ " + (err && err.message ? err.message : "Unexpected error"));
+      }
+    }
+
+    function schedulePersist(eventObj, statusEl, immediate, delayMs) {
+      const id = eventObj.item_id;
+      if (pendingTimers[id]) {
+        clearTimeout(pendingTimers[id].timer);
+        delete pendingTimers[id];
+      }
+      saveEventToLocalLog(eventObj);
+      if (immediate) {
+        persistFeedback(eventObj, statusEl);
+        return;
+      }
+      const wait = typeof delayMs === "number" ? delayMs : 12000;
+      setCardStatus(id, statusEl, "Queued (add reason or tap Save/Done)...");
+      const timer = setTimeout(() => {
+        delete pendingTimers[id];
+        persistFeedback(eventObj, statusEl);
+      }, wait);
+      pendingTimers[id] = { timer, eventObj, statusEl };
+    }
+
+    function readDrawerEvent(card, id) {
+      const drawer = card.querySelector(".fb-drawer");
+      const vote = (drawer && drawer.dataset.pendingVote) || (voteMap[id] && voteMap[id].vote) || "like";
+      const reasons = drawer
+        ? Array.from(drawer.querySelectorAll(".chip.selected:not(.hidden)")).map(c => c.textContent.trim())
+        : [];
+      const inp = drawer && drawer.querySelector("input");
+      const note = (inp && inp.value.trim()) || "";
+      return { vote, ev: buildFeedbackEvent(card, id, vote, reasons, note), drawer };
+    }
+
+    function flushAllDebounced(exceptId) {
+      Object.keys(pendingTimers).forEach(id => {
+        if (id === exceptId) return;
+        const entry = pendingTimers[id];
+        clearTimeout(entry.timer);
+        delete pendingTimers[id];
+        persistFeedback(entry.eventObj, entry.statusEl);
+      });
+    }
+
+    function buildFeedbackEvent(card, id, vote, reasons, note) {
+      const meta = metaMap[id] || {};
+      return {
+        timestamp: new Date().toISOString(),
+        date: briefData.date,
+        item_id: id,
+        item_type: meta.item_type || "article",
+        platform: meta.platform || "",
+        title: meta.title || "",
+        vote: vote,
+        reasons: reasons || [],
+        note: note || "",
+        author: meta.author || "",
+        topics: meta.topics || [],
+        genres: meta.genres || [],
+        is_serendipity: !!meta.is_serendipity
+      };
+    }
+
+    function setCardExpanded(card, open) {
+      const panel = card.querySelector(".deep-dive");
+      const btn = card.querySelector(".toggle-deep");
+      if (!panel) return;
+      panel.classList.toggle("open", open);
+      if (btn) {
+        const openLabel = btn.dataset.openLabel || "Collapse Deep Dive";
+        const closedLabel = btn.dataset.closedLabel || "Read Deep Dive";
+        btn.textContent = open ? openLabel : closedLabel;
+        btn.setAttribute("aria-expanded", String(open));
+      }
+    }
+
+    const feedContainer = document.getElementById("feedContainer");
+
+    // Broken album art fallback (no inline onerror needed)
+    if (feedContainer && typeof feedContainer.addEventListener === "function") {
+      feedContainer.addEventListener("error", (e) => {
+        const img = e.target;
+        if (!img || !img.classList || !img.classList.contains("album-cover")) return;
+        const placeholder = document.createElement("div");
+        placeholder.className = "album-placeholder";
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.textContent = img.dataset.initials || "♪";
+        if (img.parentNode) img.parentNode.replaceChild(placeholder, img);
+      }, true);
+    }
+
+    feedContainer.addEventListener("click", (e) => {
+      const target = e.target;
+      const card = target.closest(".card");
+      if (!card) return;
+      const id = card.dataset.id;
+
+      const toggleBtn = target.closest(".toggle-deep");
+      if (toggleBtn) {
+        const panel = card.querySelector(".deep-dive");
+        setCardExpanded(card, !(panel && panel.classList.contains("open")));
+        return;
+      }
+
+      const collapseBottom = target.closest(".collapse-bottom");
+      if (collapseBottom) {
+        setCardExpanded(card, false);
+        if (typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const readNextBtn = target.closest(".read-and-next");
+      if (readNextBtn) {
+        const beforeVisible = Array.from(document.querySelectorAll(".card")).filter(c => c.style.display !== "none");
+        const curIdx = beforeVisible.indexOf(card);
+        readSet.add(id);
+        safeStorageSet(readKey, JSON.stringify(Array.from(readSet)));
+        setCardExpanded(card, false);
+        updateProgress();
+        const nextCard = beforeVisible.slice(curIdx + 1).find(c => !readSet.has(c.dataset.id))
+          || beforeVisible.slice(curIdx + 1)[0]
+          || beforeVisible.find(c => c !== card && !readSet.has(c.dataset.id));
+        if (activeFilter === "unread") applyFilter("unread");
+        if (nextCard && typeof nextCard.scrollIntoView === "function") {
+          nextCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const readToggle = target.closest(".read-toggle");
+      if (readToggle) {
+        if (readSet.has(id)) readSet.delete(id);
+        else readSet.add(id);
+        safeStorageSet(readKey, JSON.stringify(Array.from(readSet)));
+        updateProgress();
+        if (activeFilter === "unread") applyFilter("unread");
+        return;
+      }
+
+      const fbBtn = target.closest(".fb-btn[data-vote]");
+      if (fbBtn) {
+        const vote = fbBtn.dataset.vote;
+        const drawer = card.querySelector(".fb-drawer");
+        const alreadyActive = voteMap[id] && voteMap[id].vote === vote;
+        if (alreadyActive) {
+          configureDrawerPolarity(drawer, vote);
+          drawer.classList.toggle("open");
+          return;
+        }
+        flushAllDebounced(id);
+        const likeBtn = card.querySelector('.fb-btn[data-vote="like"]');
+        const disBtn = card.querySelector('.fb-btn[data-vote="dislike"]');
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-like", vote === "like");
+          likeBtn.setAttribute("aria-pressed", String(vote === "like"));
+        }
+        if (disBtn) {
+          disBtn.classList.toggle("active-dislike", vote === "dislike");
+          disBtn.setAttribute("aria-pressed", String(vote === "dislike"));
+        }
+        configureDrawerPolarity(drawer, vote);
+        drawer.classList.add("open");
+        const ev = buildFeedbackEvent(card, id, vote, [], "");
+        const st = card.querySelector(".fb-status");
+        voteMap[id] = { vote: vote, status: "Queued..." };
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        schedulePersist(ev, st, false);
+        return;
+      }
+
+      const chip = target.closest(".chip");
+      if (chip) {
+        const sel = chip.classList.toggle("selected");
+        chip.setAttribute("aria-pressed", String(sel));
+        // Reset debounce timer with updated chip selection so 1 vote produces 1 clean commit
+        if (pendingTimers[id]) {
+          const { ev } = readDrawerEvent(card, id);
+          schedulePersist(ev, card.querySelector(".fb-status"), false, 12000);
+        }
+        return;
+      }
+
+      const dismissBtn = target.closest(".dismiss-fb-drawer");
+      if (dismissBtn) {
+        const { vote, ev, drawer } = readDrawerEvent(card, id);
+        if (drawer) drawer.classList.remove("open");
+        const hasDetail = (ev.reasons && ev.reasons.length > 0) || Boolean(ev.note);
+        if (pendingTimers[id] || hasDetail) {
+          const st = card.querySelector(".fb-status");
+          voteMap[id] = { vote: vote, status: "Saving..." };
+          safeStorageSet(voteKey, JSON.stringify(voteMap));
+          schedulePersist(ev, st, true);
+        }
+        return;
+      }
+
+      const saveDetailBtn = target.closest(".save-fb-detail");
+      if (saveDetailBtn) {
+        const { vote, ev, drawer } = readDrawerEvent(card, id);
+        const st = card.querySelector(".fb-status");
+        voteMap[id] = { vote: vote, status: "Saving..." };
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        if (st) st.textContent = "Saving...";
+        schedulePersist(ev, st, true);
+        if (drawer) drawer.classList.remove("open");
+      }
+    });
+
+    feedContainer.addEventListener("input", (e) => {
+      const inp = e.target && e.target.closest(".fb-note-row input");
+      if (!inp) return;
+      const card = inp.closest(".card");
+      const id = card && card.dataset.id;
+      if (id && pendingTimers[id]) {
+        const { ev } = readDrawerEvent(card, id);
+        schedulePersist(ev, card.querySelector(".fb-status"), false, 15000);
+      }
+    });
+
+    feedContainer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target && e.target.closest(".fb-note-row input")) {
+        e.preventDefault();
+        const card = e.target.closest(".card");
+        const saveBtn = card && card.querySelector(".save-fb-detail");
+        if (saveBtn) saveBtn.click();
+      }
+    });
+
+    document.querySelectorAll(".jump-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const tid = el.dataset.target;
+        const card = findCardById(tid);
+        if (!card) return;
+        if (card.style.display === "none") {
+          searchQuery = "";
+          const si = document.getElementById("searchInput");
+          if (si) si.value = "";
+          applyFilter("all");
+        }
+        setCardExpanded(card, true);
+        card.classList.add("just-jumped");
+        setTimeout(() => card.classList.remove("just-jumped"), 1600);
+        if (typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      applyFilter(btn.dataset.filter);
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value || "";
+        applyFilter(activeFilter);
+      });
+    }
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener("click", () => {
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        applyFilter("all");
+      });
+    }
+
+    // Back-to-top button
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    if (backToTopBtn && typeof window.addEventListener === "function") {
+      window.addEventListener("scroll", () => {
+        backToTopBtn.classList.toggle("visible", (window.scrollY || 0) > 600);
+      }, { passive: true });
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // Settings Modal
+    const modal = document.getElementById("settingsModal");
+    const settingsStatus = document.getElementById("settingsStatus");
+    const ghRepoInput = document.getElementById("ghRepo");
+    const ghTokenInput = document.getElementById("ghToken");
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("settingsBtn").addEventListener("click", () => {
+      ghRepoInput.value = safeStorageGet("db_gh_repo", "");
+      document.getElementById("ghBranch").value = safeStorageGet("db_gh_branch", "main");
+      document.getElementById("ghPath").value = safeStorageGet("db_gh_path", "data/feedback.jsonl");
+      ghTokenInput.value = safeStorageGet("db_gh_token", "");
+      ghRepoInput.classList.remove("input-missing");
+      ghTokenInput.classList.remove("input-missing");
+      const pending = getPendingEvents().length;
+      const totalLocal = safeJsonParse(safeStorageGet(logKey, "[]"), []).length;
+      settingsStatus.textContent = pending
+        ? (pending + " local vote(s) waiting to sync (" + totalLocal + " total on device). Tap Save & Sync Pending.")
+        : (lastSyncError ? ("Last error: " + lastSyncError) : ("No pending votes (" + totalLocal + " recorded on device)."));
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const saveBtn = document.getElementById("saveSettingsBtn");
+      const rawRepo = ghRepoInput.value.trim();
+      const normRepo = normalizeRepo(rawRepo);
+      const normBranch = normalizeBranch(document.getElementById("ghBranch").value);
+      const normPath = normalizePath(document.getElementById("ghPath").value);
+      const token = ghTokenInput.value.trim();
+
+      ghRepoInput.classList.toggle("input-missing", !normRepo);
+      ghTokenInput.classList.toggle("input-missing", !token);
+
+      if (rawRepo && !normRepo) {
+        settingsStatus.textContent = "❌ Repo must be owner/repo (e.g. yourname/feedback-repo)";
+        return;
+      }
+      if (!normBranch || !normPath) {
+        settingsStatus.textContent = "❌ Invalid branch or file path.";
+        return;
+      }
+      ghRepoInput.value = normRepo;
+      safeStorageSet("db_gh_repo", normRepo);
+      safeStorageSet("db_gh_branch", normBranch);
+      safeStorageSet("db_gh_path", normPath);
+      safeStorageSet("db_gh_token", token);
+      updateSyncBadge();
+
+      if (!normRepo && !token) {
+        settingsStatus.textContent = "⚠️ Fill both box 1 (Feedback Repo) and box 2 (PAT) above.";
+        return;
+      }
+      if (!normRepo) {
+        settingsStatus.textContent = "⚠️ Please fill box 1: Private Feedback Repo (e.g. yourname/feedback-repo).";
+        return;
+      }
+      if (!token) {
+        settingsStatus.textContent = "⚠️ Please fill box 2: Fine-grained GitHub PAT.";
+        return;
+      }
+
+      flushAllDebounced(null);
+      saveBtn.disabled = true;
+      try {
+        await ghQueue;
+        const pending = getPendingEvents();
+        settingsStatus.textContent = "Testing connection & syncing " + pending.length + " pending vote(s)...";
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          if (pending.length) {
+            pending.forEach(ev => {
+              const card = findCardById(ev.item_id);
+              setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+            });
+          }
+          settingsStatus.textContent = "✅ Connected to " + res.repo + (res.synced ? (" · Synced " + res.synced + " vote(s)!") : " · Ready (0 pending).");
+        } else {
+          settingsStatus.textContent = "❌ " + res.reason;
+        }
+      } finally {
+        saveBtn.disabled = false;
+        updateSyncBadge();
+      }
+    });
+
+    document.getElementById("copyFbBtn").addEventListener("click", async () => {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
+      if (!text) {
+        settingsStatus.textContent = "No feedback votes recorded on this device yet.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        settingsStatus.textContent = "✅ Copied " + logs.length + " vote(s) to clipboard!";
+      } catch (e) {
+        settingsStatus.textContent = "Clipboard blocked — use Export instead.";
+      }
+    });
+
+    document.getElementById("exportFbBtn").addEventListener("click", () => {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
+      const blob = new Blob([text], { type: "application/x-ndjson" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "feedback.jsonl";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("pagehide", () => flushAllDebounced(null));
+    }
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushAllDebounced(null);
+      });
+    }
+
+    applySavedVotes();
+    updateProgress();
+    applyFilter("all");
+    updateSyncBadge();
+
+    (async function autoFlushPending() {
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents();
+      if (ghRepo && ghToken && pending.length > 0) {
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          pending.forEach(ev => {
+            const card = findCardById(ev.item_id);
+            setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+          });
+        } else {
+          updateSyncBadge();
+        }
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
