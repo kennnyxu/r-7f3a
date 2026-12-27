@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https:; connect-src 'self' https://api.github.com; script-src 'unsafe-inline'; font-src 'self' data:;" />
+  <title>Daily Brief · 2026-12-27</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.9);
+      --surface-2: #f0ede6;
+      --text: #1c1b18;
+      --text-muted: #5e5b52;
+      --border: #e4dfd5;
+      --accent: #1d4ed8;
+      --accent-btn: #1d4ed8;
+      --on-accent: #ffffff;
+      --accent-soft: #e8efff;
+      --serendipity: #7c3aed;
+      --serendipity-soft: #f3ecff;
+      --spotify: #1DB954;
+      --like: #15803d;
+      --like-soft: #dcfce7;
+      --dislike: #b91c1c;
+      --dislike-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --serif: Georgia, "Charter", "Noto Serif", "Noto Serif SC", "Songti SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      --body-size: 17px;
+      --topbar-h: 72px;
+    }
+    html[data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6ea;
+      --surface-glass: rgba(251, 246, 234, 0.92);
+      --surface-2: #ebe0c8;
+      --text: #2b2318;
+      --text-muted: #6b5b47;
+      --border: #dfd1b4;
+      --accent: #8b4513;
+      --accent-btn: #8b4513;
+      --on-accent: #ffffff;
+      --accent-soft: #efe2cc;
+      --serendipity: #6d28d9;
+      --serendipity-soft: #efe5f6;
+      --like: #166534;
+      --like-soft: #e4eed9;
+      --dislike: #991b1b;
+      --dislike-soft: #f6e1dc;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0d10;
+      --surface: #14171c;
+      --surface-glass: rgba(20, 23, 28, 0.9);
+      --surface-2: #1c2028;
+      --text: #e7e9ee;
+      --text-muted: #98a0ae;
+      --border: #272c36;
+      --accent: #60a5fa;
+      --accent-btn: #2563eb;
+      --on-accent: #ffffff;
+      --accent-soft: #172554;
+      --serendipity: #c084fc;
+      --serendipity-soft: #2e1065;
+      --like: #4ade80;
+      --like-soft: #052e16;
+      --dislike: #f87171;
+      --dislike-soft: #450a0a;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--surface-2);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .icon-btn, select.archive-select {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn.sync-warn {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .icon-btn.sync-ok {
+      border-color: var(--like);
+      background: var(--like-soft);
+      color: var(--like);
+    }
+    .icon-btn:hover, select.archive-select:hover, .btn:hover, .pill:hover, .fb-btn:hover {
+      filter: brightness(0.97);
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left));
+    }
+    .radar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .radar-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .radar-card h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .radar-toggle {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .radar-body.collapsed { display: none; }
+    .tuning-box {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin: 10px 0 12px 0;
+    }
+    .radar-bullets {
+      margin: 10px 0 14px 0;
+      padding-left: 18px;
+      font-size: calc(var(--body-size) - 1.5px);
+    }
+    .radar-bullets li { margin-bottom: 8px; }
+    .jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .jump-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .jump-item strong { display: block; font-size: 14px; line-height: 1.3; }
+    .jump-item span { font-size: 12.5px; color: var(--text-muted); }
+    .jump-time {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--accent) !important;
+    }
+    .toolbar-sticky-wrap {
+      margin-bottom: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .search-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .filter-wrap {
+      position: relative;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 20px 8px 0;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: calc(var(--topbar-h) + 12px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card.is-read {
+      border-left: 4px solid var(--like);
+    }
+    .card.is-read .card-title,
+    .card.is-read .teaser {
+      opacity: 0.72;
+    }
+    .card.just-jumped {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .badge-platform { color: #fff; }
+    html[data-theme="dark"] .badge-platform-news {
+      background: #334155 !important;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .badge-serendipity {
+      background: var(--serendipity-soft);
+      color: var(--serendipity);
+    }
+    .badge-bnm {
+      background: #dc2626;
+      color: #fff;
+    }
+    .badge-demo {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .card-title {
+      margin: 0 0 4px 0;
+      font-size: 19px;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+    .orig-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .byline {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .teaser {
+      margin: 0 0 12px 0;
+      padding-left: 18px;
+      font-size: calc(var(--body-size) - 1.5px);
+    }
+    .teaser li { margin-bottom: 5px; }
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent-btn);
+      color: var(--on-accent);
+      border-color: var(--accent-btn);
+    }
+    .btn-spotify {
+      background: var(--spotify);
+      color: #052e16;
+      border-color: var(--spotify);
+      font-weight: 800;
+    }
+    .deep-dive {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--serif);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      max-width: 65ch;
+    }
+    .deep-dive.open { display: block; }
+    .deep-dive h4 {
+      font-family: var(--sans);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 16px 0 6px 0;
+    }
+    .deep-dive h4:first-child { margin-top: 0; }
+    .deep-dive p { margin: 0 0 10px 0; }
+    .deep-dive ul { margin: 0 0 10px 0; padding-left: 20px; }
+    .deep-dive li { margin-bottom: 7px; }
+    .deep-dive-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--sans);
+    }
+    .feedback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .fb-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fb-btn.active-like {
+      background: var(--like-soft);
+      color: var(--like);
+      border-color: var(--like);
+    }
+    .fb-btn.active-dislike {
+      background: var(--dislike-soft);
+      color: var(--dislike);
+      border-color: var(--dislike);
+    }
+    .fb-btn.active-read {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .fb-drawer {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .fb-drawer.open { display: block; }
+    .fb-drawer-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.hidden { display: none; }
+    .chip.selected {
+      background: var(--accent-btn);
+      color: var(--on-accent);
+      border-color: var(--accent-btn);
+    }
+    .fb-note-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fb-note-row input {
+      flex: 1 1 180px;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .fb-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+    .music-header {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .album-cover {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .album-placeholder {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1db95433, #1d4ed833);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 4px 0;
+    }
+    .score-pill {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .score-pill.high-score {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .music-subline {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 28px 18px;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+    .empty-state.open { display: block; }
+    .empty-state p { margin: 0 0 12px 0; font-size: 14.5px; }
+    .back-to-top {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 40;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-to-top.visible { display: inline-flex; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .modal h3 { margin: 0 0 8px 0; }
+    .modal label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 4px 0; }
+    .modal input {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .modal input.input-missing {
+      border-color: var(--dislike);
+      box-shadow: 0 0 0 2px var(--dislike-soft);
+    }
+    .modal details {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .modal details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px) {
+      .topbar-inner { padding-top: 6px; padding-bottom: 6px; gap: 6px; }
+      .icon-btn, select.archive-select { min-height: 36px; padding: 0 8px; font-size: 12.5px; }
+      .radar-card { padding: 14px; }
+      .card { padding: 14px; }
+      .card-title { font-size: 17.5px; }
+      .album-cover, .album-placeholder { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Daily Brief · 2026-12-27</span>
+        <span class="progress-text" id="progressText">0 / 0 read</span>
+      </div>
+      <div class="controls">
+        <select class="archive-select" id="archiveSelect" aria-label="Select issue date"><option value="../index.html">Latest</option><option value="2026-12-27.html" selected>2026-12-27</option></select>
+        <button type="button" class="icon-btn" id="fontDownBtn" aria-label="Decrease font size" title="Decrease font">A-</button>
+        <button type="button" class="icon-btn" id="fontUpBtn" aria-label="Increase font size" title="Increase font">A+</button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch reading theme" title="Switch theme">☀️ Light</button>
+        <button type="button" class="icon-btn" id="settingsBtn" aria-label="Feedback sync settings" title="Feedback sync settings">⚙️ Sync</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="radar-card" id="radarSection">
+      <div class="radar-header">
+        <div>
+          <div class="section-kicker">Executive Radar · 2026-12-27</div>
+          <h1>Key Signals &amp; High-Scoring Music</h1>
+        </div>
+        <button type="button" class="radar-toggle" id="radarToggleBtn" aria-expanded="true" aria-controls="radarBody">Hide</button>
+      </div>
+      <div class="radar-body" id="radarBody">
+        
+        <ul class="radar-bullets"><li><strong>Geopolitics &amp; Security:</strong> Finland scrambled F/A-18 Hornets to shoot down a suspected Russian Kh-101 cruise missile near a key ammunition depot, underscoring escalating grey-zone testing of NATO air-defense response times.</li><li><strong>AI &amp; Semiconductors:</strong> SK Hynix accelerated HBM4E mass production ahead of Samsung to capture AI accelerator demand, while xAI disclosed a 3.6T-parameter Grok training run on 220,000 GB300s using a custom C/C++ stack.</li><li><strong>Macro &amp; Business Mechanics:</strong> Global real house prices face their longest slump since 2008, while domestic streaming platforms push PC clients to offload CDN bandwidth onto users via background PCDN.</li><li><strong>Sports &amp; Health:</strong> Denver&#x27;s defensive overhaul—generating 39 steals and 67 fast-break points across three wins—powered a 116–108 victory over Golden State, while resistance training offers measurable metabolic and neurogenic returns.</li><li><strong>Culture &amp; Music:</strong> Pitchfork revisits Sebadoh&#x27;s 1996 LP Harmacy on its 30th anniversary, highlighting Lou Barlow and Jason Loewenstein&#x27;s fragile lo-fi tension.</li></ul>
+        <div class="section-kicker" style="margin-top:12px;">Quick Jump</div>
+        <div class="jump-list"><button type="button" class="jump-item" data-target="zhihu_4d3647396ebc"><div><strong>Why Chinese Video Platforms Push PC Clients While YouTube Doesn&#x27;t</strong><span>ZHIHU · Unit-economics breakdown of how PC clients bypass browser sandboxes to run background PCDN, versus Google&#x27;s private submarine-cable and GGC edge infrastructure.</span></div><span class="jump-time">6m →</span></button><button type="button" class="jump-item" data-target="news_8880e91fd7ac"><div><strong>Finland Intercepts Suspected Russian Missile Amid Airspace Incursions</strong><span>NEWS · Finland&#x27;s first shootdown of an unidentified aerial object since WWII highlights Moscow&#x27;s grey-zone probing of NATO&#x27;s northern flank.</span></div><span class="jump-time">5m →</span></button><button type="button" class="jump-item" data-target="zhihu_8c6262b40cfe"><div><strong>The Hidden Working-Capital Trap Behind Startup Failures</strong><span>ZHIHU · Even with guaranteed clients and supplier relationships, losing an employer&#x27;s credit umbrella creates a lethal cash-flow gap between upfront factory payments and 90-day receivables.</span></div><span class="jump-time">5m →</span></button><button type="button" class="jump-item" data-target="zhihu_80f256ed8bfb"><div><strong>Nuggets 116, Warriors 108: Denver&#x27;s Defensive Identity Shift</strong><span>ZHIHU · Kris Dunn&#x27;s perimeter disruption and Derrick Jones Jr.&#x27;s activity have transformed Denver&#x27;s transition offense and allowed Nikola Jokic to defend higher up the floor.</span></div><span class="jump-time">6m →</span></button><button type="button" class="jump-item" data-target="music_d568a3eb404b"><div><strong>Sebadoh — Harmacy (30th Anniversary Expanded Edition)</strong><span>MUSIC · A 7.9-rated retrospective of Sebadoh&#x27;s disheveled, intimate 1996 Sub Pop record that resisted 1990s alt-rock polish.</span></div><span class="jump-time">3m →</span></button></div>
+      </div>
+    </section>
+
+    <div class="toolbar-sticky-wrap">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search titles, authors, topics, or deep dives..." aria-label="Search brief cards" />
+      </div>
+      <div class="filter-wrap">
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter items">
+          <button type="button" class="pill active" data-filter="all" data-base-label="All" aria-pressed="true">All</button>
+          <button type="button" class="pill" data-filter="must" data-base-label="🔥 Must-Read" aria-pressed="false">🔥 Must-Read</button>
+          <button type="button" class="pill" data-filter="serendipity" data-base-label="🔭 Outside Bubble" aria-pressed="false">🔭 Outside Bubble</button>
+          <button type="button" class="pill" data-filter="zhihu" data-base-label="知乎" aria-pressed="false">知乎</button>
+          <button type="button" class="pill" data-filter="news" data-base-label="🌍 News" aria-pressed="false">🌍 News</button>
+          <button type="button" class="pill" data-filter="youtube" data-base-label="YouTube" aria-pressed="false">YouTube</button>
+          <button type="button" class="pill" data-filter="wechat" data-base-label="公众号" aria-pressed="false">公众号</button>
+          <button type="button" class="pill" data-filter="music" data-base-label="🎵 Music" aria-pressed="false">🎵 Music</button>
+          <button type="button" class="pill" data-filter="reddit" data-base-label="Reddit" aria-pressed="false">Reddit</button>
+          <button type="button" class="pill" data-filter="bilibili" data-base-label="B站" aria-pressed="false">B站</button>
+          <button type="button" class="pill" data-filter="unread" data-base-label="Unread" aria-pressed="false">Unread</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState" role="status" aria-live="polite">
+      <p id="emptyStateMsg">No items match this filter.</p>
+      <button type="button" class="btn btn-primary" id="resetFilterBtn">Show All Items</button>
+    </div>
+
+    <section id="feedContainer"><article class="card" data-id="zhihu_4d3647396ebc" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.94" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 94%</span><span class="badge">6 min</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">Why Chinese Video Platforms Push PC Clients While YouTube Doesn&#x27;t</h2><div class="orig-title">Original: 为什么国内视频网站都极力推广pc客户端，而youtube却不那么做?</div><div class="byline">李明殊 · 2026-12-27</div><ul class="teaser"><li>Chinese video platforms face steep commercial bandwidth settlement fees from telecom carriers, making every gigabyte of HD video a direct cash burn.</li><li>Desktop PC clients bypass strict browser sandboxes to run persistent background PCDN services, turning user upload bandwidth and SSDs into free edge relays.</li><li>YouTube avoids this because Google owns global submarine cables, private backbones, and free GGC edge servers inside ISP data centers.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_4d3647396ebc" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/23046068/answer/2119793830291686001" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_4d3647396ebc"><h4>Core Thesis</h4><p>The divergence between Chinese video platforms aggressively promoting native PC clients and YouTube&#x27;s browser-first strategy comes down to underlying network cost structures rather than user experience. In China, high commercial bandwidth settlement rates incentivize platforms to offload traffic costs onto users via peer-to-peer content delivery networks (PCDN), which require OS-level permissions unavailable in a web browser.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Browser sandboxing prevents web pages from accessing low-level system resources; while WebRTC enables limited browser-based P2P, connections terminate immediately when a tab closes.</li><li>Native PC clients register persistent background services that remain active even after the video player is closed, continuously consuming household upstream bandwidth and performing frequent read/write caching on the user&#x27;s SSD to distribute video chunks to nearby viewers.</li><li>Google&#x27;s vertical integration—spanning transoceanic submarine cables, private backbone networks, and Google Global Cache (GGC) servers—drives YouTube&#x27;s marginal bandwidth cost near zero, eliminating any economic need for user-side PCDN.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Top-voted answer (1,806 upvotes) notes that ISPs overseas actively invite Google to install GGC edge servers inside their facilities to reduce cross-network settlement fees.</li><li>A corroborating developer answer (520 upvotes) highlights Google&#x27;s web-first engineering culture, noting over 80% of Google engineers use Cider/Cider-V, a browser-based IDE.</li><li>Platforms also leverage native clients to enforce higher-compression codecs like H.265, which cuts bandwidth usage by nearly half compared to H.264.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Commenters and secondary answers strongly converge on bandwidth arbitrage as the primary driver, dismissing official claims of superior client-side playback quality as marketing cover for silent hardware and uplink utilization.</p><h4>Why It Matters To You</h4><p>Understanding how infrastructure ownership shapes software distribution explains why seemingly identical consumer products adopt opposite architectural choices across different regulatory and telecom regimes.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_4d3647396ebc"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_8880e91fd7ac" data-platform="news" data-serendipity="false" data-must="true" data-score="0.93" data-mins="5"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 93%</span><span class="badge">5 min</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">Finland Accuses Russia of New Airspace Violation Days After Shooting Down Suspected Missile</h2><div class="byline">BBC World · 2026-12-26</div><ul class="teaser"><li>Finland scrambled F/A-18 Hornets to shoot down a suspected Russian Kh-101 cruise missile over Havukkamäki—its first aerial shootdown since World War II.</li><li>The missile&#x27;s trajectory pointed toward one of Finland&#x27;s most important ammunition depots, and days later a Russian military plane violated airspace near Porvoo.</li><li>Defense analysts view the incidents as deliberate grey-zone probing to map NATO air-defense reaction times while retaining plausible deniability.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_8880e91fd7ac" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_8880e91fd7ac"><h4>Core Thesis</h4><p>Two rapid-fire airspace incidents—an intercepted Russian Kh-101 cruise missile and a subsequent military aircraft incursion over the Gulf of Finland—signal an escalation in Moscow&#x27;s hybrid testing of NATO&#x27;s northern flank without crossing the threshold into open military confrontation.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>On December 23, Finnish F/A-18 Hornet fighters intercepted and downed an unmanned object assessed to be a Kh-101 cruise missile over open countryside in Havukkamäki, marking Finland&#x27;s first such shootdown since WWII.</li><li>Air Force Commander Maj. Gen. Timo Herranen noted the object was on a flight path toward a critical Finnish ammunition depot, though Russian air traffic control had issued a prior warning to Finnish counterparts.</li><li>Defense intelligence analysts argue it is improbable for a modern guided missile with sophisticated electronics to drift onto a trajectory linking Finland&#x27;s main armaments depot and Norway&#x27;s military headquarters purely by accident.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>President Alexander Stubb called the missile incursion &#x27;extremely serious and exceptional&#x27; while assessing that Finland faces no immediate military threat.</li><li>NATO Secretary General Mark Rutte and EU top diplomat Kaja Kallas condemned the incidents, with Finnish Foreign Minister Elina Valtonen confirming NATO will reinforce eastern and northern flank defenses.</li><li>Sibylline CEO Justin Crump described the pattern as hybrid warfare aimed at &#x27;paralyzing decision-making by lots of small incidents happening until you don&#x27;t know where the threshold is anymore.&#x27;</li></ul><h4>Community &amp; Comment Synthesis</h4><p>While Finland&#x27;s parliamentary defense committee chairman noted no conclusive proof that the latest plane incursion was deliberate, alliance officials and intelligence analysts treat the cluster of events alongside European sabotage plots as systematic reconnaissance.</p><h4>Why It Matters To You</h4><p>Grey-zone provocations force NATO members to expend high-end interceptor readiness and political bandwidth on ambiguous incidents, testing alliance cohesion and escalation thresholds along the 1,340-kilometer Finnish-Russian border.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_8880e91fd7ac"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_80f256ed8bfb" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.92" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 92%</span><span class="badge">6 min</span><span class="badge">Sports &amp; Esports (LoL LPL/LCK, NBA/Spurs, Football)</span></div><h2 class="card-title">Nuggets 116, Warriors 108: How Denver&#x27;s Defensive Overhaul Transformed Its Identity</h2><div class="orig-title">Original: 2627赛季NBA常规赛掘金 116:108 勇士，如何评价这场比赛？</div><div class="byline">张佳玮 · 2026-12-27</div><ul class="teaser"><li>Denver extended its winning streak to three by pairing Nikola Jokic&#x27;s 205th career triple-double with 19 offensive rebounds and 16 steals.</li><li>Trading Aaron Gordon and moving away from DeMar DeRozan brought in Kris Dunn and Derrick Jones Jr., injecting perimeter disruption and vertical athleticism.</li><li>With Dunn and Jones covering weak-side rotations, Jokic could hedge high on Stephen Curry&#x27;s pick-and-rolls, choking off Golden State&#x27;s offense.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_80f256ed8bfb" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2120123009239356492/answer/2120166908175585792" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_80f256ed8bfb"><h4>Core Thesis</h4><p>Denver&#x27;s 116–108 road win over Golden State illustrates a structural transformation from a slow, offense-heavy half-court team into a relentless transition and defensive-pressure unit, driven by the acquisitions of Kris Dunn and Derrick Jones Jr. and the rotation shift toward Julian Strawther.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Across their three-game winning streak, the Nuggets have generated 39 steals and 67 fast-break points, compensating for Jamal Murray&#x27;s 9-for-24 shooting night through sheer possession volume.</li><li>Dunn&#x27;s point-of-attack disruption (4 steals against Golden State, 15 steals over 65 minutes in three games) and secondary playmaking gave Denver its strongest perimeter stopper in years.</li><li>Jones Jr.&#x27;s motor (6 offensive rebounds, 3 steals, 2 blocks, team-second +11 despite 3-for-11 shooting) allowed Denver to leave Draymond Green open, trap Curry high, and trust back-line recoveries.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Prior to the game, the Jokic-Murray pick-and-roll averaged 1.28 points per possession (19 plays/game), while the Green-Curry action averaged 1.27 PPP (13 plays/game).</li><li>In the two games before the Gordon trade, Jokic took 40 shots for 59 points and 15 assists; over the last three wins, he took just 33 shots for 47 points while dishing 36 assists.</li><li>Role beneficiary Cam Johnson shot 16-for-24 over the three-game span as transition tempo opened cleaner looks.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>The analysis credits the front office&#x27;s willingness to sacrifice individual scoring pedigree for defensive length and speed, noting echoes of Denver&#x27;s 2023 championship wing rotation.</p><h4>Why It Matters To You</h4><p>Roster construction around a heliocentric playmaker like Jokic yields higher playoff upside when surrounding minutes prioritize defensive disruption and offensive-rebounding margins over redundant half-court shot creation.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_80f256ed8bfb"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_8c6262b40cfe" data-platform="zhihu" data-serendipity="false" data-must="true" data-score="0.91" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 91%</span><span class="badge">5 min</span><span class="badge">Finance &amp; Markets</span></div><h2 class="card-title">The Hidden Working-Capital Trap Behind Startup Failures</h2><div class="orig-title">Original: 为什么人们常说「十个创业九个死」？</div><div class="byline">庸人自扰 · 2026-12-27</div><ul class="teaser"><li>Employees often mistake personal client and supplier rapport for portable business assets, overlooking the institutional credit umbrella of their employer.</li><li>A profitable 300,000 RMB order with 240,000 RMB in upfront supplier costs and 90-day client payment terms immediately drains a founder&#x27;s 500,000 RMB reserve.</li><li>Even recruiting talent becomes costlier when candidates and their families distrust an unknown office in a mixed-use building.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_8c6262b40cfe" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/35387523/answer/2119767581754127667" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_8c6262b40cfe"><h4>Core Thesis</h4><p>Most first-time founders fail not because their market thesis is wrong, but because they budget solely for visible operating expenses while remaining blind to the invisible institutional capital—payment terms, credit trust, and crisis-resolution capacity—previously subsidized by their employer.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>In a hypothetical B2B spin-out with 500,000 RMB in savings and a 300,000 RMB first-month order (240,000 RMB cost), a friendly factory still demands cash before shipment from a new entity while a major client retains 90-day net terms, creating an immediate payroll crisis by month two.</li><li>Quoting Sima Qian&#x27;s Records of the Grand Historian on the Ren clan hoarding grain during the Qin-Han transition, the author notes that business histories praise market timing while ignoring the harder question: how the merchant protected stockpiles from starving armies and got paid.</li><li>Similarly, a departing manager&#x27;s supplier price sheet lists unit costs to two decimal places, but omits why the supplier previously extended 90 days of credit.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Case math: two consecutive 300,000 RMB orders at 240,000 RMB upfront cash cost consume 480,000 RMB before a single yuan returns from 90-day corporate receivables.</li><li>Even hiring shifts: a candidate who previously cared only about year-end bonuses at an established firm may quit after family warnings about a startup&#x27;s commercial-residential office.</li><li>The author advises prospective founders to talk to the seemingly idle senior executive who gets pulled into the boss&#x27;s office whenever a crisis hits—and emerges two hours later with operations back to normal.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>The response reframes the &#x27;90% failure rate&#x27; adage from a vague statistic into a concrete lesson on working-capital mismatch and unpriced organizational friction.</p><h4>Why It Matters To You</h4><p>Evaluating any small business or career transition requires auditing cash-conversion cycles and counterparty trust separately from gross profit margins.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_8c6262b40cfe"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_44cda916c5e8" data-platform="news" data-serendipity="false" data-must="false" data-score="0.9" data-mins="4"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 90%</span><span class="badge">4 min</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span><span class="badge">Finance &amp; Markets</span></div><h2 class="card-title">Global Real House Prices Suffer Longest Losing Streak Since 2008</h2><div class="byline">Financial Times · 2026-12-26</div><ul class="teaser"><li>Inflation-adjusted global housing prices are enduring their longest sustained decline since the 2008 financial crisis.</li><li>Elevated interest rates and strained household budgets continue to weigh on residential property valuations across major economies.</li><li>Even where nominal prices appear sticky, real purchasing-power erosion reflects a protracted balance-sheet adjustment.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_44cda916c5e8" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.ft.com/content/0ab543a7-7afb-4aa5-b743-95408def1759?syn-25a6b1a6=1" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_44cda916c5e8"><h4>Core Thesis</h4><p>Global real estate markets are undergoing their most prolonged inflation-adjusted correction since 2008, as higher-for-longer borrowing costs and squeezed household cash flows erode real property values across multiple major economies.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Unlike the acute nominal crash of 2008, the current downturn operates as a grinding real-terms compression driven by mortgage affordability ceilings.</li><li>Sustained interest rate pressure limits refinancing capacity and buyer leverage, capping transaction volumes and real price appreciation.</li><li>Strained household budgets force a reallocation away from housing equity toward essential living costs and debt service.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Financial Times reporting identifies the current multi-quarter stretch of real house price declines as the longest losing streak since the 2008 global financial crisis.</li><li>The pressure is broad-based across economies facing simultaneous rate-tightening legacies and household budget constraints.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Macro observers note that prolonged real-price declines reduce household wealth effects without triggering immediate systemic bank failures, creating a slow drag on consumer sentiment.</p><h4>Why It Matters To You</h4><p>For personal financial planning and asset allocation, illiquid residential property cannot be assumed to outpace inflation during regimes of elevated real interest rates.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_44cda916c5e8"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_e6fb0e8e79ac" data-platform="news" data-serendipity="false" data-must="false" data-score="0.9" data-mins="4"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 90%</span><span class="badge">4 min</span><span class="badge">AI, RecSys &amp; Software Engineering</span><span class="badge">Finance &amp; Markets</span></div><h2 class="card-title">SK Hynix Starts Mass Output of HBM4E Early Amid Samsung Rivalry</h2><div class="byline">Bloomberg Tech · 2026-12-27</div><ul class="teaser"><li>SK Hynix has begun mass production of next-generation HBM4E high-bandwidth memory ahead of schedule.</li><li>The early ramp intensifies direct competition with Samsung Electronics to supply leading AI accelerator makers.</li><li>Memory bandwidth remains a primary hardware bottleneck for frontier model training and inference clusters.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_e6fb0e8e79ac" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.bloomberg.com/news/articles/2026-12-27/sk-hynix-starts-mass-output-of-hbm4e-early-amid-samsung-rivalry" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_e6fb0e8e79ac"><h4>Core Thesis</h4><p>By pulling forward mass production of HBM4E memory, SK Hynix is pressing its first-mover advantage in the highest-margin segment of the AI hardware supply chain as Samsung attempts to close the qualification gap.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>High-bandwidth memory (HBM) dictates how quickly AI accelerators can feed weights and KV-caches to compute cores, making next-gen HBM4E a decisive differentiator for 2027 GPU and ASIC roadmaps.</li><li>Accelerating the mass-output timeline locks in customer allocation and fab utilization ahead of rival ramps from Samsung Electronics.</li><li>Sustained capex in AI data centers keeps memory suppliers in a strategic position comparable to advanced logic foundries.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Bloomberg reports SK Hynix started mass-producing HBM4E ahead of its prior schedule specifically amid intensifying rivalry with Samsung.</li><li>Complementary macro data from China&#x27;s National Bureau of Statistics on the same day showed industrial profits up 14.8% in the first 11 months of 2026, buoyed by AI-related equipment demand.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Semiconductor analysts view HBM yield and packaging capacity as the key determinants of AI cluster delivery timelines over the next 12 months.</p><h4>Why It Matters To You</h4><p>Early HBM4E availability directly influences the performance ceiling and cost curve of next-generation AI training and inference infrastructure.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_e6fb0e8e79ac"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_7700b5f7f663" data-platform="zhihu" data-serendipity="true" data-must="false" data-score="0.91" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 91%</span><span class="badge">5 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">AI, RecSys &amp; Software Engineering</span></div><h2 class="card-title">Inside xAI&#x27;s Grok Training Disclosure: 3.6T Parameters in 20 Days on 220,000 GB300s</h2><div class="orig-title">Original: 怎么看马斯克公开 Grok 训练细节，22 万张 GB300 只需 20 天就能训练 3.6T模型？</div><div class="byline">Zhihu Hot · 2026-12-27</div><ul class="teaser"><li>Elon Musk disclosed specs for xAI&#x27;s next Grok run: 3.6 trillion parameters with a recurrent architecture (k=2) trained on 130 trillion tokens.</li><li>Replacing JAX with a custom C/C++ training framework cut projected training time from over six months to 20 days across 220,000 Nvidia GB300 GPUs.</li><li>With compute no longer the constraint, network communication became the primary bottleneck, requiring assistance from Starlink software engineers.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_7700b5f7f663" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2120261892128167228" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_7700b5f7f663"><h4>Core Thesis</h4><p>xAI&#x27;s rare disclosure of frontier training telemetry reveals that at 200,000+ GPU scale, software stack efficiency and cluster networking—not raw FLOPs—dictate training velocity, and that ultra-large models are increasingly built as offline teachers rather than direct serving endpoints.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>The 3.6T-parameter model employs a recurrent architecture (k=2) trained in BF16 precision across 130 trillion tokens, totaling 2.5 × 10^26 FLOPs.</li><li>Ditching the standard JAX stack for an in-house C/C++ framework compressed the projected run from over half a year down to 20 days on 220,000 GB300 accelerators.</li><li>Because a 3.6T model is prohibitively expensive for live inference, it is designed primarily as a teacher model for distillation and an RL evaluator.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Training compute scale: 2.5 × 10^26 FLOPs at minimum BF16 precision over 130T tokens.</li><li>Musk noted xAI actually holds surplus raw compute, with inter-node network communication serving as the true bottleneck solved alongside Starlink&#x27;s software team.</li><li>The transparency contrasts sharply with rival closed-weight labs that withhold parameter counts and training budgets.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Engineering discussions focus on the plausibility of sustaining 220k-GPU utilization without silent data corruption or straggler stalls, noting the shift toward custom low-level C/C++ orchestration.</p><h4>Why It Matters To You</h4><p>Frontier AI competition is shifting from standard ML frameworks to bespoke systems engineering, where network topology and distillation pipelines determine who can iterate fastest.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_7700b5f7f663"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_54193f4d2c20" data-platform="zhihu" data-serendipity="false" data-must="false" data-score="0.89" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 89%</span><span class="badge">5 min</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">Six Evidence-Based Returns of Long-Term Resistance Training</h2><div class="orig-title">Original: 什么是你在长期坚持某一项运动之后得出的经验结论？</div><div class="byline">河森堡 · 2026-12-27</div><ul class="teaser"><li>Developed skeletal muscle acts as a massive glycogen reservoir, stabilizing blood glucose and reducing fat storage.</li><li>Muscle contraction releases myokines that lower systemic inflammation and serve as an amino-acid reserve for antibody synthesis during severe infection.</li><li>Strength training elevates BDNF to nourish the hippocampus and provides rare, objective feedback in a world of ambiguous career returns.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_54193f4d2c20" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/603822135/answer/2015564945727715098" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_54193f4d2c20"><h4>Core Thesis</h4><p>Resistance training delivers compounding physiological and psychological dividends—ranging from glycemic buffering and immune resilience to neurogenesis—making it one of the few human endeavors where effort maps linearly and honestly to measurable output.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Metabolic buffering: Skeletal muscle stores excess glucose as muscle glycogen, creating a larger &#x27;reservoir&#x27; that prevents fat conversion while elevating resting metabolic rate.</li><li>Immune and structural defense: Contracting muscles secrete anti-inflammatory myokines and provide amino-acid reserves for antibodies, while lower-body and core strength dramatically reduce fall-related mortality in aging.</li><li>Neurochemical and psychological return: Exercise boosts brain-derived neurotrophic factor (BDNF) and regulates dopamine, serotonin, and norepinephrine, nourishing the hippocampus.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Top answer (882 upvotes) recounts overcoming 15 months of severe clinical anxiety through consistent strength training.</li><li>Illustrating core stability, the author describes trying to throw a judoka who Zercher-squats 220 kg as &#x27;trying to topple a tree.&#x27;</li><li>Unlike workplace politics where &#x27;clients can let you down and bosses can string you along,&#x27; barbell plates (100 kg to 110 kg to 120 kg) provide objective, incorruptible feedback.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Readers resonate strongly with the sixth point—the psychological relief of objective physical progression during periods of career stagnation.</p><h4>Why It Matters To You</h4><p>Framing resistance training as metabolic, immunological, and cognitive infrastructure—rather than mere aesthetics—clarifies why it yields the highest risk-adjusted return on personal time.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_54193f4d2c20"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="yt_e3f9aeb08b86" data-platform="youtube" data-serendipity="false" data-must="false" data-score="0.89" data-mins="5"><div class="card-meta"><span class="badge badge-platform" style="background:#FF0033">YouTube</span><span class="badge">Match 89%</span><span class="badge">5 min</span><span class="badge">Game Design, Strategy Board Games &amp; Industry</span></div><h2 class="card-title">Why Self-Publishing Matters More Than Ever (A Fund&#x27;s Perspective)</h2><div class="byline">GDC Festival of Gaming · 2026-12-21</div><ul class="teaser"><li>Lessons from Outersloth, the indie game fund launched by the creators of Among Us, which has backed 20+ titles across genres since 2022.</li><li>Explores the financial realities, deal structures, and strategic trade-offs of indie funding versus traditional publisher agreements.</li><li>Argues that retaining IP control and self-publishing capability has become crucial for small teams navigating a saturated market.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-yt_e3f9aeb08b86" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.youtube.com/watch?v=xsOHDYdvl1Y" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-yt_e3f9aeb08b86"><h4>Core Thesis</h4><p>Drawing on operational data from Outersloth—the indie fund spun out of Among Us&#x27;s windfall—this GDC session examines how alternative, creator-friendly financing models allow small studios to retain self-publishing autonomy while mitigating development risk.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Traditional publishing deals often strip indie studios of IP rights or trap them in unfavorable recoupment waterfalls during market downturns.</li><li>Launched in 2022, Outersloth demonstrates how hit-driven studio reserves can be recycled into a diversified portfolio of 20+ indie titles across varied genres.</li><li>Self-publishing paired with targeted non-predatory funding lets developers align scope, community building, and post-launch monetization directly with their core audience.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Outersloth has successfully funded more than 20 games of varying genres since its 2022 inception, leveraging capital generated from Among Us.</li><li>The talk shares concrete fund statistics, portfolio learnings, and post-2022 indie market reflections.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Indie developers increasingly view self-publishing backed by transparent project funds or grants as superior to legacy mid-tier publishing contracts.</p><h4>Why It Matters To You</h4><p>As traditional game publishers tighten budgets and cancel mid-sized projects, developer-led funds like Outersloth represent a viable structural blueprint for sustaining mechanical experimentation.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="yt_e3f9aeb08b86"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_52c759c319df" data-platform="zhihu" data-serendipity="true" data-must="false" data-score="0.9" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 90%</span><span class="badge">6 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Policy &amp; Regulation</span><span class="badge">Psychology, Criminology, Evolutionary Biology &amp; Health</span></div><h2 class="card-title">Juvenile Assault in Zibo: Police Claimed Video Was Lost Before It Surfaced in Class Chats</h2><div class="orig-title">Original: 13岁少年遭6名同龄人殴打，警方称视频灭失，两个月后却在同学群传播，派出所是否存在失职？应担哪些责任？</div><div class="byline">Wayne Leung · 2026-12-27</div><ul class="teaser"><li>After a 13-year-old boy in Zibo was beaten by six peers—one wearing an action camera—local police initially wrote him up as an aggressor and claimed footage was lost.</li><li>Two months later, clips and screenshots of the assault circulated on school &#x27;confession walls&#x27; and chat groups, prompting the father to sue the police station.</li><li>Legal analysis stresses that statutory exemption from administrative punishment for minors under 14 does not excuse fabricating facts or failing to preserve evidence.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_52c759c319df" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2120212078267065143/answer/2120223413470023936" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_52c759c319df"><h4>Core Thesis</h4><p>Even when perpetrators under age 14 are legally exempt from administrative detention under Chinese law, police still owe a strict statutory duty to investigate truthfully, preserve digital evidence, and enforce corrective education—and failing to do so constitutes actionable procedural illegality.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>In April, the Zhangdian Stadium Police Station initially labeled the victim as &#x27;assaulting others&#x27; and told his father the video evidence had disappeared, despite one attacker wearing a chest-mounted action camera.</li><li>When footage surfaced in student chat groups weeks later, circulating humiliating screenshots violated Article 39 of the Minor Protection Law, Article 1032 of the Civil Code, and the Personal Information Protection Law.</li><li>A first-instance court ruled the police decision &#x27;unlawful&#x27; due to minor procedural defects, yet declined to revoke it on grounds that the non-punishment outcome was technically correct—prompting a second lawsuit by the father.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Top-voted answer (1,483 upvotes) cites Articles 139 and 140 of the Public Security Administration Punishments Law: officers who neglect duty or bend facts face disciplinary sanctions, apologies, and state compensation.</li><li>Timeline from the corroborating answer: incident on Feb 9; initial report in early April; leaked video in late April; revised decision on May 7 acknowledging three peers beat the boy, yet closing the case on May 8 still titled under his alleged offense.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Commenters commend the father&#x27;s persistence in litigating against the police station, arguing that lazy &#x27;both-sides&#x27; mediation in juvenile bullying enables secondary trauma and destroys public trust in procedural justice.</p><h4>Why It Matters To You</h4><p>The case exposes a recurring enforcement gap in juvenile justice: conflating non-punishment of under-14 offenders with non-investigation, leaving victims without factual vindication or behavioral correction for perpetrators.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_52c759c319df"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_bdd4bd1a37a5" data-platform="news" data-serendipity="false" data-must="false" data-score="0.88" data-mins="4"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 88%</span><span class="badge">4 min</span><span class="badge">AI, RecSys &amp; Software Engineering</span><span class="badge">Global Geopolitics, Macro Finance &amp; Public Affairs</span></div><h2 class="card-title">The Biggest Threat From A.I. May Be to the Infrastructure of Daily Life</h2><div class="byline">NYT Tech · 2026-12-24</div><ul class="teaser"><li>Autonomous AI agents are dramatically lowering the skill threshold required to probe and exploit critical civilian infrastructure.</li><li>Rather than dramatic sci-fi scenarios, the immediate risk lies in AI-enabled hackers swarming water, power, transit, and municipal networks.</li><li>Defensive patching cycles struggle to keep pace with automated vulnerability discovery and multi-vector intrusion.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_bdd4bd1a37a5" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.nytimes.com/2026/12/23/magazine/ai-hacking-infrastructure-swarms.html" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_bdd4bd1a37a5"><h4>Core Thesis</h4><p>The most urgent security risk posed by advanced AI is not abstract superintelligence, but the democratization and automation of cyber-offense against the fragile, everyday infrastructure that modern cities depend on.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>AI-assisted tooling compresses the time between vulnerability disclosure and active exploitation, enabling smaller or less sophisticated actors to mount persistent campaigns.</li><li>Automated agent swarms can simultaneously probe thousands of municipal, utility, and logistics endpoints to find unpatched legacy interfaces.</li><li>Critical infrastructure operators often run decades-old operational technology (OT) that cannot be rapidly updated without risking physical downtime.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>NYT Magazine reporting highlights how AI-enabled hackers face unprecedentedly low barriers to attacking the daily infrastructure citizens take for granted.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Cybersecurity practitioners emphasize that defensive AI auditing must be deployed at the same automated cadence as offensive agents to avoid an asymmetric gap.</p><h4>Why It Matters To You</h4><p>As agentic AI capabilities proliferate, cyber resilience in physical utilities and municipal systems becomes a first-order national security and engineering priority.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_bdd4bd1a37a5"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="news_24fb6edf8f78" data-platform="news" data-serendipity="true" data-must="false" data-score="0.88" data-mins="4"><div class="card-meta"><span class="badge badge-platform badge-platform-news" style="background:#1E293B">🌍 Global News</span><span class="badge">Match 88%</span><span class="badge">4 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span></div><h2 class="card-title">The Search for Dark Matter: Five Competing Theories</h2><div class="byline">Aeon · 2026-12-17</div><ul class="teaser"><li>First inferred by Fritz Zwicky in 1933, dark matter accounts for roughly five times the gravitational pull of all observable matter in the universe.</li><li>MinutePhysics creator Henry Reich walks through five leading hypotheses, from undetected particles to primordial black holes.</li><li>Alternatively, cosmic rotation anomalies may signal that our current laws of gravity break down at galactic scales.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-news_24fb6edf8f78" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://aeon.co/videos/a-mystery-particle-hidden-black-holes-five-theories-of-dark-matter" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-news_24fb6edf8f78"><h4>Core Thesis</h4><p>Nearly a century after Fritz Zwicky observed galaxies moving too fast to remain gravitationally bound, physics remains divided among five competing frameworks to explain the missing mass—ranging from exotic particles to a fundamental revision of gravity itself.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Observational cosmology consistently shows that visible matter provides only a fraction of the gravitational force needed to hold galaxy clusters together.</li><li>Leading particle candidates (such as WIMPs or axions) posit weakly interacting matter that neither emits nor absorbs light, yet exerts gravitational pull.</li><li>Non-particle alternatives include primordial black holes forged in the early universe, or modified gravity theories arguing that Newtonian/Einsteinian dynamics require correction at ultra-low accelerations.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>In 1933, Swiss astronomer Fritz Zwicky noticed galaxy clusters moving at velocities that should have flung them apart under standard gravity.</li><li>Modern measurements place dark matter&#x27;s gravitational contribution at roughly five times that of observable baryonic matter.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Despite decades of null results in underground direct-detection colliders, the cosmic microwave background and gravitational lensing keep particle dark matter as the consensus baseline while keeping modified-gravity debates alive.</p><h4>Why It Matters To You</h4><p>Resolving whether dark matter is a new substance or a flaw in gravitational theory will determine the next paradigm shift in fundamental physics.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="news_24fb6edf8f78"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="zhihu_e45bba17ef0a" data-platform="zhihu" data-serendipity="true" data-must="false" data-score="0.87" data-mins="6"><div class="card-meta"><span class="badge badge-platform" style="background:#0066FF">知乎 Zhihu</span><span class="badge">Match 87%</span><span class="badge">6 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Philosophy, Logic, History &amp; Deep Curiosities</span></div><h2 class="card-title">Why Didn&#x27;t the Han Court Resist When Dong Zhuo Entered Luoyang With Only 3,000 Troops?</h2><div class="orig-title">Original: 董卓进京时只带了三千人，为什么满朝文武没人敢站出来反抗？</div><div class="byline">司马懿 · 2026-12-27</div><ul class="teaser"><li>The famous &#x27;phantom army&#x27; trick—marching 3,000 troops out at night and back in at dawn every 4–5 days—cannot explain how Dong Zhuo seized full control in just three days.</li><li>The real turning point was the sudden killing of General He Miao by his subordinate Wu Kuang alongside Dong Zhuo&#x27;s brother Dong Min, leaving capital troops leaderless.</li><li>Yuan Shao hesitated to strike Dong Zhuo&#x27;s exhausted force due to political optics, past patronage ties, and fear of seasoned Liangzhou cavalry.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-zhihu_e45bba17ef0a" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.zhihu.com/question/2040848980054111703/answer/2120238717109589578" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-zhihu_e45bba17ef0a"><h4>Core Thesis</h4><p>Popular histories attribute Dong Zhuo&#x27;s bloodless takeover of Luoyang to a theatrical troop-rotation ruse, but the actual historical timeline proves the coup succeeded within 72 hours because internal court factions assassinated their own commanders and handed Dong Zhuo masterless armies.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Calendar check: Dong Zhuo escorted the young Emperor into Luoyang on Xinwei (8th month) and deposed him on Jiaxu (9th month)—only three days apart, leaving no time for a &#x27;every 4–5 days&#x27; deception to decide the power struggle.</li><li>Of the three capital commanders, He Jin was killed by eunuchs, Ding Yuan was slain by Lü Bu, and He Miao was killed by his own officer Wu Kuang in coordination with Dong Zhuo&#x27;s younger brother Dong Min.</li><li>With He Jin and He Miao dead, their leaderless troops gravitated to Dong Zhuo rather than Yuan Shao, who declined Bao Xin&#x27;s advice to ambush Dong Zhuo&#x27;s fatigued column.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Records of the Three Kingdoms notes that after He Miao&#x27;s death, both He Jin&#x27;s and He Miao&#x27;s retainers &#x27;had no master and all went over to Zhuo.&#x27;</li><li>Dong Zhuo later exhumed and dismembered He Miao&#x27;s corpse, hinting at a deeper personal vendetta beyond their May clash over Empress Dowager Dong.</li><li>Yuan Shao&#x27;s three deterrents: Dong Zhuo held moral high ground for rescuing the Emperor, was a former Yuan family subordinate, and commanded battle-hardened frontier cavalry.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Historical readers appreciate the chronological cross-examination of the Book of the Later Han and Chronicles of the Three Kingdoms, which strips away Romance-era folklore to reveal rapid factional collapse.</p><h4>Why It Matters To You</h4><p>Checking primary timelines against famous anecdotes often reveals that regime collapses are driven less by an outsider&#x27;s cleverness than by the sudden implosion of incumbent command structures.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="zhihu_e45bba17ef0a"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="yt_660af467a28b" data-platform="youtube" data-serendipity="false" data-must="false" data-score="0.87" data-mins="4"><div class="card-meta"><span class="badge badge-platform" style="background:#FF0033">YouTube</span><span class="badge">Match 87%</span><span class="badge">4 min</span><span class="badge">Western Stand-Up &amp; Comedy</span></div><h2 class="card-title">Conan Meets An Appalachian Fiddle-Maker | Conan O&#x27;Brien Needs A Fan</h2><div class="byline">Team Coco · 2026-12-24</div><ul class="teaser"><li>Conan O&#x27;Brien chats with John, a handmade fiddle craftsman from Morehead, Kentucky, on Conan O&#x27;Brien Needs A Fan.</li><li>The conversation explores traditional Appalachian lutherie alongside John&#x27;s most unusual custom instrument design.</li><li>Showcases Conan&#x27;s signature improvisational riffing with Sona Movsesian and Matt Gourley.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-yt_660af467a28b" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.youtube.com/watch?v=SXLIMbVuLaQ" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-yt_660af467a28b"><h4>Core Thesis</h4><p>In this fan-call segment, Conan O&#x27;Brien&#x27;s rapid-fire absurdity meets the grounded craft of Appalachian lutherie, turning a niche woodworking hobby into an effortless comedic showcase.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>The Needs A Fan format pairs Conan, Sona Movsesian, and Matt Gourley with everyday listeners whose specialized skills provide fresh setups for unscripted banter.</li><li>John from Morehead, Kentucky brings genuine regional craftsmanship—hand-building fiddles and experimenting with unconventional instrument geometry.</li><li>Conan&#x27;s comedic rhythm relies on elevating earnest guest details into exaggerated historical or theatrical scenarios without punching down.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Episode recorded for Team Coco&#x27;s &#x27;Conan O&#x27;Brien Needs A Fan&#x27; feed, featuring Morehead, KY luthier John.</li><li>Highlights the tonal contrast between folk-instrument precision and Conan&#x27;s self-deprecating host persona.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Fans consistently rank the listener-call episodes among Team Coco&#x27;s strongest output because ordinary callers elicit sharper improvisation than scripted celebrity press tours.</p><h4>Why It Matters To You</h4><p>A light, high-craft comedy palette cleanser demonstrating how genuine curiosity about niche expertise fuels great unscripted humor.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="yt_660af467a28b"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="yt_c5f070b9a998" data-platform="youtube" data-serendipity="true" data-must="false" data-score="0.86" data-mins="4"><div class="card-meta"><span class="badge badge-platform" style="background:#FF0033">YouTube</span><span class="badge">Match 86%</span><span class="badge">4 min</span><span class="badge badge-serendipity">🔭 Outside Bubble</span><span class="badge">Music Culture, Hip-Hop &amp; Audio Tech</span><span class="badge">Consumer Tech, EVs &amp; Motorcycles</span></div><h2 class="card-title">Aldi Monster Record Player Review: What Do You Get for £59.99?</h2><div class="byline">Techmoan · 2026-12-26</div><ul class="teaser"><li>Techmoan puts Aldi&#x27;s £59.99 &#x27;Monster&#x27; supermarket turntable through a hands-on hardware and audio test.</li><li>Follows up on his million-view review of rival Lidl&#x27;s budget record player from five years ago.</li><li>Evaluates whether ultra-cheap belt-drive/ceramic-cartridge mechanisms have improved or still risk chewing up vinyl.</li></ul><div class="action-row"><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-yt_c5f070b9a998" data-open-label="Collapse Deep Dive" data-closed-label="Read Deep Dive">Read Deep Dive</button><a class="btn" href="https://www.youtube.com/watch?v=47Kc0vSOA9g" target="_blank" rel="noopener noreferrer">↗ Open Original</a></div><div class="deep-dive" id="deep-yt_c5f070b9a998"><h4>Core Thesis</h4><p>Techmoan benchmarks Aldi&#x27;s £59.99 supermarket turntable against the notorious pitfalls of budget all-in-one mechanisms, testing what corners are cut to hit an impulse-buy price point.</p><h4>Key Arguments &amp; Analysis</h4><ul><li>Five years after reviewing Lidl&#x27;s supermarket turntable, Techmoan examines how Aldi&#x27;s competing £59.99 &#x27;Monster&#x27; unit packages amplification, platter stability, and tonearm tracking.</li><li>Ultra-low-cost turntables typically rely on standardized OEM plastic mechanisms and high-tracking-force ceramic cartridges, trading long-term vinyl preservation for convenience.</li><li>Hands-on testing separates genuinely usable entry-level features from gimmicky supermarket-aisle compromises.</li></ul><h4>Evidence, Data &amp; Notable Quotes</h4><ul><li>Retail price point: £59.99 at Aldi UK, positioned directly against Lidl&#x27;s earlier budget turntable reviewed five years ago (1M+ views).</li><li>Techmoan&#x27;s no-nonsense bench format focuses on mechanical reality rather than audiophile snobbery.</li></ul><h4>Community &amp; Comment Synthesis</h4><p>Retro-audio enthusiasts rely on Techmoan&#x27;s teardowns to steer casual vinyl buyers away from record-damaging novelty players toward reliable entry-level gear.</p><h4>Why It Matters To You</h4><p>As vinyl continues its mainstream resurgence, objective hardware scrutiny helps newcomers understand the real mechanical thresholds between a toy and a proper turntable.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="yt_c5f070b9a998"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article>
+<article class="card" data-id="music_d568a3eb404b" data-platform="music" data-serendipity="false" data-must="true" data-score="0.79" data-mins="3"><div class="card-meta"><span class="badge badge-platform" style="background:#1DB954;color:#052e16">🎵 New Music</span><span class="badge">3 min</span><span class="badge">Experimental</span><span class="badge">Rock</span><span class="badge badge-demo">Not on Spotify</span></div><div class="music-header"><img class="album-cover" src="https://media.pitchfork.com/photos/6b29552c78625bc9c1f7480a/16:9/w_1280,c_limit/Sebadoh%20Harmacy%20(30th%20Anniversary%20Expanded%20Edition).jpg" alt="Harmacy (30th Anniversary Expanded Edition)" data-initials="SE" loading="lazy" referrerpolicy="no-referrer" /><div><h2 class="card-title">Sebadoh — Harmacy (30th Anniversary Expanded Edition)</h2><div class="score-row"><span class="score-pill">Pitchfork: 7.9</span></div><div class="music-subline">FFO: Pavement, Dinosaur Jr., Guided by Voices · 2026-12-26</div></div></div><ul class="teaser"><li>Pitchfork awards 7.9 to the 30th-anniversary expanded reissue of Sebadoh&#x27;s 1996 Sub Pop LP Harmacy.</li><li>Captures the creative friction between Lou Barlow&#x27;s fragile midnight confessions and Jason Loewenstein&#x27;s fuzzed-out noise.</li></ul><div class="action-row"><a class="btn btn-primary" href="https://www.youtube.com/results?search_query=Sebadoh+Harmacy+%2830th+Anniversary+Expanded+Edition%29+full+album" target="_blank" rel="noopener noreferrer">🎧 Listen on YouTube</a><button type="button" class="btn btn-primary toggle-deep" aria-expanded="false" aria-controls="deep-music_d568a3eb404b" data-open-label="Collapse Review" data-closed-label="Read Review">Read Review</button><a class="btn" href="https://pitchfork.com/reviews/albums/sebadoh-harmacy-30th-anniversary-expanded-edition/" target="_blank" rel="noopener noreferrer">↗ Pitchfork</a></div><div class="deep-dive" id="deep-music_d568a3eb404b"><h4>Standout Tracks</h4><p>Willing to Wait, Ocean, Worst Thing</p><h4>Critic Consensus &amp; Why Listen</h4><p>Thirty years on, the expanded edition of Harmacy revisits the moment Sebadoh resisted 1990s alt-rock&#x27;s commercial gravitational pull. Coming off Lou Barlow&#x27;s unexpected Top 40 crossover with Folk Implosion&#x27;s &#x27;Natural One,&#x27; Sub Pop hoped Harmacy might break Sebadoh into the mainstream. Instead, protracted sessions across Massachusetts studios, revolving producers, and self-sabotage yielded a 19-track record that feels deliberately disheveled—a sharp contrast to the purposeful clutter of 1994&#x27;s Bakesale. When producer Tim O&#x27;Heir suggested replacing drummer Bob Fay with an L.A. session pro to &#x27;make these songs BIG,&#x27; the trio refused, staying true to music built for college bars and lonely bedrooms. That stubborn intimacy defines the album&#x27;s highlights: &#x27;Ocean&#x27; barely holds the rails while cracking the Modern Rock Top 40, Jason Loewenstein&#x27;s &#x27;Worst Thing&#x27; and &#x27;Prince-S&#x27; erupt into fuzzed-out squalls, and Barlow&#x27;s &#x27;Willing to Wait&#x27; lands like an overheard secret—a fragile ballad he half-jokingly credits with destroying their label.</p><div class="deep-dive-footer"><button type="button" class="btn collapse-bottom">↑ Collapse</button><button type="button" class="btn btn-primary read-and-next">✓ Mark Read &amp; Next →</button></div></div><div class="feedback-bar"><button type="button" class="fb-btn" data-vote="like" aria-pressed="false">👍 Like</button><button type="button" class="fb-btn" data-vote="dislike" aria-pressed="false">👎 Not for me</button><button type="button" class="fb-btn read-toggle" aria-pressed="false">Mark Read</button><span class="fb-status" aria-live="polite"></span><div class="fb-drawer" data-id="music_d568a3eb404b"><div class="fb-drawer-hint">Optional — pick reasons to sharpen tomorrow's brief:</div><div class="chip-row"><button type="button" class="chip" data-polarity="like" aria-pressed="false">Great depth</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">More from this creator</button><button type="button" class="chip" data-polarity="like" aria-pressed="false">Love this topic/genre</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Too shallow</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Off-topic</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Already seen</button><button type="button" class="chip" data-polarity="dislike" aria-pressed="false">Dislike creator/genre</button></div><div class="fb-note-row"><input type="text" placeholder="Optional note..." aria-label="Optional feedback note" /><button type="button" class="btn btn-primary save-fb-detail">Save</button><button type="button" class="btn dismiss-fb-drawer">Done</button></div></div></div></article></section>
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top">↑</button>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <h3 id="settingsModalTitle">Feedback Sync Settings <span style="font-size:12px;font-weight:500;color:var(--text-muted);">v3.0</span></h3>
+      <p style="font-size:13px;color:var(--text-muted);margin:0 0 6px 0;">
+        Enter your <strong>private feedback repo</strong> (format: <code>owner/repo</code>) and Fine-grained GitHub PAT. Stored only in this browser.
+      </p>
+      <label for="ghRepo">1. Private Feedback Repo (owner/repo)</label>
+      <input id="ghRepo" placeholder="e.g. yourname/feedback-repo" autocomplete="off" spellcheck="false" />
+      <label for="ghToken">2. Fine-grained GitHub PAT (Contents: Read &amp; Write)</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" />
+      <details>
+        <summary>Advanced (Branch &amp; File Path)</summary>
+        <label for="ghBranch">Branch</label>
+        <input id="ghBranch" placeholder="main" value="main" autocomplete="off" spellcheck="false" />
+        <label for="ghPath">File Path</label>
+        <input id="ghPath" placeholder="data/feedback.jsonl" value="data/feedback.jsonl" autocomplete="off" spellcheck="false" />
+      </details>
+      <div id="settingsStatus" aria-live="polite" style="font-size:12.5px;margin-top:10px;color:var(--text-muted);min-height:18px;word-break:break-word;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">Save &amp; Sync Pending</button>
+        <button type="button" class="btn" id="copyFbBtn">Copy JSONL</button>
+        <button type="button" class="btn" id="exportFbBtn">Export</button>
+        <button type="button" class="btn" id="closeSettingsBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="brief-data">{"date": "2026-12-27", "items": [{"id": "zhihu_4d3647396ebc", "platform": "zhihu", "title": "Why Chinese Video Platforms Push PC Clients While YouTube Doesn't", "author": "李明殊", "topic_tags": ["AI, RecSys \u0026 Software Engineering"], "is_serendipity": false, "reading_minutes": 6}, {"id": "news_8880e91fd7ac", "platform": "news", "title": "Finland Accuses Russia of New Airspace Violation Days After Shooting Down Suspected Missile", "author": "BBC World", "topic_tags": ["Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": false, "reading_minutes": 5}, {"id": "zhihu_80f256ed8bfb", "platform": "zhihu", "title": "Nuggets 116, Warriors 108: How Denver's Defensive Overhaul Transformed Its Identity", "author": "张佳玮", "topic_tags": ["Sports \u0026 Esports (LoL LPL/LCK, NBA/Spurs, Football)"], "is_serendipity": false, "reading_minutes": 6}, {"id": "zhihu_8c6262b40cfe", "platform": "zhihu", "title": "The Hidden Working-Capital Trap Behind Startup Failures", "author": "庸人自扰", "topic_tags": ["Finance \u0026 Markets"], "is_serendipity": false, "reading_minutes": 5}, {"id": "news_44cda916c5e8", "platform": "news", "title": "Global Real House Prices Suffer Longest Losing Streak Since 2008", "author": "Financial Times", "topic_tags": ["Global Geopolitics, Macro Finance \u0026 Public Affairs", "Finance \u0026 Markets"], "is_serendipity": false, "reading_minutes": 4}, {"id": "news_e6fb0e8e79ac", "platform": "news", "title": "SK Hynix Starts Mass Output of HBM4E Early Amid Samsung Rivalry", "author": "Bloomberg Tech", "topic_tags": ["AI, RecSys \u0026 Software Engineering", "Finance \u0026 Markets"], "is_serendipity": false, "reading_minutes": 4}, {"id": "zhihu_7700b5f7f663", "platform": "zhihu", "title": "Inside xAI's Grok Training Disclosure: 3.6T Parameters in 20 Days on 220,000 GB300s", "author": "Zhihu Hot", "topic_tags": ["AI, RecSys \u0026 Software Engineering"], "is_serendipity": true, "reading_minutes": 5}, {"id": "zhihu_54193f4d2c20", "platform": "zhihu", "title": "Six Evidence-Based Returns of Long-Term Resistance Training", "author": "河森堡", "topic_tags": ["Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": false, "reading_minutes": 5}, {"id": "yt_e3f9aeb08b86", "platform": "youtube", "title": "Why Self-Publishing Matters More Than Ever (A Fund's Perspective)", "author": "GDC Festival of Gaming", "topic_tags": ["Game Design, Strategy Board Games \u0026 Industry"], "is_serendipity": false, "reading_minutes": 5}, {"id": "zhihu_52c759c319df", "platform": "zhihu", "title": "Juvenile Assault in Zibo: Police Claimed Video Was Lost Before It Surfaced in Class Chats", "author": "Wayne Leung", "topic_tags": ["Policy \u0026 Regulation", "Psychology, Criminology, Evolutionary Biology \u0026 Health"], "is_serendipity": true, "reading_minutes": 6}, {"id": "news_bdd4bd1a37a5", "platform": "news", "title": "The Biggest Threat From A.I. May Be to the Infrastructure of Daily Life", "author": "NYT Tech", "topic_tags": ["AI, RecSys \u0026 Software Engineering", "Global Geopolitics, Macro Finance \u0026 Public Affairs"], "is_serendipity": false, "reading_minutes": 4}, {"id": "news_24fb6edf8f78", "platform": "news", "title": "The Search for Dark Matter: Five Competing Theories", "author": "Aeon", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities"], "is_serendipity": true, "reading_minutes": 4}, {"id": "zhihu_e45bba17ef0a", "platform": "zhihu", "title": "Why Didn't the Han Court Resist When Dong Zhuo Entered Luoyang With Only 3,000 Troops?", "author": "司马懿", "topic_tags": ["Philosophy, Logic, History \u0026 Deep Curiosities"], "is_serendipity": true, "reading_minutes": 6}, {"id": "yt_660af467a28b", "platform": "youtube", "title": "Conan Meets An Appalachian Fiddle-Maker | Conan O'Brien Needs A Fan", "author": "Team Coco", "topic_tags": ["Western Stand-Up \u0026 Comedy"], "is_serendipity": false, "reading_minutes": 4}, {"id": "yt_c5f070b9a998", "platform": "youtube", "title": "Aldi Monster Record Player Review: What Do You Get for £59.99?", "author": "Techmoan", "topic_tags": ["Music Culture, Hip-Hop \u0026 Audio Tech", "Consumer Tech, EVs \u0026 Motorcycles"], "is_serendipity": true, "reading_minutes": 4}], "music_items": [{"id": "music_d568a3eb404b", "artist": "Sebadoh", "album": "Harmacy (30th Anniversary Expanded Edition)", "genres": ["Experimental", "Rock"], "is_serendipity": false, "reading_minutes": 3}]}</script>
+  <script>
+  (function () {
+    function safeStorageGet(k, fallback) {
+      try {
+        const v = localStorage.getItem(k);
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(k, v) {
+      try {
+        localStorage.setItem(k, v);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed === null || parsed === undefined ? fallback : parsed;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function fetchWithTimeout(url, options, timeoutMs) {
+      const ms = timeoutMs || 15000;
+      if (typeof AbortController === "undefined") {
+        return fetch(url, options);
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, Object.assign({}, options || {}, { signal: ctrl.signal }));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    const briefData = safeJsonParse(document.getElementById("brief-data").textContent, { date: "", items: [], music_items: [] });
+    const metaMap = {};
+    (briefData.items || []).forEach(it => {
+      metaMap[it.id] = {
+        id: it.id, item_type: "article", platform: it.platform, title: it.title,
+        author: it.author || "", topics: it.topic_tags || [], genres: [],
+        is_serendipity: !!it.is_serendipity, reading_minutes: it.reading_minutes || 5
+      };
+    });
+    (briefData.music_items || []).forEach(m => {
+      metaMap[m.id] = {
+        id: m.id, item_type: "music", platform: "music",
+        title: (m.artist || "") + " — " + (m.album || ""),
+        author: m.artist || "", topics: [], genres: m.genres || [],
+        is_serendipity: !!m.is_serendipity, reading_minutes: m.reading_minutes || 3
+      };
+    });
+
+    function findCardById(id) {
+      const cards = document.querySelectorAll(".card");
+      for (let i = 0; i < cards.length; i++) {
+        if (cards[i].dataset.id === id) return cards[i];
+      }
+      return null;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = (b64 || "").replace(/\s+/g, "");
+      if (!clean) return "";
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    function normalizeRepo(raw) {
+      let s = (raw || "").trim();
+      s = s.replace(/^https?:\/\/(?:www\.)?github\.com\//i, "");
+      s = s.replace(/\.git$/i, "").replace(/^\/+|\/+$/g, "");
+      const parts = s.split("/");
+      if (parts.length >= 2) s = parts[0] + "/" + parts[1];
+      return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s) ? s : "";
+    }
+
+    function normalizeBranch(raw) {
+      const s = (raw || "main").trim() || "main";
+      return (/^[A-Za-z0-9_.\/-]+$/.test(s) && s.indexOf("..") === -1) ? s : "";
+    }
+
+    function normalizePath(raw) {
+      const s = (raw || "data/feedback.jsonl").trim().replace(/^\/+/, "");
+      if (!s || s.indexOf("..") !== -1 || s.indexOf("?") !== -1 || s.indexOf("#") !== -1) return "";
+      return s;
+    }
+
+    // Keep sticky header scroll margin accurate across responsive wraps
+    const topbarEl = document.getElementById("topbar");
+    function syncTopbarHeight() {
+      if (!topbarEl) return;
+      const h = topbarEl.getBoundingClientRect ? Math.ceil(topbarEl.getBoundingClientRect().height) : 72;
+      if (h > 0) document.documentElement.style.setProperty("--topbar-h", h + "px");
+    }
+    syncTopbarHeight();
+    if (typeof ResizeObserver !== "undefined" && topbarEl) {
+      try { new ResizeObserver(syncTopbarHeight).observe(topbarEl); } catch (e) {}
+    }
+
+    // Theme & font size (respects OS dark mode on first visit)
+    const themes = ["light", "sepia", "dark"];
+    const themeLabels = { light: "☀️ Light", sepia: "📜 Sepia", dark: "🌙 Dark" };
+    const prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const savedTheme = safeStorageGet("db_theme", prefersDark ? "dark" : "light");
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(t) {
+      const valid = themes.indexOf(t) >= 0 ? t : "light";
+      document.documentElement.setAttribute("data-theme", valid);
+      if (themeBtn) themeBtn.textContent = themeLabels[valid];
+    }
+    applyTheme(savedTheme);
+
+    let bodySize = parseInt(safeStorageGet("db_fontsize", "17"), 10);
+    if (isNaN(bodySize) || bodySize < 14 || bodySize > 22) bodySize = 17;
+    document.documentElement.style.setProperty("--body-size", bodySize + "px");
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = themes[(themes.indexOf(cur) + 1) % themes.length];
+        applyTheme(next);
+        safeStorageSet("db_theme", next);
+      });
+    }
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      bodySize = Math.min(22, bodySize + 1);
+      document.documentElement.style.setProperty("--body-size", bodySize + "px");
+      safeStorageSet("db_fontsize", String(bodySize));
+    });
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      bodySize = Math.max(14, bodySize - 1);
+      document.documentElement.style.setProperty("--body-size", bodySize + "px");
+      safeStorageSet("db_fontsize", String(bodySize));
+    });
+
+    // Collapsible Executive Radar
+    const radarBody = document.getElementById("radarBody");
+    const radarToggleBtn = document.getElementById("radarToggleBtn");
+    const radarKey = "db_radar_collapsed_" + briefData.date;
+    function setRadarCollapsed(collapsed) {
+      if (!radarBody || !radarToggleBtn) return;
+      radarBody.classList.toggle("collapsed", collapsed);
+      radarToggleBtn.textContent = collapsed ? "Show Radar" : "Hide";
+      radarToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+    }
+    if (safeStorageGet(radarKey, "0") === "1") setRadarCollapsed(true);
+    if (radarToggleBtn) {
+      radarToggleBtn.addEventListener("click", () => {
+        const next = !radarBody.classList.contains("collapsed");
+        setRadarCollapsed(next);
+        safeStorageSet(radarKey, next ? "1" : "0");
+      });
+    }
+
+    const archSel = document.getElementById("archiveSelect");
+    if (archSel) {
+      archSel.addEventListener("change", (e) => {
+        if (e.target.value) window.location.href = e.target.value;
+      });
+      // Dynamically hydrate archive switcher from archive/manifest.json so cloud-published past issues always appear
+      (async function hydrateArchiveMenu() {
+        try {
+          const inArchive = /\/archive\//.test(window.location.pathname || "");
+          const manifestUrl = (inArchive ? "manifest.json" : "archive/manifest.json") + "?_t=" + Math.floor(Date.now() / 60000);
+          const r = await fetchWithTimeout(manifestUrl, {}, 6000);
+          if (!r || !r.ok) return;
+          const data = await r.json();
+          const dates = Array.isArray(data && data.dates) ? data.dates.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(String(d))) : [];
+          if (!dates.length) return;
+          if (dates.indexOf(briefData.date) < 0 && /^\d{4}-\d{2}-\d{2}$/.test(briefData.date || "")) {
+            dates.unshift(briefData.date);
+          }
+          const uniq = Array.from(new Set(dates)).sort().reverse().slice(0, 30);
+          archSel.innerHTML = "";
+          const latestOpt = document.createElement("option");
+          latestOpt.value = inArchive ? "../index.html" : "index.html";
+          latestOpt.textContent = "Latest";
+          if (!inArchive) latestOpt.selected = true;
+          archSel.appendChild(latestOpt);
+          uniq.forEach(d => {
+            const opt = document.createElement("option");
+            opt.value = (inArchive ? "" : "archive/") + d + ".html";
+            opt.textContent = d;
+            if (inArchive && d === briefData.date) opt.selected = true;
+            archSel.appendChild(opt);
+          });
+        } catch (e) {}
+      })();
+    }
+
+    const readKey = "db_read_" + briefData.date;
+    const voteKey = "db_votes_" + briefData.date;
+    const logKey = "db_feedback_log";
+    const syncedKey = "db_synced_events";
+    const readSet = new Set(safeJsonParse(safeStorageGet(readKey, "[]"), []));
+    const voteMap = safeJsonParse(safeStorageGet(voteKey, "{}"), {});
+    const syncedSet = new Set(safeJsonParse(safeStorageGet(syncedKey, "[]"), []));
+    let activeFilter = "all";
+    let searchQuery = "";
+    let ghQueue = Promise.resolve();
+    let lastSyncError = "";
+    const pendingTimers = {};
+
+    function eventKey(ev) {
+      return [ev.timestamp || "", ev.item_id || "", ev.vote || "", (ev.note || "").slice(0, 40)].join("|");
+    }
+
+    function saveSyncedSet() {
+      const arr = Array.from(syncedSet).slice(-1000);
+      safeStorageSet(syncedKey, JSON.stringify(arr));
+      // Prune old synced entries from local log so >1000 events never cause an infinite re-sync loop
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      if (logs.length > 300) {
+        const unsynced = [];
+        const synced = [];
+        logs.forEach(ev => {
+          if (syncedSet.has(eventKey(ev))) synced.push(ev);
+          else unsynced.push(ev);
+        });
+        safeStorageSet(logKey, JSON.stringify(synced.slice(-200).concat(unsynced)));
+      }
+    }
+
+    function getPendingEvents() {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      return logs.filter(ev => !syncedSet.has(eventKey(ev)));
+    }
+
+    function updateSyncBadge() {
+      const btn = document.getElementById("settingsBtn");
+      if (!btn) return;
+      btn.classList.remove("sync-warn", "sync-ok");
+      const host = window.location.hostname;
+      if (host === "127.0.0.1" || host === "localhost") {
+        btn.textContent = "⚙️ Local";
+        btn.classList.add("sync-ok");
+        return;
+      }
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents().length;
+      if (!ghRepo || !ghToken) {
+        btn.textContent = pending ? ("⚙️ Setup (" + pending + ")") : "⚙️ Setup";
+        btn.classList.add("sync-warn");
+      } else if (lastSyncError) {
+        btn.textContent = "⚙️ Sync ⚠️";
+        btn.classList.add("sync-warn");
+      } else if (pending > 0) {
+        btn.textContent = "⚙️ Pending (" + pending + ")";
+        btn.classList.add("sync-warn");
+      } else {
+        btn.textContent = "⚙️ Sync ✓";
+        btn.classList.add("sync-ok");
+      }
+    }
+
+    function setCardStatus(id, statusEl, text) {
+      if (statusEl) statusEl.textContent = text;
+      if (voteMap[id]) {
+        voteMap[id].status = text;
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+      }
+      updateSyncBadge();
+    }
+
+    function cardMatchesFilter(card, filter) {
+      const plat = card.dataset.platform;
+      const isSer = card.dataset.serendipity === "true";
+      const isMust = card.dataset.must === "true";
+      const isRead = readSet.has(card.dataset.id);
+      if (filter === "must") return isMust;
+      if (filter === "serendipity") return isSer;
+      if (filter === "unread") return !isRead;
+      if (filter !== "all") return plat === filter;
+      return true;
+    }
+
+    function updateFilterCounts() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      document.querySelectorAll("#filterBar .pill").forEach(pill => {
+        const f = pill.dataset.filter;
+        const base = pill.dataset.baseLabel || pill.textContent;
+        const count = cards.filter(c => cardMatchesFilter(c, f)).length;
+        pill.textContent = base + " (" + count + ")";
+        // Hide 0-count platform tabs so dead empty tabs don't clutter mobile
+        const isPlatformTab = ["zhihu", "news", "youtube", "wechat", "music", "reddit", "bilibili"].indexOf(f) >= 0;
+        if (isPlatformTab) {
+          pill.style.display = count > 0 ? "" : "none";
+        }
+      });
+    }
+
+    function getCardSearchText(card) {
+      if (card.dataset.searchText) return card.dataset.searchText;
+      const parts = [];
+      card.querySelectorAll(".card-meta, .card-title, .orig-title, .byline, .music-subline, .score-row, .teaser, .deep-dive").forEach(el => {
+        parts.push(el.textContent || "");
+      });
+      const txt = parts.join(" ").toLowerCase();
+      card.dataset.searchText = txt;
+      return txt;
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter || "all";
+      const q = (searchQuery || "").trim().toLowerCase();
+      document.querySelectorAll("#filterBar .pill").forEach(p => {
+        const isActive = p.dataset.filter === activeFilter;
+        p.classList.toggle("active", isActive);
+        p.setAttribute("aria-pressed", String(isActive));
+      });
+      let visible = 0;
+      document.querySelectorAll(".card").forEach(card => {
+        let show = cardMatchesFilter(card, activeFilter);
+        if (show && q) {
+          show = getCardSearchText(card).indexOf(q) >= 0;
+        }
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+      const emptyEl = document.getElementById("emptyState");
+      const emptyMsg = document.getElementById("emptyStateMsg");
+      if (emptyEl) {
+        emptyEl.classList.toggle("open", visible === 0);
+        if (visible === 0 && emptyMsg) {
+          if (activeFilter === "unread" && !q) {
+            emptyMsg.textContent = "🎉 All items marked read for today!";
+          } else if (q) {
+            emptyMsg.textContent = 'No items match "' + searchQuery + '".';
+          } else {
+            emptyMsg.textContent = "No items in this category today.";
+          }
+        }
+      }
+    }
+
+    function updateProgress() {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      let readCount = 0;
+      let remMins = 0;
+      cards.forEach(c => {
+        const id = c.dataset.id;
+        const mins = parseInt(c.dataset.mins || "5", 10);
+        const isRead = readSet.has(id);
+        c.classList.toggle("is-read", isRead);
+        const rb = c.querySelector(".read-toggle");
+        if (rb) {
+          rb.classList.toggle("active-read", isRead);
+          rb.setAttribute("aria-pressed", String(isRead));
+          rb.textContent = isRead ? "✓ Read" : "Mark Read";
+        }
+        if (isRead) readCount += 1;
+        else remMins += mins;
+      });
+      const pct = cards.length ? Math.round((readCount / cards.length) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent =
+        readCount + " / " + cards.length + " read · ~" + remMins + " min left";
+      updateFilterCounts();
+    }
+
+    function configureDrawerPolarity(drawer, vote) {
+      drawer.dataset.pendingVote = vote;
+      drawer.querySelectorAll(".chip").forEach(chip => {
+        const pol = chip.dataset.polarity;
+        const show = !pol || pol === vote;
+        chip.classList.toggle("hidden", !show);
+        if (!show) {
+          chip.classList.remove("selected");
+          chip.setAttribute("aria-pressed", "false");
+        }
+      });
+      const inp = drawer.querySelector("input");
+      if (inp) {
+        inp.placeholder = vote === "dislike"
+          ? "Optional: what should we avoid? (saved to anti-patterns)"
+          : "Optional: what did you like? (more like this)";
+      }
+    }
+
+    function applySavedVotes() {
+      const pendingIds = new Set(getPendingEvents().map(ev => ev.item_id));
+      Object.keys(voteMap).forEach(id => {
+        const card = findCardById(id);
+        if (!card) return;
+        const v = voteMap[id].vote;
+        const likeBtn = card.querySelector('.fb-btn[data-vote="like"]');
+        const disBtn = card.querySelector('.fb-btn[data-vote="dislike"]');
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-like", v === "like");
+          likeBtn.setAttribute("aria-pressed", String(v === "like"));
+        }
+        if (disBtn) {
+          disBtn.classList.toggle("active-dislike", v === "dislike");
+          disBtn.setAttribute("aria-pressed", String(v === "dislike"));
+        }
+        const st = card.querySelector(".fb-status");
+        let savedStatus = voteMap[id].status || "";
+        if (savedStatus === "Saving..." || savedStatus === "Syncing to GitHub..." || savedStatus.indexOf("Queued") === 0) {
+          savedStatus = pendingIds.has(id) ? "⏳ Pending sync (tap ⚙️)" : "✓ Synced to GitHub";
+          voteMap[id].status = savedStatus;
+          safeStorageSet(voteKey, JSON.stringify(voteMap));
+        }
+        if (st && savedStatus) st.textContent = savedStatus;
+      });
+    }
+
+    async function pushEventsToGitHub(eventsToPush) {
+      const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+      const ghRepo = normalizeRepo(rawRepo);
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const ghBranch = normalizeBranch(safeStorageGet("db_gh_branch", "main"));
+      const ghPath = normalizePath(safeStorageGet("db_gh_path", "data/feedback.jsonl"));
+
+      if (!ghRepo && !ghToken) return { ok: false, reason: "Missing Repo and PAT (tap ⚙️)" };
+      if (!ghRepo) return { ok: false, reason: rawRepo ? "Invalid repo format (use owner/repo)" : "Missing Feedback Repo in ⚙️" };
+      if (!ghToken) return { ok: false, reason: "Missing PAT in ⚙️" };
+      if (!ghBranch || !ghPath) return { ok: false, reason: "Invalid branch or file path in ⚙️" };
+
+      const apiUrl = "https://api.github.com/repos/" + ghRepo + "/contents/" + ghPath;
+      const headers = {
+        "Authorization": "Bearer " + ghToken,
+        "Accept": "application/vnd.github+json"
+      };
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const bust = "&_t=" + Date.now() + "_" + attempt;
+          const getResp = await fetchWithTimeout(apiUrl + "?ref=" + encodeURIComponent(ghBranch) + bust, { headers: headers }, 15000);
+          let existing = "";
+          let sha = undefined;
+          if (getResp.status === 200) {
+            const info = await getResp.json();
+            sha = info.sha;
+            if ((info.size || 0) > 0 && (!info.content || info.encoding === "none")) {
+              // Fetch raw text from api.github.com (stays within strict connect-src 'self' https://api.github.com CSP)
+              const rawR = await fetchWithTimeout(
+                apiUrl + "?ref=" + encodeURIComponent(ghBranch) + bust,
+                { headers: Object.assign({}, headers, { "Accept": "application/vnd.github.raw+json" }) },
+                15000
+              );
+              if (!rawR.ok) {
+                lastSyncError = "Feedback file >1MB and raw fetch failed (HTTP " + rawR.status + ")";
+                return { ok: false, reason: lastSyncError };
+              }
+              existing = await rawR.text();
+            } else {
+              existing = base64ToUtf8(info.content || "");
+            }
+          } else if (getResp.status === 404) {
+            sha = undefined;
+            existing = "";
+          } else {
+            let detail = "";
+            try {
+              const errBody = await getResp.json();
+              detail = errBody && errBody.message ? ": " + errBody.message : "";
+            } catch (e) {}
+            lastSyncError = "HTTP " + getResp.status + detail;
+            return { ok: false, reason: lastSyncError };
+          }
+
+          if (!eventsToPush.length) {
+            lastSyncError = "";
+            return { ok: true, synced: 0, repo: ghRepo };
+          }
+
+          const existingKeys = new Set();
+          existing.split(/\r?\n/).forEach(line => {
+            const t = line.trim();
+            if (!t) return;
+            try { existingKeys.add(eventKey(JSON.parse(t))); } catch (e) {}
+          });
+
+          const freshLines = [];
+          eventsToPush.forEach(ev => {
+            const k = eventKey(ev);
+            if (!existingKeys.has(k)) {
+              existingKeys.add(k);
+              freshLines.push(JSON.stringify(ev));
+            }
+          });
+
+          if (!freshLines.length) {
+            eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
+            saveSyncedSet();
+            lastSyncError = "";
+            return { ok: true, synced: 0, repo: ghRepo };
+          }
+
+          const prefix = existing && !existing.endsWith("\n") ? existing + "\n" : existing;
+          const nextText = prefix + freshLines.join("\n") + "\n";
+          const b64 = utf8ToBase64(nextText);
+          const msg = freshLines.length === 1
+            ? ("feedback: " + eventsToPush[0].vote + " " + eventsToPush[0].item_id)
+            : ("feedback: sync " + freshLines.length + " votes");
+
+          const putBody = { message: msg, content: b64, branch: ghBranch };
+          if (sha) putBody.sha = sha;
+
+          const putResp = await fetchWithTimeout(apiUrl, {
+            method: "PUT",
+            headers: Object.assign({}, headers, { "Content-Type": "application/json" }),
+            body: JSON.stringify(putBody)
+          }, 15000);
+          if (putResp.ok) {
+            eventsToPush.forEach(ev => syncedSet.add(eventKey(ev)));
+            saveSyncedSet();
+            lastSyncError = "";
+            return { ok: true, synced: freshLines.length, repo: ghRepo };
+          }
+          if (putResp.status === 409 && attempt < 2) continue;
+          let putDetail = "";
+          try {
+            const errBody = await putResp.json();
+            putDetail = errBody && errBody.message ? ": " + errBody.message : "";
+          } catch (e) {}
+          lastSyncError = "PUT HTTP " + putResp.status + putDetail;
+          return { ok: false, reason: lastSyncError };
+        } catch (err) {
+          const isTimeout = err && err.name === "AbortError";
+          lastSyncError = isTimeout
+            ? "Timeout (15s) reaching api.github.com — check network/VPN"
+            : ("Network error (" + (err && err.message ? err.message : "offline") + ")");
+          return { ok: false, reason: lastSyncError };
+        }
+      }
+      lastSyncError = "Conflict retry limit exceeded (HTTP 409)";
+      return { ok: false, reason: lastSyncError };
+    }
+
+    function enqueueGitHubPush(eventsToPush) {
+      const task = ghQueue.then(() => pushEventsToGitHub(eventsToPush));
+      ghQueue = task.catch(() => {});
+      return task;
+    }
+
+    function saveEventToLocalLog(eventObj) {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      // Replace an unsynced draft for the same item so quick chip selection doesn't emit 2 commits
+      const idx = logs.findIndex(l => l.item_id === eventObj.item_id && l.date === eventObj.date && !syncedSet.has(eventKey(l)));
+      if (idx >= 0) logs[idx] = eventObj;
+      else logs.push(eventObj);
+      safeStorageSet(logKey, JSON.stringify(logs));
+    }
+
+    async function persistFeedback(eventObj, statusEl) {
+      try {
+        saveEventToLocalLog(eventObj);
+
+        const host = window.location.hostname;
+        if (host === "127.0.0.1" || host === "localhost") {
+          try {
+            const resp = await fetchWithTimeout("/api/feedback", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(eventObj)
+            }, 8000);
+            if (resp.ok) {
+              syncedSet.add(eventKey(eventObj));
+              saveSyncedSet();
+              setCardStatus(eventObj.item_id, statusEl, "✓ Saved locally");
+              return;
+            }
+          } catch (err) {}
+        }
+
+        const rawRepo = safeStorageGet("db_gh_repo", "").trim();
+        const ghRepo = normalizeRepo(rawRepo);
+        const ghToken = safeStorageGet("db_gh_token", "").trim();
+        if (ghRepo && ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "Syncing to GitHub...");
+          const res = await enqueueGitHubPush([eventObj]);
+          if (res.ok) {
+            setCardStatus(eventObj.item_id, statusEl, "✓ Synced to GitHub");
+          } else {
+            setCardStatus(eventObj.item_id, statusEl, "❌ " + res.reason);
+          }
+          return;
+        }
+        if (ghToken && !ghRepo) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing Feedback Repo in ⚙️");
+          return;
+        }
+        if (ghRepo && !ghToken) {
+          setCardStatus(eventObj.item_id, statusEl, "⚠️ Missing PAT in ⚙️");
+          return;
+        }
+        setCardStatus(eventObj.item_id, statusEl, "Saved on device (tap ⚙️ to sync)");
+      } catch (err) {
+        setCardStatus(eventObj.item_id, statusEl, "❌ " + (err && err.message ? err.message : "Unexpected error"));
+      }
+    }
+
+    function schedulePersist(eventObj, statusEl, immediate, delayMs) {
+      const id = eventObj.item_id;
+      if (pendingTimers[id]) {
+        clearTimeout(pendingTimers[id].timer);
+        delete pendingTimers[id];
+      }
+      saveEventToLocalLog(eventObj);
+      if (immediate) {
+        persistFeedback(eventObj, statusEl);
+        return;
+      }
+      const wait = typeof delayMs === "number" ? delayMs : 12000;
+      setCardStatus(id, statusEl, "Queued (add reason or tap Save/Done)...");
+      const timer = setTimeout(() => {
+        delete pendingTimers[id];
+        persistFeedback(eventObj, statusEl);
+      }, wait);
+      pendingTimers[id] = { timer, eventObj, statusEl };
+    }
+
+    function readDrawerEvent(card, id) {
+      const drawer = card.querySelector(".fb-drawer");
+      const vote = (drawer && drawer.dataset.pendingVote) || (voteMap[id] && voteMap[id].vote) || "like";
+      const reasons = drawer
+        ? Array.from(drawer.querySelectorAll(".chip.selected:not(.hidden)")).map(c => c.textContent.trim())
+        : [];
+      const inp = drawer && drawer.querySelector("input");
+      const note = (inp && inp.value.trim()) || "";
+      return { vote, ev: buildFeedbackEvent(card, id, vote, reasons, note), drawer };
+    }
+
+    function flushAllDebounced(exceptId) {
+      Object.keys(pendingTimers).forEach(id => {
+        if (id === exceptId) return;
+        const entry = pendingTimers[id];
+        clearTimeout(entry.timer);
+        delete pendingTimers[id];
+        persistFeedback(entry.eventObj, entry.statusEl);
+      });
+    }
+
+    function buildFeedbackEvent(card, id, vote, reasons, note) {
+      const meta = metaMap[id] || {};
+      return {
+        timestamp: new Date().toISOString(),
+        date: briefData.date,
+        item_id: id,
+        item_type: meta.item_type || "article",
+        platform: meta.platform || "",
+        title: meta.title || "",
+        vote: vote,
+        reasons: reasons || [],
+        note: note || "",
+        author: meta.author || "",
+        topics: meta.topics || [],
+        genres: meta.genres || [],
+        is_serendipity: !!meta.is_serendipity
+      };
+    }
+
+    function setCardExpanded(card, open) {
+      const panel = card.querySelector(".deep-dive");
+      const btn = card.querySelector(".toggle-deep");
+      if (!panel) return;
+      panel.classList.toggle("open", open);
+      if (btn) {
+        const openLabel = btn.dataset.openLabel || "Collapse Deep Dive";
+        const closedLabel = btn.dataset.closedLabel || "Read Deep Dive";
+        btn.textContent = open ? openLabel : closedLabel;
+        btn.setAttribute("aria-expanded", String(open));
+      }
+    }
+
+    const feedContainer = document.getElementById("feedContainer");
+
+    // Broken album art fallback (no inline onerror needed)
+    if (feedContainer && typeof feedContainer.addEventListener === "function") {
+      feedContainer.addEventListener("error", (e) => {
+        const img = e.target;
+        if (!img || !img.classList || !img.classList.contains("album-cover")) return;
+        const placeholder = document.createElement("div");
+        placeholder.className = "album-placeholder";
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.textContent = img.dataset.initials || "♪";
+        if (img.parentNode) img.parentNode.replaceChild(placeholder, img);
+      }, true);
+    }
+
+    feedContainer.addEventListener("click", (e) => {
+      const target = e.target;
+      const card = target.closest(".card");
+      if (!card) return;
+      const id = card.dataset.id;
+
+      const toggleBtn = target.closest(".toggle-deep");
+      if (toggleBtn) {
+        const panel = card.querySelector(".deep-dive");
+        setCardExpanded(card, !(panel && panel.classList.contains("open")));
+        return;
+      }
+
+      const collapseBottom = target.closest(".collapse-bottom");
+      if (collapseBottom) {
+        setCardExpanded(card, false);
+        if (typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const readNextBtn = target.closest(".read-and-next");
+      if (readNextBtn) {
+        const beforeVisible = Array.from(document.querySelectorAll(".card")).filter(c => c.style.display !== "none");
+        const curIdx = beforeVisible.indexOf(card);
+        readSet.add(id);
+        safeStorageSet(readKey, JSON.stringify(Array.from(readSet)));
+        setCardExpanded(card, false);
+        updateProgress();
+        const nextCard = beforeVisible.slice(curIdx + 1).find(c => !readSet.has(c.dataset.id))
+          || beforeVisible.slice(curIdx + 1)[0]
+          || beforeVisible.find(c => c !== card && !readSet.has(c.dataset.id));
+        if (activeFilter === "unread") applyFilter("unread");
+        if (nextCard && typeof nextCard.scrollIntoView === "function") {
+          nextCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      const readToggle = target.closest(".read-toggle");
+      if (readToggle) {
+        if (readSet.has(id)) readSet.delete(id);
+        else readSet.add(id);
+        safeStorageSet(readKey, JSON.stringify(Array.from(readSet)));
+        updateProgress();
+        if (activeFilter === "unread") applyFilter("unread");
+        return;
+      }
+
+      const fbBtn = target.closest(".fb-btn[data-vote]");
+      if (fbBtn) {
+        const vote = fbBtn.dataset.vote;
+        const drawer = card.querySelector(".fb-drawer");
+        const alreadyActive = voteMap[id] && voteMap[id].vote === vote;
+        if (alreadyActive) {
+          configureDrawerPolarity(drawer, vote);
+          drawer.classList.toggle("open");
+          return;
+        }
+        flushAllDebounced(id);
+        const likeBtn = card.querySelector('.fb-btn[data-vote="like"]');
+        const disBtn = card.querySelector('.fb-btn[data-vote="dislike"]');
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-like", vote === "like");
+          likeBtn.setAttribute("aria-pressed", String(vote === "like"));
+        }
+        if (disBtn) {
+          disBtn.classList.toggle("active-dislike", vote === "dislike");
+          disBtn.setAttribute("aria-pressed", String(vote === "dislike"));
+        }
+        configureDrawerPolarity(drawer, vote);
+        drawer.classList.add("open");
+        const ev = buildFeedbackEvent(card, id, vote, [], "");
+        const st = card.querySelector(".fb-status");
+        voteMap[id] = { vote: vote, status: "Queued..." };
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        schedulePersist(ev, st, false);
+        return;
+      }
+
+      const chip = target.closest(".chip");
+      if (chip) {
+        const sel = chip.classList.toggle("selected");
+        chip.setAttribute("aria-pressed", String(sel));
+        // Reset debounce timer with updated chip selection so 1 vote produces 1 clean commit
+        if (pendingTimers[id]) {
+          const { ev } = readDrawerEvent(card, id);
+          schedulePersist(ev, card.querySelector(".fb-status"), false, 12000);
+        }
+        return;
+      }
+
+      const dismissBtn = target.closest(".dismiss-fb-drawer");
+      if (dismissBtn) {
+        const { vote, ev, drawer } = readDrawerEvent(card, id);
+        if (drawer) drawer.classList.remove("open");
+        const hasDetail = (ev.reasons && ev.reasons.length > 0) || Boolean(ev.note);
+        if (pendingTimers[id] || hasDetail) {
+          const st = card.querySelector(".fb-status");
+          voteMap[id] = { vote: vote, status: "Saving..." };
+          safeStorageSet(voteKey, JSON.stringify(voteMap));
+          schedulePersist(ev, st, true);
+        }
+        return;
+      }
+
+      const saveDetailBtn = target.closest(".save-fb-detail");
+      if (saveDetailBtn) {
+        const { vote, ev, drawer } = readDrawerEvent(card, id);
+        const st = card.querySelector(".fb-status");
+        voteMap[id] = { vote: vote, status: "Saving..." };
+        safeStorageSet(voteKey, JSON.stringify(voteMap));
+        if (st) st.textContent = "Saving...";
+        schedulePersist(ev, st, true);
+        if (drawer) drawer.classList.remove("open");
+      }
+    });
+
+    feedContainer.addEventListener("input", (e) => {
+      const inp = e.target && e.target.closest(".fb-note-row input");
+      if (!inp) return;
+      const card = inp.closest(".card");
+      const id = card && card.dataset.id;
+      if (id && pendingTimers[id]) {
+        const { ev } = readDrawerEvent(card, id);
+        schedulePersist(ev, card.querySelector(".fb-status"), false, 15000);
+      }
+    });
+
+    feedContainer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target && e.target.closest(".fb-note-row input")) {
+        e.preventDefault();
+        const card = e.target.closest(".card");
+        const saveBtn = card && card.querySelector(".save-fb-detail");
+        if (saveBtn) saveBtn.click();
+      }
+    });
+
+    document.querySelectorAll(".jump-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const tid = el.dataset.target;
+        const card = findCardById(tid);
+        if (!card) return;
+        if (card.style.display === "none") {
+          searchQuery = "";
+          const si = document.getElementById("searchInput");
+          if (si) si.value = "";
+          applyFilter("all");
+        }
+        setCardExpanded(card, true);
+        card.classList.add("just-jumped");
+        setTimeout(() => card.classList.remove("just-jumped"), 1600);
+        if (typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      applyFilter(btn.dataset.filter);
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value || "";
+        applyFilter(activeFilter);
+      });
+    }
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener("click", () => {
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        applyFilter("all");
+      });
+    }
+
+    // Back-to-top button
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    if (backToTopBtn && typeof window.addEventListener === "function") {
+      window.addEventListener("scroll", () => {
+        backToTopBtn.classList.toggle("visible", (window.scrollY || 0) > 600);
+      }, { passive: true });
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // Settings Modal
+    const modal = document.getElementById("settingsModal");
+    const settingsStatus = document.getElementById("settingsStatus");
+    const ghRepoInput = document.getElementById("ghRepo");
+    const ghTokenInput = document.getElementById("ghToken");
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("settingsBtn").addEventListener("click", () => {
+      ghRepoInput.value = safeStorageGet("db_gh_repo", "");
+      document.getElementById("ghBranch").value = safeStorageGet("db_gh_branch", "main");
+      document.getElementById("ghPath").value = safeStorageGet("db_gh_path", "data/feedback.jsonl");
+      ghTokenInput.value = safeStorageGet("db_gh_token", "");
+      ghRepoInput.classList.remove("input-missing");
+      ghTokenInput.classList.remove("input-missing");
+      const pending = getPendingEvents().length;
+      const totalLocal = safeJsonParse(safeStorageGet(logKey, "[]"), []).length;
+      settingsStatus.textContent = pending
+        ? (pending + " local vote(s) waiting to sync (" + totalLocal + " total on device). Tap Save & Sync Pending.")
+        : (lastSyncError ? ("Last error: " + lastSyncError) : ("No pending votes (" + totalLocal + " recorded on device)."));
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const saveBtn = document.getElementById("saveSettingsBtn");
+      const rawRepo = ghRepoInput.value.trim();
+      const normRepo = normalizeRepo(rawRepo);
+      const normBranch = normalizeBranch(document.getElementById("ghBranch").value);
+      const normPath = normalizePath(document.getElementById("ghPath").value);
+      const token = ghTokenInput.value.trim();
+
+      ghRepoInput.classList.toggle("input-missing", !normRepo);
+      ghTokenInput.classList.toggle("input-missing", !token);
+
+      if (rawRepo && !normRepo) {
+        settingsStatus.textContent = "❌ Repo must be owner/repo (e.g. yourname/feedback-repo)";
+        return;
+      }
+      if (!normBranch || !normPath) {
+        settingsStatus.textContent = "❌ Invalid branch or file path.";
+        return;
+      }
+      ghRepoInput.value = normRepo;
+      safeStorageSet("db_gh_repo", normRepo);
+      safeStorageSet("db_gh_branch", normBranch);
+      safeStorageSet("db_gh_path", normPath);
+      safeStorageSet("db_gh_token", token);
+      updateSyncBadge();
+
+      if (!normRepo && !token) {
+        settingsStatus.textContent = "⚠️ Fill both box 1 (Feedback Repo) and box 2 (PAT) above.";
+        return;
+      }
+      if (!normRepo) {
+        settingsStatus.textContent = "⚠️ Please fill box 1: Private Feedback Repo (e.g. yourname/feedback-repo).";
+        return;
+      }
+      if (!token) {
+        settingsStatus.textContent = "⚠️ Please fill box 2: Fine-grained GitHub PAT.";
+        return;
+      }
+
+      flushAllDebounced(null);
+      saveBtn.disabled = true;
+      try {
+        await ghQueue;
+        const pending = getPendingEvents();
+        settingsStatus.textContent = "Testing connection & syncing " + pending.length + " pending vote(s)...";
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          if (pending.length) {
+            pending.forEach(ev => {
+              const card = findCardById(ev.item_id);
+              setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+            });
+          }
+          settingsStatus.textContent = "✅ Connected to " + res.repo + (res.synced ? (" · Synced " + res.synced + " vote(s)!") : " · Ready (0 pending).");
+        } else {
+          settingsStatus.textContent = "❌ " + res.reason;
+        }
+      } finally {
+        saveBtn.disabled = false;
+        updateSyncBadge();
+      }
+    });
+
+    document.getElementById("copyFbBtn").addEventListener("click", async () => {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
+      if (!text) {
+        settingsStatus.textContent = "No feedback votes recorded on this device yet.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        settingsStatus.textContent = "✅ Copied " + logs.length + " vote(s) to clipboard!";
+      } catch (e) {
+        settingsStatus.textContent = "Clipboard blocked — use Export instead.";
+      }
+    });
+
+    document.getElementById("exportFbBtn").addEventListener("click", () => {
+      const logs = safeJsonParse(safeStorageGet(logKey, "[]"), []);
+      const text = logs.map(l => JSON.stringify(l)).join("\n") + (logs.length ? "\n" : "");
+      const blob = new Blob([text], { type: "application/x-ndjson" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "feedback.jsonl";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("pagehide", () => flushAllDebounced(null));
+    }
+    if (typeof document.addEventListener === "function") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushAllDebounced(null);
+      });
+    }
+
+    applySavedVotes();
+    updateProgress();
+    applyFilter("all");
+    updateSyncBadge();
+
+    (async function autoFlushPending() {
+      const ghRepo = normalizeRepo(safeStorageGet("db_gh_repo", ""));
+      const ghToken = safeStorageGet("db_gh_token", "").trim();
+      const pending = getPendingEvents();
+      if (ghRepo && ghToken && pending.length > 0) {
+        const res = await enqueueGitHubPush(pending);
+        if (res.ok) {
+          pending.forEach(ev => {
+            const card = findCardById(ev.item_id);
+            setCardStatus(ev.item_id, card ? card.querySelector(".fb-status") : null, "✓ Synced to GitHub");
+          });
+        } else {
+          updateSyncBadge();
+        }
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
